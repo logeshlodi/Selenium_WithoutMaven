@@ -1,6 +1,8 @@
 package waitConceptExamples;
 
 
+import java.time.Duration;
+
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -27,7 +29,7 @@ public class ExplicitWait_alertIsPresent {
 		simpleAlert.click();
 		
 		//Wait for Alert for 30secs, if it is 10Secs throws exceptionSS
-		WebDriverWait wait = new WebDriverWait(driver, 30);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 
 		//Alert accept = driver.switchTo().alert();

@@ -1,9 +1,9 @@
 package InterviewQuestions;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -21,7 +21,7 @@ public class UST_AutomationQuestion {
 		driver.navigate().to("https://corp.advanceautoparts.com/home/default.aspx");
 		driver.manage().window().maximize();
 
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 
 		// To find parent window using getWindowHandle()
 		String parentWindow = driver.getWindowHandle();

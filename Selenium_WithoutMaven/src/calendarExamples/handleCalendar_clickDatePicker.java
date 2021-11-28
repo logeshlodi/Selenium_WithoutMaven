@@ -1,7 +1,7 @@
 package calendarExamples;
 
+import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -15,7 +15,7 @@ public class handleCalendar_clickDatePicker {
   // TODO Auto-generated method stub
   //System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir")+"\\drivers\\chromedriver.exe");
   driver = new ChromeDriver();
-  driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
   driver.get("https://www.spicejet.com/");
   driver.manage().window().maximize();
   // Enter Departure From

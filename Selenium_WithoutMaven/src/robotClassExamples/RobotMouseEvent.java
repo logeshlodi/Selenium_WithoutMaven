@@ -11,7 +11,6 @@ import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.interactions.Actions;
 
 public class RobotMouseEvent {
 
@@ -43,9 +42,11 @@ public class RobotMouseEvent {
 		//as this is Windows Popup and its locator is not identifiable using browser developer tool 
 		Dimension i = driver.manage().window().getSize(); 
 		System.out.println("Dimension x and y :"+i.getWidth()+" "+i.getHeight()); 
+		
 		//3. Get the height and width of the screen 
 		int x = (i.getWidth()/4)+20; 
 		int y = (i.getHeight()/10)+50; 
+		
 		//4. Now, adjust the x and y coordinates with reference to the Windows popup size on the screen 
 		//e.g. On current screen , Windows popup displays on almost 1/4th of the screen . So with reference to the same, file name x and y position is specified. 
 		//Note : Please note that coordinates calculated in this sample i.e. x and y may vary as per the screen resolution settings

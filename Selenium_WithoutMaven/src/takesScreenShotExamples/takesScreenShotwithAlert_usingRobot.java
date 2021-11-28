@@ -34,7 +34,6 @@ public class takesScreenShotwithAlert_usingRobot {
 		WebElement clickAlert = driver.findElement(By.xpath("//*[@id ='alertButton']"));
 		clickAlert.click();
 		Alert simpleAlert = driver.switchTo().alert();
-		//simpleAlert.accept();
 
 		String timestamp = new SimpleDateFormat("dd_MMM_yyyy HH_mm_ss").format(new Date());
 		String extension = ".png";
@@ -46,7 +45,9 @@ public class takesScreenShotwithAlert_usingRobot {
 		File destination = new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshotwithAlert_"+timestamp+extension);
 
 		// capture screenshot and store the image		
-		ImageIO.write(source, "png" , destination);
+		ImageIO.write(source, "png" , destination);		
+		
+		simpleAlert.accept();
 
 		//closing the webdriver
 		driver.quit();

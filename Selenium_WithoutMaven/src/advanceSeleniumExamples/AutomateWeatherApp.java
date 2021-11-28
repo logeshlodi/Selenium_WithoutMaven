@@ -1,7 +1,7 @@
 package advanceSeleniumExamples;
 
 import java.io.File;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -19,7 +19,7 @@ public class AutomateWeatherApp {
 		ChromeDriver driver = new ChromeDriver(op);
 		driver.get("chrome-extension://ngeokhpbgoadbpdpnplcminbjhdecjeb/popup.html");
 		//		driver.manage().window().setSize(new Dimension(560, 526));
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		Thread.sleep(5000);
 		WebElement location = driver.findElement(By.id("location"));
 		String defaultLocation = location.getText();

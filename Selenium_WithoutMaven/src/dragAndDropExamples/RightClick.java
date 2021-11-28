@@ -1,6 +1,6 @@
 package dragAndDropExamples;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -16,7 +16,7 @@ public class RightClick {
 		ChromeDriver driver =  new ChromeDriver();
 		driver.get("https://play.letcode.in/contextmenu");
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		WebElement ele = driver.findElement(By.className("mat-list-item-content"));
 		Actions builder = new Actions(driver);
 		builder.contextClick(ele).perform(); // Right click

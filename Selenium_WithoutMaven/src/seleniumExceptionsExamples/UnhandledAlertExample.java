@@ -20,6 +20,6 @@ public class UnhandledAlertExample {
 		WebElement getLabel=driver.findElement(
 		By.xpath("//*[@id='contentblock']/section/div[1]/div/div/label"));
 		
-		
+		getLabel.click();
 	}
 }

@@ -1,5 +1,7 @@
 package waitConceptExamples;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,7 +24,7 @@ public class ExplicitWait_invisibilityOf {
 				driver.get("http://www.leafground.com/pages/disapper.html");
 				
 						
-				WebDriverWait wait = new WebDriverWait(driver, 30);
+				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 				WebElement buttonDisapper = driver.findElement(By.id("btn"));
 				Boolean btn = wait.until(ExpectedConditions.invisibilityOf(buttonDisapper));
 				System.out.println("Button get Disapper : " +btn);

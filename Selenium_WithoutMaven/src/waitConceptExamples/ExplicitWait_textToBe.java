@@ -1,5 +1,7 @@
 package waitConceptExamples;
 
+import java.time.Duration;
+
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -22,7 +24,7 @@ public class ExplicitWait_textToBe {
 		// Navigate to URL
 		driver.get("http://www.leafground.com/pages/TextChange.html");
 		
-		WebDriverWait wait = new WebDriverWait(driver, 30);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		
 		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.id("btn"), "Click ME!"));
 		System.out.println("Text is Visible : "+textVisible);

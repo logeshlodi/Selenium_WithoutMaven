@@ -1,5 +1,7 @@
 package waitConceptExamples;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,7 +24,7 @@ public class ExplicitWait_presenceOfElementLocated {
 		driver.get("http://www.leafground.com/pages/appear.html");
 		
 				
-		WebDriverWait wait = new WebDriverWait(driver, 30);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		
 		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.xpath("//*[contains(text(),'Voila')]"), "Voila! I'm here Guys"));
 		System.out.println("Text is Visible : "+textVisible);

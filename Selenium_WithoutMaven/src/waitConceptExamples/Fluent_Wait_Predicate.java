@@ -9,7 +9,6 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import com.google.common.base.Predicate;
 
-
 public class Fluent_Wait_Predicate {
 
 	public static void main(String[] args) {
@@ -31,14 +30,12 @@ public class Fluent_Wait_Predicate {
 		FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
 		wait.pollingEvery(Duration.ofSeconds(30));
 		wait.withTimeout(Duration.ofSeconds(30));
-		wait.ignoring(NoSuchElementException.class); //make sure that this exception is ignored
+		wait.ignoring(NoSuchElementException.class); // make sure that this exception is ignored
 
-
-		Predicate<WebDriver> predicate = new Predicate<WebDriver>()
-		{
+		Predicate<WebDriver> predicate = new Predicate<WebDriver>() {
 
 			public boolean apply(WebDriver arg0) {
-				
+
 				// find the element
 
 				WebElement ele = arg0.findElement(By.xpath("//p[@id='demo']"));
@@ -51,7 +48,7 @@ public class Fluent_Wait_Predicate {
 
 					System.out.println("Value is >>> " + ele.getAttribute("innerHTML"));
 
-					//return ele;
+					// return ele;
 					return true;
 
 				}
@@ -65,15 +62,13 @@ public class Fluent_Wait_Predicate {
 					return false;
 
 				}
-				
 
 			}
 
 		};
 
+		// wait.until(predicate);
 
-		//wait.until(predicate);
-		
 		driver.quit();
 	}
 }
