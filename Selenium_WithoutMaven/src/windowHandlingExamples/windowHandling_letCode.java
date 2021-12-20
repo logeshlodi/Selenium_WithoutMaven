@@ -14,6 +14,7 @@ public class windowHandling_letCode {
 		
 		ChromeDriver driver = new ChromeDriver();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+		driver.manage().window().maximize();
 		
 		driver.get("https://letcode.in/windows");
 		String windowHandle = driver.getWindowHandle();
@@ -28,6 +29,7 @@ public class windowHandling_letCode {
 		System.out.println(driver.getCurrentUrl());
 		
 		driver.switchTo().window(list.get(0));
+		System.out.println(driver.getCurrentUrl());
 		driver.close();
 		
 		Set<String> windowHandles2 = driver.getWindowHandles();
