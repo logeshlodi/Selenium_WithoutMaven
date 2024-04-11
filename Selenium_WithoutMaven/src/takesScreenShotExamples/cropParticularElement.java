@@ -2,9 +2,10 @@ package takesScreenShotExamples;
 
 import java.io.File;
 
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.io.FileHandler;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -51,7 +52,7 @@ public class cropParticularElement {
 
 		//Save cropped Image at destination location physically.
 		//FileUtils class comes from common.io need to include separately for this feature
-		FileUtils.copyFile(screenshot, new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\CropParticularElement_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\CropParticularElement_"+timestamp+extension));
 
 		driver.quit();
 
