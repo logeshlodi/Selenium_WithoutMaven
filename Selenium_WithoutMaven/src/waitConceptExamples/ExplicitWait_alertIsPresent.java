@@ -23,7 +23,7 @@ public class ExplicitWait_alertIsPresent {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("https://letcode.in/waits");
+		driver.get("https://www.leafground.com/waits.xhtml");
 		
 		WebElement simpleAlert = driver.findElement(By.id("accept"));
 		simpleAlert.click();

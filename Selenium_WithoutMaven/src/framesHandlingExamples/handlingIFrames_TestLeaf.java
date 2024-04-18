@@ -22,7 +22,7 @@ public class handlingIFrames_TestLeaf {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("http://www.leafground.com/pages/frame.html");
+		driver.get("https://www.leafground.com/frame.xhtml");
 		
 		//Switching to single frame
 		driver.switchTo().frame(0); //Switching to first frame using frame(0) if Id or Name is not available lets go with index and it starts from zero

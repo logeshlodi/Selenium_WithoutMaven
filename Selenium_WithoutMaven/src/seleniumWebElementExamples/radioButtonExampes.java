@@ -18,7 +18,7 @@ public class radioButtonExampes {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/radio.html");
+		driver.get("https://www.leafground.com/radio.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		

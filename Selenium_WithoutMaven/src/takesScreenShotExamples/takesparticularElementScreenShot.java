@@ -41,7 +41,7 @@ public class takesparticularElementScreenShot {
 
 		//Save cropped Image at destination location physically.
 		//FileHandler class is inbuilt in Selenium WebDriver
-		FileHandler.copy(screenshot, new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesParticularElementScreenshot_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesParticularElementScreenshot_"+timestamp+extension));
 
 		driver.quit();
 

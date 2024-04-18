@@ -20,7 +20,7 @@ public class handleDropDown_TestLeaf {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/Dropdown.html");
+		driver.get("https://www.leafground.com/select.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 

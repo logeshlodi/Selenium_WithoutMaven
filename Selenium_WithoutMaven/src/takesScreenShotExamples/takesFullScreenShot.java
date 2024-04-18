@@ -39,7 +39,7 @@ public class takesFullScreenShot {
 			String timestamp = new SimpleDateFormat("dd_MMM_yyyy HH_mm_ss").format(new Date());
 			String extension = ".png";
 			//FileHandler class is inbuilt in Selenium WebDriver
-			FileHandler.copy(screenshot, new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshot_"+timestamp+extension));
+			FileHandler.copy(screenshot, new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshot_"+timestamp+extension));
 
 		} catch (IOException e) {
 			System.out.println(e.getMessage());

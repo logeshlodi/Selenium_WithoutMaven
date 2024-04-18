@@ -52,7 +52,7 @@ public class cropParticularElement {
 
 		//Save cropped Image at destination location physically.
 		//FileUtils class comes from common.io need to include separately for this feature
-		FileHandler.copy(screenshot, new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\CropParticularElement_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\CropParticularElement_"+timestamp+extension));
 
 		driver.quit();
 

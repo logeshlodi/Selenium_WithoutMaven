@@ -42,7 +42,7 @@ public class takesScreenShotwithAlert_usingRobot {
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Rectangle rectangle= new Rectangle(screenSize);
 		BufferedImage source = robot.createScreenCapture(rectangle);
-		File destination = new File("E:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshotwithAlert_"+timestamp+extension);
+		File destination = new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshotwithAlert_"+timestamp+extension);
 
 		// capture screenshot and store the image		
 		ImageIO.write(source, "png" , destination);		

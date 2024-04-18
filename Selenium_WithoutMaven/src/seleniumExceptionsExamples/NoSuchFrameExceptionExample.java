@@ -9,7 +9,7 @@ public class NoSuchFrameExceptionExample {
 		// TODO Auto-generated method stub
 		//System.setProperty("webdriver.chrome.driver", "C:\\Users\\Elcot\\Desktop\\drivers\\chromedriver.exe");	
 		WebDriver driver= new ChromeDriver();
-		driver.get("http://www.leafground.com/pages/frame.html");
+		driver.get("http://www.leafground.com/frame.xhtml");
 
 		driver.switchTo().frame(5);
 	}

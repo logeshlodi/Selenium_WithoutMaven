@@ -19,7 +19,7 @@ public class checkBoxExample {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/checkbox.html");
+		driver.get("https://www.leafground.com/checkbox.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		

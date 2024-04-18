@@ -2,14 +2,15 @@ package javascriptExecutorExamples;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+//import org.openqa.selenium.safari.SafariDriver;
 
 public class handleSSLExamples {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
-		WebDriver driver = new SafariDriver();
+		WebDriver driver = new ChromeDriver();
 
         driver.get("https://revoked.badssl.com");
         

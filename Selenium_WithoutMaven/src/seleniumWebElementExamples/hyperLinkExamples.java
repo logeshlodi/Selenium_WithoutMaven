@@ -20,7 +20,7 @@ public class hyperLinkExamples {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/Link.html");
+		driver.get("https://www.leafground.com/link.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 

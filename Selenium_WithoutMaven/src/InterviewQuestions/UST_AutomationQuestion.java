@@ -16,7 +16,7 @@ public class UST_AutomationQuestion {
 		// TODO Auto-generated method stub
 
 		System.setProperty("webdriver.chrome.driver",
-				"E:\\Selenium Automation\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
+				"D:\\Automation Dependency\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
 		WebDriver driver = new ChromeDriver();
 		driver.navigate().to("https://corp.advanceautoparts.com/home/default.aspx");
 		driver.manage().window().maximize();

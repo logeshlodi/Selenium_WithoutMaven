@@ -12,7 +12,7 @@ public class UnhandledAlertExample {
 		//System.setProperty("webdriver.chrome.driver", "C:\\Users\\Elcot\\Desktop\\drivers\\chromedriver.exe");	
 		
 		WebDriver driver= new ChromeDriver();
-		driver.get("http://www.leafground.com/pages/Alert.html");
+		driver.get("http://www.leafground.com/Alert.xhtml");
 		
 		WebElement alert=driver.findElement(By.xpath("//button[contains(text(),'Alert Box')]"));
 		alert.click();
