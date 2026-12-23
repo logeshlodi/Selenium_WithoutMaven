@@ -10,6 +10,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 public class tooltipExample_usingActionClass {
 
 	public static void main(String[] args) {
@@ -19,9 +21,10 @@ public class tooltipExample_usingActionClass {
 		WebDriver driver = new ChromeDriver();
 
 		// CASE 2 : Using Actions class method
-		driver.get("https://demoqa.com/tool-tips");
+		// Local practice page (demoqa.com rebuilt its tooltip page).
+		driver.get(PracticePages.url("tooltip.html"));
 
-		System.out.println("demoqa webpage Displayed");
+		System.out.println("Tooltip page displayed");
 
 		// Maximise browser window
 		driver.manage().window().maximize();

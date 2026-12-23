@@ -42,6 +42,7 @@ seleniumWebElementExamples.handleDropDown_TestLeaf        local    chrome
 seleniumWebElementExamples.hyperLinkExamples              local    chrome
 seleniumWebElementExamples.radioButtonExampes             local    chrome
 seleniumWebElementExamples.tooltipExample_usingTitleAttribute local chrome
+seleniumWebElementExamples.tooltipExample_usingActionClass local   chrome
 waitConceptExamples.ExplicitWait_alertIsPresent           local    chrome
 waitConceptExamples.ExplicitWait_invisibilityOf           local    chrome
 waitConceptExamples.ExplicitWait_presenceOfElementLocated local    chrome
@@ -79,7 +80,6 @@ framesHandlingExamples.handlingIFrames_LetCode            live     chrome
 framesHandlingExamples.handlingIFrames_TestLeaf           live     chrome
 javascriptExecutorExamples.handleSSLExamples              live     chrome
 seleniumWebElementExamples.handleDropDown_letCode         live     chrome
-seleniumWebElementExamples.tooltipExample_usingActionClass live    chrome
 takesScreenShotExamples.cropParticularElement             live     chrome
 takesScreenShotExamples.takesEntireScreen_usingAShot      live     chrome
 takesScreenShotExamples.takesFullScreenShot               live     chrome

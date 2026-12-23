@@ -8,11 +8,11 @@
 </head>
 <body>
   <h1>Alerts practice</h1>
-  <button onclick="alert('I am an alert box!')">Alert Box</button>
-  <button onclick="document.getElementById('result').textContent = confirm('Press a button!') ? 'You pressed OK' : 'You pressed Cancel'">Confirm Box</button>
-  <button onclick="var n = prompt('Your name?'); document.getElementById('result').textContent = 'Hello ' + n">Prompt Box</button>
-  <button onclick="alert('Hello\nHow are you today?')">Line Breaks?</button>
-  <button onclick="document.getElementById('sweet').style.display = 'block'">Sweet Alert</button>
+  <button id="alertBox" onclick="alert('I am an alert box!')">Alert Box</button>
+  <button id="confirmBox" onclick="document.getElementById('result').textContent = confirm('Press a button!') ? 'You pressed OK' : 'You pressed Cancel'">Confirm Box</button>
+  <button id="promptBox" onclick="var n = prompt('Your name?'); document.getElementById('result').textContent = 'Hello ' + n">Prompt Box</button>
+  <button id="lineBreaks" onclick="alert('Hello\nHow are you today?')">Line Breaks?</button>
+  <button id="sweetAlert" onclick="document.getElementById('sweet').style.display = 'block'">Sweet Alert</button>
   <!-- A "sweet alert" is plain HTML on the page, not a browser alert, so you click it like any element. -->
   <div id="sweet"><p>This is a page modal, not a browser alert.</p>
     <button onclick="document.getElementById('sweet').style.display = 'none'">OK</button></div>

@@ -44,12 +44,13 @@ jobs:
           DISPLAY=:99 fluxbox > /dev/null 2>&1 &
           sleep 2
 
-      - name: Edge diagnostics (temporary)
-        continue-on-error: true
+      # The runner image ships Edge with its sandbox helper missing root ownership, so Edge exits at start
+      # ("The SUID sandbox helper binary was found, but is not configured correctly"). This fixes the
+      # runner, not the examples: on a normal desktop install Edge starts as usual.
+      - name: Fix Edge's sandbox on the runner
         run: |
-          which microsoft-edge microsoft-edge-stable msedge || true
-          microsoft-edge --version || true
-          timeout 20 microsoft-edge --no-first-run --disable-gpu --dump-dom about:blank 2>&1 | tail -20 || true
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
 
       - name: Run the live-site examples (Chrome, Firefox and Edge)
         run: ./scripts/run-examples.sh live

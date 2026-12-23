@@ -14,7 +14,7 @@ import support.PracticePages;
 
 public class ExplicitWait_textToBe {
 
-	public static void main(String[] args) throws InterruptedException {
+	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
@@ -36,8 +36,9 @@ public class ExplicitWait_textToBe {
 		simpleAlert.click();
 		
 		
-		Alert alert = driver.switchTo().alert();
-		Thread.sleep(1000);
+		// Wait for the alert instead of a fixed Thread.sleep, and accept it straight away.
+		Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+		System.out.println("Alert says: " + alert.getText());
 		alert.accept();
 		
 		
