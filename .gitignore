@@ -1,12 +1,12 @@
 # Jars are downloaded by scripts/fetch-libs.sh from libraries.txt, so they are never committed.
-Selenium_WithoutMaven/lib/
+/lib/
 # Compiled classes (javac and Eclipse both write here).
-Selenium_WithoutMaven/bin/
+/bin/
 # Files the examples create when they run.
-Selenium_WithoutMaven/output/
-Selenium_WithoutMaven/ScreenShots/*
-!Selenium_WithoutMaven/ScreenShots/.gitkeep
-Selenium_WithoutMaven/Cookies.data
+/output/
+/ScreenShots/*
+!/ScreenShots/.gitkeep
+/Cookies.data
 *.part
 
 # IDE and OS files

@@ -16,9 +16,6 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Selenium_WithoutMaven
     env:
       SE_AVOID_STATS: "true"
     steps:
@@ -65,6 +62,6 @@ jobs:
         with:
           name: example-logs-live
           path: |
-            Selenium_WithoutMaven/output/
-            Selenium_WithoutMaven/ScreenShots/
+            output/
+            ScreenShots/
           if-no-files-found: ignore
