@@ -9,6 +9,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
+import support.PracticePages;
+
 public class handleDropDown_TestLeaf {
 
 	public static void main(String[] args) {
@@ -20,7 +22,8 @@ public class handleDropDown_TestLeaf {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("https://www.leafground.com/select.xhtml");
+		// Local practice page (the public practice page it was written for has changed).
+		driver.get(PracticePages.url("dropdown.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 

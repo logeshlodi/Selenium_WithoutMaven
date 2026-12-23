@@ -7,27 +7,30 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+/**
+ * Interview question: "Name different ways to maximize or size the browser window."
+ * Fixed: the options were created but never passed to ChromeDriver, and the flag was misspelt "==start-maximized".
+ */
 public class differentWays_Maximize {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
+		// Way 1: a Chrome command-line flag, set before the browser starts
 		ChromeOptions options = new ChromeOptions();
-		options.addArguments("==start-maximized");
-		
-		WebDriver driver = new ChromeDriver();
+		options.addArguments("--start-maximized");
+		WebDriver driver = new ChromeDriver(options);
+		try {
+			driver.get("https://www.leafground.com");
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			System.out.println("Started maximized: " + driver.manage().window().getSize());
 
-		// Load app
-		driver.get("http://www.leafground.com");
+			// Way 2: the WebDriver window API
+			driver.manage().window().maximize();
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		
-		//driver.manage().window().maximize();
-		
-		
-		Dimension dimension = new Dimension(800, 500);
-		
-		driver.manage().window().setSize(dimension);
+			// Way 3: an exact size, useful for testing responsive layouts
+			driver.manage().window().setSize(new Dimension(800, 500));
+			System.out.println("After setSize: " + driver.manage().window().getSize());
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

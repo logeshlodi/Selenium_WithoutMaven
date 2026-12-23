@@ -29,7 +29,9 @@ public class takesparticularElementScreenShot {
 		driver.manage().window().maximize();
 
 		// Locate the element on the web page
-		WebElement logo = driver.findElement(By.xpath("//*[@id='app']/header/a/img"));
+		// demoqa.com changed its layout; the "Elements" card title is a stable element on the home page.
+		// (An element screenshot needs a visible element with a size; an image that is still loading has width 0.)
+		WebElement logo = driver.findElement(By.xpath("//h5[text()='Elements']"));
 
 		// Get screenshot of logo
 		File screenshot = ((TakesScreenshot) logo).getScreenshotAs(OutputType.FILE);

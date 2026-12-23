@@ -9,107 +9,70 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
+/**
+ * Reads a web table: headers, rows, cells, a row found by its text, and the row with the lowest progress.
+ * The original TestLeaf table page is no longer online; the local practice-pages/table.html has the same data.
+ * Headers are now in <thead>, so the data rows start at tbody/tr[1].
+ */
 public class dynamicTable_TestLeaf {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-		WebDriver driver=new ChromeDriver();
+		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.url("table.html"));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			WebElement table = driver.findElement(By.id("table_id"));
 
-		// Navigate to URL
-		driver.get("http://www.leafground.com/pages/table.html");
-
-		// To find the Table
-		WebElement findTable = driver.findElement(By.id("table_id"));
-
-		// To find the Header details using the Table
-		List<WebElement> tableHeader = findTable.findElements(By.tagName("th"));
-		int headerSize =tableHeader.size();
-		System.out.println("No of Table Headers : "+headerSize);
-
-		for (WebElement headerElement : tableHeader) {
-
-			String headerValue = headerElement.getText();
-			System.out.println("Header Value : "+headerValue);
-
-		}
-
-		// To find Row details and No of Rows available
-		List<WebElement> allrows = driver.findElements(By.cssSelector("tbody tr"));
-		int rowSize =allrows.size();
-		System.out.println("No of Table Rows : "+rowSize);
-
-		for (WebElement rowElement : allrows) {
-
-			String rowValue = rowElement.getText();
-			System.out.println("Row Values are : "+rowValue);
-
-		}
-
-		// To find Column details and No of Columns available
-		List<WebElement> allcolumns = driver.findElements(By.tagName("td"));
-		int columnSize =allcolumns.size();
-		System.out.println("No of Table Columns : "+columnSize);
-
-		for (WebElement columnElement : allcolumns) {
-
-			String columnValue = columnElement.getText();
-			System.out.println("Column Value is : "+columnValue);
-
-		}
-
-
-		//To check the Vital Task checkbox by finding the string values in rows
-		String scolumnValue = "Learn to interact with Elements"; //String Value is populated by excal sheet in future
-
-		for(int i=2; i <= rowSize; i++)
-		{
-			String sValue=null;
-
-			sValue = driver.findElement(By.xpath("//table/tbody/tr["+i+"]/td[1]")).getText(); //Iterate the all rows in the loop
-			System.out.println(sValue);
-			if(sValue.equalsIgnoreCase(scolumnValue))
-			{
-				
-				WebElement checkboxByText = driver.findElement(By.xpath("//tbody/tr["+i+"]/td[3]/input[1]"));
-				checkboxByText.click();
-				System.out.println(sValue);
-				break;
-				
+			// Header details
+			List<WebElement> tableHeader = table.findElements(By.tagName("th"));
+			System.out.println("No of Table Headers : " + tableHeader.size());
+			for (WebElement headerElement : tableHeader) {
+				System.out.println("Header Value : " + headerElement.getText());
 			}
+
+			// Row details
+			List<WebElement> allRows = table.findElements(By.cssSelector("tbody tr"));
+			int rowSize = allRows.size();
+			System.out.println("No of Table Rows : " + rowSize);
+			for (WebElement rowElement : allRows) {
+				System.out.println("Row Values are : " + rowElement.getText());
+			}
+
+			// Cell details
+			List<WebElement> allCells = table.findElements(By.tagName("td"));
+			System.out.println("No of Table Cells : " + allCells.size());
+
+			// Tick the "Vital Task" box in the row whose first cell has this text
+			String wantedTopic = "Learn to interact with Elements"; // could come from a test data file
+			for (int i = 1; i <= rowSize; i++) {
+				String topic = table.findElement(By.xpath("tbody/tr[" + i + "]/td[1]")).getText();
+				if (topic.equalsIgnoreCase(wantedTopic)) {
+					table.findElement(By.xpath("tbody/tr[" + i + "]/td[3]/input")).click();
+					System.out.println("Ticked the row: " + topic);
+					break;
+				}
+			}
+
+			// Tick the "Vital Task" box in the row with the lowest progress
+			List<Integer> progressValues = new ArrayList<>();
+			for (WebElement row : allRows) {
+				String progress = row.findElements(By.tagName("td")).get(1).getText().replace("%", "");
+				progressValues.add(Integer.parseInt(progress));
+			}
+			System.out.println("Progress values: " + progressValues);
+			String lowest = Collections.min(progressValues) + "%";
+			System.out.println("Lowest progress: " + lowest);
+
+			// \" escapes the quote inside the Java string
+			String xpath = "//td[normalize-space()=\"" + lowest + "\"]/following-sibling::td[1]/input";
+			driver.findElement(By.xpath(xpath)).click();
+			System.out.println("Ticked the row with " + lowest + " progress");
+		} finally {
+			driver.quit();
 		}
-
-		//To click the Vital Task checkbox after finding the Minimum Progress
-		List<Integer> storeProgressInList= new ArrayList<Integer>();
-		
-		for(int i=1; i<rowSize; i++)
-		{
-			
-			List<WebElement> rowsList = allrows.get(i).findElements(By.tagName("td")); //get the all columns by using the WebElement list
-			WebElement findProgress =  rowsList.get(1); //Get the Progress details using get(1)
-			String allProgressName = findProgress.getText().replace("%", "");
-			System.out.println(allProgressName);		
-			storeProgressInList.add(Integer.parseInt(allProgressName));
-			
-		}
-		System.out.println(storeProgressInList);
-
-		String findMin= Collections.min(storeProgressInList).toString()+"%"; //Collections call contains min() function
-
-		System.out.println(findMin); //FInding the Minimum vale in the list
-
-		String finalXpath = "//*[normalize-space()=\""+findMin+"\"]/following::td[1]/input"; //escape characters \" used in string concat
-		System.out.println(finalXpath);
-		WebElement clickMinVital = driver.findElement(By.xpath(finalXpath));
-		clickMinVital.click();
-
-
-		driver.quit();
-
 	}
-
 }

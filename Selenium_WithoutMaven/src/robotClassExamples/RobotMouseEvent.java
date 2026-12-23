@@ -12,6 +12,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import support.PracticePages;
+
 public class RobotMouseEvent {
 
 	public static void main(String[] args) throws InterruptedException, AWTException, IOException {
@@ -21,7 +23,8 @@ public class RobotMouseEvent {
 		// Start browser
 		WebDriver driver = new FirefoxDriver();
 
-		String URL = "http://www.leafground.com/pages/Edit.html";
+		// The old practice page is gone; the local edit page has the same email box.
+		String URL = PracticePages.url("edit.html");
 		// maximize browser
 		driver.manage().window().maximize();
 
@@ -60,11 +63,14 @@ public class RobotMouseEvent {
 
 		//Closes the Desktop Windows popup
 		robot.keyPress(KeyEvent.VK_ENTER);
+		// Always release what you press. A key left pressed stays down for the whole computer after the
+		// program ends: here a stuck Enter key kept answering other programs' dialogs until it was fixed.
+		robot.keyRelease(KeyEvent.VK_ENTER);
 		System.out.println("Closed the windows popup");
 		Thread.sleep(1000);
 
 		// Close the main window 
-		driver.close();
+		driver.quit();
 	}
 
 }

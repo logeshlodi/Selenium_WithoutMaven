@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Local practice page for tooltips stored in attributes. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Tooltip practice</title></head>
+<body>
+  <h1>Tooltip practice</h1>
+  <!-- A native tooltip lives in the title attribute. -->
+  <label for="age">Your age:</label> <input id="age" title="We ask for your age only for statistical purposes.">
+  <!-- Bootstrap-style tooltips keep the text in a data attribute (data-bs-title in Bootstrap 5,
+       data-original-title in Bootstrap 3 and 4). -->
+  <p><a href="#" data-bs-toggle="tooltip" data-bs-title="Hooray!" data-original-title="Hooray!">Hover over me</a></p>
+  <!-- A tooltip drawn by the page's own script: it only exists in the page while the mouse is over the box,
+       so you hover with the Actions class, then wait for it. -->
+  <p><input id="toolTipTextField" placeholder="Hover me to see"></p>
+  <script>
+    var field = document.getElementById("toolTipTextField");
+    field.addEventListener("mouseover", function () {
+      if (document.getElementById("textFieldToolTip")) { return; }
+      var tip = document.createElement("div");
+      tip.id = "textFieldToolTip";
+      tip.setAttribute("role", "tooltip");
+      tip.textContent = "You hovered over the " + "text field";
+      field.insertAdjacentElement("afterend", tip);
+    });
+    field.addEventListener("mouseout", function () {
+      var tip = document.getElementById("textFieldToolTip");
+      if (tip) { tip.remove(); }
+    });
+  </script>
+</body>
+</html>

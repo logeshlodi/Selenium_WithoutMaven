@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- Local practice page for file uploads. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Upload practice</title></head>
+<body>
+  <h1>Upload practice</h1>
+  <input type="file" name="filename" id="filename"
+         onchange="document.getElementById('chosen').textContent = this.files.length ? this.files[0].name : ''">
+  <p>Chosen file: <span id="chosen"></span></p>
+</body>
+</html>

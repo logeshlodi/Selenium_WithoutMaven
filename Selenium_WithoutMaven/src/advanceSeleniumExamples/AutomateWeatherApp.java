@@ -10,6 +10,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+/*
+ * Loads a third-party Chrome extension (.crx) and drives its pop-up page.
+ * Run this one by hand: current Chrome releases may refuse old extensions, and the
+ * extension itself depends on its publisher's weather service.
+ */
 public class AutomateWeatherApp {
 
 	public static void main(String[] args) throws InterruptedException {
@@ -31,6 +36,7 @@ public class AutomateWeatherApp {
 		search.sendKeys(Keys.ENTER, Keys.ENTER);
 		Thread.sleep(5000);
 		System.out.println(location.getText());
+		driver.quit();
 
 
 	}

@@ -1,11 +1,14 @@
 package framesHandlingExamples;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 
 
@@ -37,9 +40,15 @@ public class handlingIFrames_TestLeaf {
 		
 		
 		//Switching to Nested Frames
-		driver.switchTo().frame(1).switchTo().frame("frame2");
+		// Switch by WebElement: find the outer frame by its src, then the inner frame by its name.
+		// (Indexes change whenever the site adds a frame; the first version used frame(1) and broke.)
+		// frameToBeAvailableAndSwitchToIt waits until the frame has loaded, then switches into it.
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		// The outer frame loads page.xhtml, which holds the inner frame named "frame2".
+		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(By.cssSelector("iframe[src*='page.xhtml']")));
+		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame2"));
 		
-		WebElement clickCheckboxinNestedFrame = driver.findElement(By.id("Click1"));
+		WebElement clickCheckboxinNestedFrame = driver.findElement(By.tagName("button"));
 		clickCheckboxinNestedFrame.click();
 		String secondClickText = clickCheckboxinNestedFrame.getText();
 		System.out.println(secondClickText);

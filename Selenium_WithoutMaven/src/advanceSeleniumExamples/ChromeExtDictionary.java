@@ -8,6 +8,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.Select;
 
+/*
+ * Loads a third-party Chrome extension (.crx) and drives its options and pop-up pages.
+ * Run this one by hand: current Chrome releases may refuse old extensions.
+ */
 public class ChromeExtDictionary {
 
 	public static void main(String[] args) throws InterruptedException {
@@ -23,7 +27,7 @@ public class ChromeExtDictionary {
         new Select(lanSel).selectByVisibleText("Hindi");
         driver.findElement(By.id("save-btn")).click();
         getData(driver);
-
+        driver.quit();
     }
 
     private static void getData(ChromeDriver driver) throws InterruptedException {

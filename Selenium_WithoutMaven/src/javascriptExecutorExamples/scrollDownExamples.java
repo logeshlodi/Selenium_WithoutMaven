@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class scrollDownExamples {
 
 	public static void main(String[] args) throws InterruptedException {
@@ -19,7 +21,8 @@ public class scrollDownExamples {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.echoecho.com/htmlforms11.htm");
+		// The first version used a forms tutorial site; this local page is long enough to scroll.
+		driver.get(PracticePages.url("long-page.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		

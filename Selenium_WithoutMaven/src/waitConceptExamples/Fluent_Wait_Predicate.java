@@ -1,74 +1,46 @@
 package waitConceptExamples;
 
 import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
-import com.google.common.base.Predicate;
 
+import support.PracticePages;
+
+/**
+ * FluentWait with a true/false condition.
+ *
+ * The first version built a Guava Predicate and never used it (wait.until(predicate) was commented out),
+ * because Selenium 3.x removed until(Predicate). In Selenium 4 a condition is any
+ * Function<WebDriver, Boolean>; the wait ends when it returns true. A lambda is the simplest way to write it.
+ */
 public class Fluent_Wait_Predicate {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stubWebDriver driver = new FirefoxDriver();
-
-		// Start browser
-
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.url("waits.html"));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			// Click on timer so clock will start; after 5 seconds the text changes to WebDriver
+			driver.findElement(By.xpath("//button[text()='Click me to start timer']")).click();
 
-		driver.get("http://seleniumpractise.blogspot.in/2016/08/how-to-use-explicit-wait-in-selenium.html");
+			FluentWait<WebDriver> wait = new FluentWait<>(driver)
+					.pollingEvery(Duration.ofSeconds(1))
+					.withTimeout(Duration.ofSeconds(30))
+					.ignoring(NoSuchElementException.class); // make sure that this exception is ignored
 
-		// Click on timer so clock will start
-
-		driver.findElement(By.xpath("//button[text()='Click me to start timer']")).click();
-
-		FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
-		wait.pollingEvery(Duration.ofSeconds(30));
-		wait.withTimeout(Duration.ofSeconds(30));
-		wait.ignoring(NoSuchElementException.class); // make sure that this exception is ignored
-
-		Predicate<WebDriver> predicate = new Predicate<WebDriver>() {
-
-			public boolean apply(WebDriver arg0) {
-
-				// find the element
-
-				WebElement ele = arg0.findElement(By.xpath("//p[@id='demo']"));
-
-				// Will capture the inner Text and will compare will WebDriver
-
-				// If condition is true then it will return the element and wait will be over
-
-				if (ele.getAttribute("innerHTML").equalsIgnoreCase("WebDriver")) {
-
-					System.out.println("Value is >>> " + ele.getAttribute("innerHTML"));
-
-					// return ele;
-					return true;
-
-				}
-
-				// If condition is not true then it will return null and it will keep checking
-				// until condition is not true
-
-				else {
-					System.out.println("Value is >>> " + ele.getAttribute("innerHTML"));
-
-					return false;
-
-				}
-
-			}
-
-		};
-
-		// wait.until(predicate);
-
-		driver.quit();
+			Boolean ready = wait.until(d -> {
+				String text = d.findElement(By.id("demo")).getText();
+				System.out.println("Value is >>> " + text);
+				return text.equalsIgnoreCase("WebDriver");
+			});
+			System.out.println("Condition met: " + ready);
+		} finally {
+			driver.quit();
+		}
 	}
 }

@@ -11,6 +11,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 public class ExplicitWait_alertIsPresent {
 
 	public static void main(String[] args) {
@@ -23,12 +25,13 @@ public class ExplicitWait_alertIsPresent {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("https://www.leafground.com/waits.xhtml");
+		// Local practice page: every element on it changes after a delay.
+		driver.get(PracticePages.url("waits.html"));
 		
 		WebElement simpleAlert = driver.findElement(By.id("accept"));
 		simpleAlert.click();
 		
-		//Wait for Alert for 30secs, if it is 10Secs throws exceptionSS
+		//Wait up to 30 seconds for the alert; the page opens it after 2 seconds
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 

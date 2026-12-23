@@ -4,11 +4,13 @@ import java.io.File;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.io.FileHandler;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.time.Duration;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -26,7 +28,10 @@ public class cropParticularElement {
 		driver.manage().window().maximize();
 
 		// Locate the element on the web page
-		WebElement logo = driver.findElement(By.xpath("//*[@id='app']/header/a/img"));
+		// demoqa.com changed its layout; the banner image is a stable element on the home page.
+		WebElement logo = driver.findElement(By.cssSelector("img.banner-image"));
+		// An image has width 0 until it has loaded, and getSubimage cannot crop 0 pixels, so wait for its size.
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> logo.getSize().getWidth() > 0);
 
 		// Get screenshot of the visible part of the web page
 		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);

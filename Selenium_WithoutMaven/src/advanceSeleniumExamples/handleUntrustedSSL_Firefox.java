@@ -1,24 +1,35 @@
 package advanceSeleniumExamples;
 
+import org.openqa.selenium.InsecureCertificateException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
+/**
+ * Untrusted (self-signed) certificate in Firefox, both ways:
+ * 1. acceptInsecureCerts = false (the default): Selenium throws InsecureCertificateException.
+ * 2. acceptInsecureCerts = true: the page opens.
+ * Live site: badssl.com, which serves broken certificates on purpose.
+ */
 public class handleUntrustedSSL_Firefox {
 
 	public static void main(String[] args) {
-
-		//Creating an object of the FirefoxOptions Class
-		FirefoxOptions firefoxOptions = new FirefoxOptions();
-				
-		//Using the setAcceptInsecureCerts() method to pass parameter as False
-		firefoxOptions.setAcceptInsecureCerts(false);
-				
-		WebDriver driver = new FirefoxDriver(firefoxOptions);
-		
-		driver.get("https://self-signed.badssl.com/");
-		System.out.println("The page title is : " +driver.getTitle());
-		driver.quit();
+		open(false);
+		open(true);
 	}
 
+	private static void open(boolean acceptInsecureCerts) {
+		FirefoxOptions firefoxOptions = new FirefoxOptions();
+		firefoxOptions.setAcceptInsecureCerts(acceptInsecureCerts);
+		WebDriver driver = new FirefoxDriver(firefoxOptions);
+		try {
+			driver.get("https://self-signed.badssl.com/");
+			System.out.println("acceptInsecureCerts=" + acceptInsecureCerts + ": page title is " + driver.getTitle());
+		} catch (InsecureCertificateException e) {
+			System.out.println("acceptInsecureCerts=" + acceptInsecureCerts + ": Firefox refused the certificate ("
+					+ e.getClass().getSimpleName() + ")");
+		} finally {
+			driver.quit();
+		}
+	}
 }

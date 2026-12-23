@@ -10,9 +10,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 public class ExplicitWait_textToBe {
 
-	public static void main(String[] args) throws InterruptedException {
+	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
@@ -22,19 +24,21 @@ public class ExplicitWait_textToBe {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("http://www.leafground.com/pages/TextChange.html");
+		// Local practice page: every element on it changes after a delay.
+		driver.get(PracticePages.url("waits.html"));
 		
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		
-		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.id("btn"), "Click ME!"));
+		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.id("changeText"), "Click ME!"));
 		System.out.println("Text is Visible : "+textVisible);
 		
 		WebElement simpleAlert = driver.findElement(By.xpath("//*[text()='Click ME!']"));
 		simpleAlert.click();
 		
 		
-		Alert alert = driver.switchTo().alert();
-		Thread.sleep(1000);
+		// Wait for the alert instead of a fixed Thread.sleep, and accept it straight away.
+		Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+		System.out.println("Alert says: " + alert.getText());
 		alert.accept();
 		
 		

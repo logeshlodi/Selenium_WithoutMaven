@@ -36,7 +36,8 @@ public class handlingIFrames_LetCode {
 		secondName.sendKeys("V");
 
 		//Switch to Inner Frame
-		driver.switchTo().frame(1);
+		// Switch by WebElement: the inner frame is found by its src (its index changed when the site was rebuilt).
+		driver.switchTo().frame(driver.findElement(By.cssSelector("iframe[src*='innerframe']")));
 		WebElement email = driver.findElement(By.name("email"));
 		email.sendKeys("log@gmail.com");
 

@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class editFieldsExamples {
 
 	public static void main(String[] args) {
@@ -19,12 +21,13 @@ public class editFieldsExamples {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/Edit.html");
+		// Local practice page (the public practice page it was written for has changed).
+		driver.get(PracticePages.url("edit.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
 		WebElement email = driver.findElement(By.id("email"));
-		email.sendKeys("lodi@gmail.com");
+		email.sendKeys("learner@example.com");
 		
 		WebElement appendText = driver.findElement(By.xpath("//input[contains(@value,'Append')]"));
 		appendText.sendKeys("Text"+Keys.TAB);
@@ -36,7 +39,8 @@ public class editFieldsExamples {
 		WebElement clearText = driver.findElement(By.xpath("//input[contains(@value,'Clear')]"));
 		clearText.clear();
 		
-		WebElement disabledText = driver.findElement(By.xpath("//label[starts-with(text(),'Confirm')]"));
+		// Fixed: isEnabled() must be asked of the input box itself, not of its label (a label is always "enabled").
+		WebElement disabledText = driver.findElement(By.id("disabledField"));
 		boolean textBoxDisable = disabledText.isEnabled();
 		System.out.println("Text Disable is : "+textBoxDisable);
 		
