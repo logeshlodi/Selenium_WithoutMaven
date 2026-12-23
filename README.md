@@ -172,3 +172,8 @@ The examples were written while learning from public practice sites and courses,
 Other practice sites used: [jQuery UI demos](https://jqueryui.com), [the-internet](https://the-internet.herokuapp.com),
 [DEMOQA](https://demoqa.com) and [badssl.com](https://badssl.com). The local practice pages in `practice-pages/`
 were written for this repository.
+
+## License
+
+The code and the local practice pages are released under the [MIT License](LICENSE).
+The third-party browser extensions in `Extension/` belong to their publishers and are not covered by it.

@@ -200,7 +200,6 @@ or Chrome DevTools `Page.captureScreenshot` with `captureBeyondViewport`) and dr
 ## Future improvements
 
 **High priority**
-- Decide on a licence (none yet, so others may not legally reuse the code).
 - Decide whether to keep the third-party `.crx` files.
 
 **Medium priority**

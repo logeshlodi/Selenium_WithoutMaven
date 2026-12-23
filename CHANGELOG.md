@@ -28,3 +28,4 @@
 ### Documentation (pull request 3)
 - New README, learning roadmap, interview preparation, enterprise notes, setup and troubleshooting guide,
   modernization and validation report, contributing guide, security policy, templates.
+- MIT licence (`LICENSE`).
