@@ -4,7 +4,7 @@
 #   ./scripts/run-examples.sh live            # the public-site examples
 #   ./scripts/run-examples.sh offline local live
 # An example passes when it exits with code 0 within EXAMPLE_TIMEOUT seconds (default 120).
-# Browser examples open real windows; on a Linux server run this under xvfb-run.
+# Browser examples open real windows; on a Linux server give them a virtual screen first (see .github/workflows/build.yml).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -47,7 +47,8 @@ while read -r class kind browser _; do
   printf '%-60s %-8s %s (%ss)\n' "$class" "$kind" "$result" "$seconds"
   if [[ $code -ne 0 ]]; then
     echo "----- last lines of $logs/$class.log -----"
-    grep -v 'JAVA_TOOL_OPTIONS' "$logs/$class.log" | tail -15
+    # Skip stack-trace lines so the message itself shows.
+    grep -vE 'JAVA_TOOL_OPTIONS|^[[:space:]]+at |^[[:space:]]+\.\.\. [0-9]+ more' "$logs/$class.log" | tail -12
     echo "-----"
   fi
 done <examples.txt

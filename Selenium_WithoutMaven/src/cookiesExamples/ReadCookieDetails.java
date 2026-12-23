@@ -4,11 +4,14 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * Logs in, then saves every cookie to output/Cookies.data so useStoredCookie can log in again without the form.
@@ -32,6 +35,8 @@ public class ReadCookieDetails {
 			driver.findElement(By.id("username")).sendKeys("tomsmith");
 			driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");
 			driver.findElement(By.cssSelector("button[type='submit']")).click();
+			// Wait until the login has finished: the site sets the logged-in session cookie on the next page.
+			new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.urlContains("/secure"));
 			System.out.println("Logged in, now on: " + driver.getCurrentUrl());
 
 			File file = new File("output/Cookies.data");
