@@ -63,6 +63,9 @@ public class RobotMouseEvent {
 
 		//Closes the Desktop Windows popup
 		robot.keyPress(KeyEvent.VK_ENTER);
+		// Always release what you press. A key left pressed stays down for the whole computer after the
+		// program ends: here a stuck Enter key kept answering other programs' dialogs until it was fixed.
+		robot.keyRelease(KeyEvent.VK_ENTER);
 		System.out.println("Closed the windows popup");
 		Thread.sleep(1000);
 

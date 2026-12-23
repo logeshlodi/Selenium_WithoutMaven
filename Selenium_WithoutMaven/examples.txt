@@ -33,7 +33,7 @@ seleniumExceptionsExamples.NoSuchFrameExceptionExample    local    chrome
 seleniumExceptionsExamples.NoSuchSessionExceptionExample  local    chrome
 seleniumExceptionsExamples.StaleElementReferenceExample   local    chrome
 seleniumExceptionsExamples.UnhandledAlertExample          local    chrome
-seleniumWebElementExamples.alertExamples                  local    firefox
+seleniumWebElementExamples.alertExamples                  local    chrome
 seleniumWebElementExamples.autoCompletionExamples         local    chrome
 seleniumWebElementExamples.buttonExamples                 local    chrome
 seleniumWebElementExamples.checkBoxExample                local    chrome
@@ -46,7 +46,7 @@ seleniumWebElementExamples.tooltipExample_usingActionClass local   chrome
 waitConceptExamples.ExplicitWait_alertIsPresent           local    chrome
 waitConceptExamples.ExplicitWait_invisibilityOf           local    chrome
 waitConceptExamples.ExplicitWait_presenceOfElementLocated local    chrome
-waitConceptExamples.ExplicitWait_textToBe                 local    firefox
+waitConceptExamples.ExplicitWait_textToBe                 local    chrome
 waitConceptExamples.FluentWaitExample                     local    chrome
 waitConceptExamples.Fluent_Wait_Function                  local    chrome
 waitConceptExamples.Fluent_Wait_Predicate                 local    chrome

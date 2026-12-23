@@ -5,7 +5,7 @@ import java.time.Duration;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -18,14 +18,11 @@ import support.PracticePages;
  * Good habit: wait for the alert with ExpectedConditions.alertIsPresent() rather than switching straight away,
  * and handle it at once. While an alert is open, any other command makes the browser close it for you.
 
- * This example uses Firefox. On Linux CI, Chrome 159's driver sometimes still reports a dialog as open (or
- * closed) for a moment after accept() or dismiss(), which made a script with several dialogs in a row fail
- * at random. The WebDriver code is the same for every browser: swap FirefoxDriver for ChromeDriver to try Chrome.
  */
 public class alertExamples {
 
 	public static void main(String[] args) {
-		WebDriver driver = new FirefoxDriver();
+		WebDriver driver = new ChromeDriver();
 		try {
 			driver.manage().window().maximize();
 			driver.get(PracticePages.url("alerts.html"));

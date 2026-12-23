@@ -6,24 +6,19 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import support.PracticePages;
 
-/**
- * This example uses Firefox. On Linux CI, Chrome 159's driver sometimes still reports a dialog as open (or
- * closed) for a moment after accept() or dismiss(), which made a script with several dialogs in a row fail
- * at random. The WebDriver code is the same for every browser: swap FirefoxDriver for ChromeDriver to try Chrome.
- */
 public class ExplicitWait_textToBe {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-		WebDriver driver = new FirefoxDriver();
+		WebDriver driver = new ChromeDriver();
 
 		// Maximize browser
 		driver.manage().window().maximize();
