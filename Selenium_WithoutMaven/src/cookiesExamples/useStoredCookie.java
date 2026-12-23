@@ -33,7 +33,9 @@ public class useStoredCookie {
 			// 1. Open the site so the browser is on the cookies' domain.
 			driver.get("https://the-internet.herokuapp.com/");
 
-			// 2. Add each saved cookie.
+			// 2. Remove the fresh cookies the site just gave this new browser, then add each saved cookie.
+			//    Otherwise the site sees two session cookies and may read the new, logged-out one.
+			driver.manage().deleteAllCookies();
 			try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
 				String line;
 				while ((line = reader.readLine()) != null) {

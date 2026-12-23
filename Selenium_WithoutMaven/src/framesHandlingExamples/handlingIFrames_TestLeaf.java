@@ -37,9 +37,11 @@ public class handlingIFrames_TestLeaf {
 		
 		
 		//Switching to Nested Frames
-		driver.switchTo().frame(1).switchTo().frame("frame2");
+		// Switch by WebElement: find the outer frame by its src, then the inner frame by its name.
+		// (Indexes change whenever the site adds a frame; the first version used frame(1) and broke.)
+		driver.switchTo().frame(driver.findElement(By.cssSelector("iframe[src*='nested']"))).switchTo().frame("frame2");
 		
-		WebElement clickCheckboxinNestedFrame = driver.findElement(By.id("Click1"));
+		WebElement clickCheckboxinNestedFrame = driver.findElement(By.tagName("button"));
 		clickCheckboxinNestedFrame.click();
 		String secondClickText = clickCheckboxinNestedFrame.getText();
 		System.out.println(secondClickText);

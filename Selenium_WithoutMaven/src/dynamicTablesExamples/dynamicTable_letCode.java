@@ -39,7 +39,10 @@ public class dynamicTable_letCode {
 			System.out.println(text);
 			if(text.equals("Chatterjee")) {
 				WebElement input = rows.get(3).findElement(By.tagName("input"));
-				input.click();
+				// The page draws its own styled checkbox and hides the real <input>, so a normal click fails with
+				// ElementNotInteractableException. A JavaScript click works on hidden elements; use it only when
+				// a real user would click something else (here, the styled box) to get the same result.
+				driver.executeScript("arguments[0].click();", input);
 				break;
 			}
 			

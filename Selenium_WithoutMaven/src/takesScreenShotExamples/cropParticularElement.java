@@ -26,7 +26,8 @@ public class cropParticularElement {
 		driver.manage().window().maximize();
 
 		// Locate the element on the web page
-		WebElement logo = driver.findElement(By.xpath("//*[@id='app']/header/a/img"));
+		// demoqa.com changed its layout; the banner image is a stable element on the home page.
+		WebElement logo = driver.findElement(By.cssSelector("img.banner-image"));
 
 		// Get screenshot of the visible part of the web page
 		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);

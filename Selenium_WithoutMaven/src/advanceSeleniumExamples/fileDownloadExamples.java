@@ -33,6 +33,8 @@ public class fileDownloadExamples {
 		Map<String, Object> prefs = new HashMap<>();
 		prefs.put("download.default_directory", downloadFolder.getPath());
 		prefs.put("download.prompt_for_download", false);
+		// Chrome asks before a page downloads a second file; 1 = allow without asking.
+		prefs.put("profile.default_content_setting_values.automatic_downloads", 1);
 		ChromeOptions options = new ChromeOptions();
 		options.setExperimentalOption("prefs", prefs);
 

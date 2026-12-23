@@ -44,6 +44,13 @@ jobs:
           DISPLAY=:99 fluxbox > /dev/null 2>&1 &
           sleep 2
 
+      - name: Edge diagnostics (temporary)
+        continue-on-error: true
+        run: |
+          which microsoft-edge microsoft-edge-stable msedge || true
+          microsoft-edge --version || true
+          timeout 20 microsoft-edge --no-first-run --disable-gpu --dump-dom about:blank 2>&1 | tail -20 || true
+
       - name: Run the live-site examples (Chrome, Firefox and Edge)
         run: ./scripts/run-examples.sh live
 
