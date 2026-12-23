@@ -16,7 +16,7 @@ Install a JDK from [Adoptium Temurin](https://adoptium.net/) (or your company's 
 
 ```bash
 git clone https://github.com/logeshlodi/Selenium_WithoutMaven.git
-cd Selenium_WithoutMaven/Selenium_WithoutMaven
+cd Selenium_WithoutMaven
 ./scripts/fetch-libs.sh      # 1. download the jars into lib/ (checks every SHA-256)
 ./scripts/build.sh           # 2. compile src/ into bin/
 ./scripts/run.sh seleniumWebElementExamples.alertExamples   # 3. run one example

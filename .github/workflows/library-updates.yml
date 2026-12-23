@@ -13,9 +13,6 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Selenium_WithoutMaven
     steps:
       - uses: actions/checkout@v7
       - name: Check Maven Central for newer releases

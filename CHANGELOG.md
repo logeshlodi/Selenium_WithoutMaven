@@ -1,5 +1,10 @@
 # Changelog
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `Selenium_WithoutMaven/` subfolder to the repository root, so a clone opens
+  straight into the project. CI, Dependabot, ignore rules and docs now use root paths.
+
 ## 2026-12 modernization
 
 ### Build and tooling (pull request 1)

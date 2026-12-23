@@ -5,7 +5,7 @@ Thank you for helping improve this learning repository. Its goal is that every e
 ## Ground rules
 
 - **Keep the no-build-tool lesson.** Do not add Maven or Gradle files to the project. Jars are listed in
-  `Selenium_WithoutMaven/libraries.txt` and downloaded by `scripts/fetch-libs.sh`.
+  `libraries.txt` and downloaded by `scripts/fetch-libs.sh`.
 - **One idea per example.** Prefer a plain `main` method with comments over helpers and frameworks.
 - **No `Thread.sleep` to wait for the page.** Use an explicit wait. (A short sleep for the Robot class, which
   works outside the browser, is fine with a comment.)

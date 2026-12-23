@@ -35,7 +35,6 @@ you will know what it is doing for you.
 ## Quick start
 
 ```bash
-cd Selenium_WithoutMaven
 ./scripts/fetch-libs.sh        # downloads the 42 jars in libraries.txt into lib/ and checks each SHA-256
 ./scripts/build.sh             # compiles every example into bin/ with javac
 ./scripts/run.sh seleniumWebElementExamples.alertExamples   # runs one example
@@ -45,7 +44,6 @@ cd Selenium_WithoutMaven
 Windows (PowerShell):
 
 ```powershell
-cd Selenium_WithoutMaven
 powershell -ExecutionPolicy Bypass -File scripts\fetch-libs.ps1
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1 seleniumWebElementExamples.alertExamples
@@ -86,7 +84,7 @@ leafground.com), which are checked on pull requests and every week.
 ## Folder structure
 
 ```
-Selenium_WithoutMaven/              Eclipse project
+Selenium_WithoutMaven/              repository root, the Eclipse project
   libraries.txt  examples.txt       jar list and example list
   scripts/                          fetch, build, run, run-examples, maintenance
   src/
