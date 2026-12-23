@@ -1,57 +1,57 @@
 package windowHandlingExamples;
 
+import java.time.Duration;
 import java.util.Iterator;
 import java.util.Set;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
+/**
+ * Closes every pop-up window and returns to the main one, using an Iterator over the window handles.
+ * The first version relied on a job site that used to open advert pop-ups on load; it no longer does,
+ * so the local practice-pages/windows.html opens two pop-ups when you click a button.
+ */
 public class windowHandling_LearnAutomation {
 
 	public static void main(String[] args) {
-
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-		WebDriver driver=new ChromeDriver();
+		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.url("windows.html"));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			// It will return the parent window name as a String
+			String parent = driver.getWindowHandle();
+			System.out.println("Parent Window : " + parent);
 
-		// Load app
-		driver.get("http://www.naukri.com/");
+			driver.findElement(By.id("openPopups")).click();
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> d.getWindowHandles().size() == 3);
 
-		// It will return the parent window name as a String
-		String parent=driver.getWindowHandle();
-		System.out.println("Parent Window : "+parent);
+			// This will return the handles of every window opened by WebDriver
+			Set<String> handles = driver.getWindowHandles();
 
-		// This will return the number of windows opened by Webdriver and will return Set of St//rings
-		Set<String>s1=driver.getWindowHandles();
-
-		// Now we will iterate using Iterator
-		Iterator<String> I1= s1.iterator();
-
-		while(I1.hasNext())
-		{
-
-			String child_window=I1.next();
-			System.out.println("Child Windows in Iterator : " +child_window);
-
-			// Here we will compare if parent window is not equal to child window then we            will close
-
-			if(!parent.equals(child_window))
-			{
-				driver.switchTo().window(child_window);
-
-				System.out.println(driver.switchTo().window(child_window).getTitle());
-
-				driver.close();
+			// Now we will iterate using Iterator
+			Iterator<String> iterator = handles.iterator();
+			while (iterator.hasNext()) {
+				String childWindow = iterator.next();
+				System.out.println("Window in Iterator : " + childWindow);
+				// Close every window that is not the parent
+				if (!parent.equals(childWindow)) {
+					System.out.println("Closing: " + driver.switchTo().window(childWindow).getCurrentUrl());
+					driver.close();
+				}
 			}
 
+			// once all pop-ups are closed, switch to parent window
+			driver.switchTo().window(parent);
+			System.out.println("Switched to Parent Window : " + driver.getTitle());
+		} finally {
+			driver.quit();
 		}
-		// once all pop up closed now switch to parent window
-		driver.switchTo().window(parent);
-		System.out.println("Switch to Parent Window : "+parent);
-
-		driver.quit();
-
 	}
-
 }

@@ -9,6 +9,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 public class ExplicitWait_presenceOfElementLocated {
 
 	public static void main(String[] args) {
@@ -21,7 +23,8 @@ public class ExplicitWait_presenceOfElementLocated {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("http://www.leafground.com/pages/appear.html");
+		// Local practice page: every element on it changes after a delay.
+		driver.get(PracticePages.url("waits.html"));
 		
 				
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));

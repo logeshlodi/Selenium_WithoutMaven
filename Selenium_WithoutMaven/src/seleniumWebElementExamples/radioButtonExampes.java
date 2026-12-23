@@ -7,6 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class radioButtonExampes {
 
 	public static void main(String[] args) {
@@ -18,15 +20,16 @@ public class radioButtonExampes {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("https://www.leafground.com/radio.xhtml");
+		// Local practice page (the public practice page it was written for has changed).
+		driver.get(PracticePages.url("radio.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
 		WebElement firstRadioButton = driver.findElement(By.id("yes"));
 		firstRadioButton.click();
 		
-		WebElement button1 = driver.findElement(By.xpath("//*[@id=\"contentblock\"]/section/div[2]/div/div/label[2]/input"));
-		WebElement button2 = driver.findElement(By.xpath("//*[@id=\"contentblock\"]/section/div[2]/div/div/label[3]/input"));
+		WebElement button1 = driver.findElement(By.id("unchecked"));
+		WebElement button2 = driver.findElement(By.id("checked"));
 		
 		boolean radioButton1 = button1.isSelected();
 		boolean radioButton2 = button2.isSelected();

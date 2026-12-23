@@ -12,6 +12,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import support.PracticePages;
+
 public class RobotMouseEvent {
 
 	public static void main(String[] args) throws InterruptedException, AWTException, IOException {
@@ -21,7 +23,8 @@ public class RobotMouseEvent {
 		// Start browser
 		WebDriver driver = new FirefoxDriver();
 
-		String URL = "http://www.leafground.com/pages/Edit.html";
+		// The old practice page is gone; the local edit page has the same email box.
+		String URL = PracticePages.url("edit.html");
 		// maximize browser
 		driver.manage().window().maximize();
 
@@ -64,7 +67,7 @@ public class RobotMouseEvent {
 		Thread.sleep(1000);
 
 		// Close the main window 
-		driver.close();
+		driver.quit();
 	}
 
 }

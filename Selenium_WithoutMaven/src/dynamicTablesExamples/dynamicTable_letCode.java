@@ -23,7 +23,9 @@ public class dynamicTable_letCode {
 		System.out.println("Rows size: "+size);
 		if(size == 3) {
 			System.out.println("Pass");
-		}else System.out.println("fail");
+		} else {
+			throw new AssertionError("fail: expected 3 rows but found " + size);
+		}
 		/*for (WebElement row : allrows) {
 			List<WebElement> colums = row.findElements(By.tagName("td"));
 			WebElement firstColumn = colums.get(0);
@@ -45,7 +47,7 @@ public class dynamicTable_letCode {
 		
 		
 		
-//		driver.quit();
+		driver.quit();
 	}
 	
 }

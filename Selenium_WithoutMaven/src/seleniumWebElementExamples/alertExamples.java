@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class alertExamples {
 
 	public static void main(String[] args) {
@@ -21,7 +23,8 @@ public class alertExamples {
 		// Load app
 		//driver.get("https://jqueryui.com/tooltip/");
 		
-		driver.get("https://www.leafground.com/alert.xhtml");
+		// Local practice page (the public practice page it was written for has changed).
+		driver.get(PracticePages.url("alerts.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		

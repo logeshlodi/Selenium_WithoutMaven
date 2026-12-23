@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Local stand-in for a search engine's home and results page.
+     Real search engines block automated browsers with bot checks, so examples that
+     used Google now use this page. It keeps the same names (q, btnK, #search). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practice Search</title>
+  <style>
+    a.lang { text-decoration: none; }
+    a.lang:hover { text-decoration: underline; }
+    ul[role=listbox] { list-style: none; padding: 0; margin: 0; border: 1px solid #ccc; width: 300px; }
+    ul[role=listbox] li { padding: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Practice Search</h1>
+  <form id="searchForm" onsubmit="showResults(); return false;">
+    <input name="q" id="q" autofocus autocomplete="off" aria-label="Search" style="width: 300px">
+    <ul role="listbox" id="suggestions" hidden></ul>
+    <input type="submit" name="btnK" value="Search">
+  </form>
+  <p>Also offered in: <a class="lang" href="#tamil">தமிழ்</a> <a class="lang" href="#hindi">हिन्दी</a></p>
+
+  <div id="search" hidden>
+    <h2 id="resultTitle"></h2>
+  </div>
+
+  <script>
+    var words = ["cast", "season 1", "books", "filming locations", "theme music"];
+    var box = document.getElementById("q");
+    var list = document.getElementById("suggestions");
+    box.addEventListener("input", function () {
+      list.innerHTML = "";
+      if (!box.value) { list.hidden = true; return; }
+      words.forEach(function (word) {
+        var li = document.createElement("li");
+        li.textContent = box.value.trim() + " " + word;
+        li.onclick = function () { box.value = li.textContent; list.hidden = true; showResults(); };
+        list.appendChild(li);
+      });
+      // Suggestions arrive a moment later, like a real search box.
+      list.hidden = true;
+      setTimeout(function () { list.hidden = false; }, 300);
+    });
+
+    function showResults() {
+      var term = box.value.trim();
+      // Replacing the form makes earlier references to the search box stale.
+      var form = document.getElementById("searchForm");
+      var copy = form.cloneNode(true);
+      form.parentNode.replaceChild(copy, form);
+      box = copy.querySelector("[name=q]");
+      list = copy.querySelector("#suggestions");
+      list.hidden = true;
+      var results = document.getElementById("search");
+      results.hidden = false;
+      document.getElementById("resultTitle").textContent = "Results for " + term;
+      results.querySelectorAll(".result").forEach(function (r) { r.remove(); });
+      for (var i = 1; i <= 3; i++) {
+        var div = document.createElement("div");
+        div.className = "result";
+        div.innerHTML = "<h3>" + term + " result " + i + "</h3><div><cite>https://example.org/" +
+          encodeURIComponent(term.toLowerCase()) + "/" + i + "</cite></div>";
+        results.appendChild(div);
+      }
+      document.title = term + " - Practice Search";
+    }
+  </script>
+</body>
+</html>

@@ -4,24 +4,26 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-
+/**
+ * Starts Chrome in incognito mode with ChromeOptions.
+ *
+ * DesiredCapabilities is the Selenium 3 way and is not needed in Selenium 4:
+ *   DesiredCapabilities capabilities = DesiredCapabilities.chrome();   // removed in Selenium 4
+ *   capabilities.setCapability(ChromeOptions.CAPABILITY, options);
+ * The browser's Options class (ChromeOptions, EdgeOptions, FirefoxOptions) replaces it.
+ */
 public class chromeIncognitoExamples {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
-		
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--incognito");
-        
-		/* DesiredCapabilities not required in 4.0 version, chrome function is not available
-		 * DesiredCapabilities capabilities = DesiredCapabilities.chrome();
-		 * capabilities.setCapability(ChromeOptions.CAPABILITY, options);
-		 */
-        WebDriver driver = new ChromeDriver(options);
-        driver.get("https://chercher.tech");
-        System.out.println(driver.getTitle());
+		ChromeOptions options = new ChromeOptions();
+		options.addArguments("--incognito");
 
+		WebDriver driver = new ChromeDriver(options);
+		try {
+			driver.get("https://the-internet.herokuapp.com/");
+			System.out.println(driver.getTitle());
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

@@ -35,11 +35,11 @@ public class droppableExample_clickAndHold {
 		//Perform DragandDrop using ClickAndHold chained functions
 		builder.clickAndHold(from).moveToElement(to).release(to).build().perform();
 		
-		//Same that works without using release and build functions
+		//Shorter forms. Note: without release() the item is never dropped
 		//builder.clickAndHold(from).moveToElement(to).build().perform();
 		//builder.clickAndHold(from).moveToElement(to).release(to).perform(); 
 		
-		//driver.quit();
+		driver.quit();
 
 	}
 

@@ -33,6 +33,7 @@ public class sortableExample {
 		Actions builder = new Actions(driver);
 		builder.clickAndHold(sortableList.get(1))
 		.moveToElement(sortableList.get(0))
+		.release() // without release() the item is left hanging under the mouse
 		.perform();
 
 

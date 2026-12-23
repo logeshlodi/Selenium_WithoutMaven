@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class ImplicitWait {
 
 	public static void main(String[] args) {
@@ -19,14 +21,15 @@ public class ImplicitWait {
 		// Maximize browser
 		driver.manage().window().maximize();
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(100));
 
 		driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(100));
 
 		// Loading a URL
-		driver.get("https://www.redbus.in/");
+		// Local practice page: its search results load 2 seconds after you type (the first version used a bus booking site).
+		driver.get(PracticePages.url("waits.html"));
 
 		// Locating and typing in From text box. 
 		WebElement fromTextBox= driver.findElement(By.id("src"));

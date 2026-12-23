@@ -1,37 +1,40 @@
 package calendarExamples;
 
 import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
+/**
+ * Types a date and time straight into a browser date-time field, without opening a calendar.
+ * Uses the local practice-pages/datetime.html (the first version used a demo page that has changed).
+ * The digits you type follow the browser's locale; the value Selenium reads back is always ISO (yyyy-MM-ddTHH:mm).
+ */
 public class handleCalendar_usingSendKeys {
 
 	public static void main(String[] args) {
-
-		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			driver.get(PracticePages.url("datetime.html"));
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			WebElement dateBox = driver.findElement(By.xpath("//form//input[@name='bdaytime']"));
 
-		driver.get("http://demo.guru99.com/test/");
+			// Fill the date as mm/dd/yyyy (09/25/2013) in an English (US) browser
+			dateBox.sendKeys("09252013");
+			// Press tab to move to the time part
+			dateBox.sendKeys(Keys.TAB);
+			// Fill the time as 02:45 PM
+			dateBox.sendKeys("0245PM");
 
-		// Find the date time picker control
-		WebElement dateBox = driver.findElement(By.xpath("//form//input[@name='bdaytime']"));
-
-		// Fill date as mm/dd/yyyy as 09/25/2013
-		dateBox.sendKeys("25092013");
-
-		// Press tab to shift focus to time field
-		dateBox.sendKeys(Keys.TAB);
-
-		// Fill time as 02:45 PM
-		dateBox.sendKeys("0245PM");
-		
-		driver.quit();
-
+			System.out.println("Value read back: " + dateBox.getDomProperty("value"));
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

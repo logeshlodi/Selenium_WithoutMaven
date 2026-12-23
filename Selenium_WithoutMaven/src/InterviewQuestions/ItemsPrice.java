@@ -7,31 +7,40 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/**
+ * Interview question: "Add up the prices in a web table and check the total row."
+ * Live site: letcode.in/table.
+ */
 public class ItemsPrice {
+
 	public static void main(String[] args) {
 		ChromeDriver driver = new ChromeDriver();
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-		driver.get("https://letcode.in/table");
-		// web table // xpath
+		try {
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			driver.get("https://letcode.in/table");
 
-		WebElement table = driver.findElement(By.id("shopping"));
-		List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));
-		int sum =0;
-		for (int i = 0; i < rows.size(); i++) {
-			List<WebElement> cols = rows.get(i).findElements(By.tagName("td"));
-			WebElement prices = cols.get(1);
-			String text = prices.getText();
-			System.out.println("with in loop "+ text);
-			sum += Integer.parseInt(text);
+			WebElement table = driver.findElement(By.id("shopping"));
+			List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));
+			int sum = 0;
+			for (WebElement row : rows) {
+				List<WebElement> cols = row.findElements(By.tagName("td"));
+				String price = cols.get(1).getText().trim();
+				System.out.println("Price in row: " + price);
+				sum += Integer.parseInt(price);
+			}
+			System.out.println("Total " + sum);
+
+			// "tfoot td" works whether or not the page wraps the footer cells in a <tr>.
+			List<WebElement> footer = table.findElements(By.cssSelector("tfoot td"));
+			int shownTotal = Integer.parseInt(footer.get(1).getText().trim());
+			if (shownTotal == sum) {
+				System.out.println("Pass");
+			} else {
+				// Throwing (not just printing "Fail") makes the program exit with an error, so CI notices.
+				throw new AssertionError("Fail: table shows " + shownTotal + " but the rows add up to " + sum);
+			}
+		} finally {
+			driver.quit();
 		}
-		System.out.println("Total "+sum);
-		WebElement sumPrice = driver.findElement(By.xpath("//table[@id='shopping']/tfoot/td[2]"));
-		if(Integer.parseInt(sumPrice.getText()) == (sum)) {
-			System.out.println("Pass");
-		}else System.out.println("Fail");
-		
-		driver.quit();
 	}
-
 }
-

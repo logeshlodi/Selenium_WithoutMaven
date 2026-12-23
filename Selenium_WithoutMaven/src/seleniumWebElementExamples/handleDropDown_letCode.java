@@ -54,6 +54,7 @@ public class handleDropDown_letCode {
 		driver.get("https://semantic-ui.com/modules/dropdown.html");
 		driver.findElement(By.xpath("(//div[contains(@class,'ui selection')])[1]")).click();
 		driver.findElement(By.xpath("(//div[text()='Male'])[1]")).click();
+		driver.quit();
 	}
 
 }

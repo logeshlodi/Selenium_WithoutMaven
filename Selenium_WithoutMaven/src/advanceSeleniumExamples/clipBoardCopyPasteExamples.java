@@ -10,6 +10,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/*
+ * Clicks a page's "copy" button, then reads the operating system clipboard with java.awt.
+ * Needs a desktop session with a clipboard, so run it by hand rather than in CI.
+ */
 public class clipBoardCopyPasteExamples {
 
 	public static void main(String[] args) {
@@ -31,6 +35,8 @@ public class clipBoardCopyPasteExamples {
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+		} finally {
+			driver.quit();
 		}
 
 	}

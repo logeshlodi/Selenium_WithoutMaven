@@ -65,3 +65,42 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./scripts/run.ps1 advanceSeleniumExamples.zipFileExamples
+
+  examples:
+    name: Run examples (local pages, Chrome and Firefox)
+    needs: compile
+    runs-on: ubuntu-latest
+    env:
+      # Stops Selenium Manager from sending anonymous usage statistics from CI.
+      SE_AVOID_STATS: "true"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Download jars and compile
+        run: |
+          ./scripts/fetch-libs.sh
+          ./scripts/build.sh
+
+      # xvfb-run gives the browsers (and the Robot class) a virtual screen,
+      # so the examples run unchanged, with real windows, on a server.
+      - name: Run the offline and local-page examples
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" ./scripts/run-examples.sh offline local
+
+      - name: Add the results to the run summary
+        if: always()
+        run: cat output/example-results.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: example-logs-local
+          path: |
+            Selenium_WithoutMaven/output/
+            Selenium_WithoutMaven/ScreenShots/
+          if-no-files-found: ignore

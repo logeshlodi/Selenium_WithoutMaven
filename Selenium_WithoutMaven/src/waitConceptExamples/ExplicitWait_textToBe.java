@@ -10,6 +10,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 public class ExplicitWait_textToBe {
 
 	public static void main(String[] args) throws InterruptedException {
@@ -22,11 +24,12 @@ public class ExplicitWait_textToBe {
 		driver.manage().window().maximize();
 
 		// Navigate to URL
-		driver.get("http://www.leafground.com/pages/TextChange.html");
+		// Local practice page: every element on it changes after a delay.
+		driver.get(PracticePages.url("waits.html"));
 		
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		
-		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.id("btn"), "Click ME!"));
+		Boolean textVisible = wait.until(ExpectedConditions.textToBe(By.id("changeText"), "Click ME!"));
 		System.out.println("Text is Visible : "+textVisible);
 		
 		WebElement simpleAlert = driver.findElement(By.xpath("//*[text()='Click ME!']"));

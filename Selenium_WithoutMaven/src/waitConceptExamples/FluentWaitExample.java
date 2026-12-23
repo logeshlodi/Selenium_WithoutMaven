@@ -1,7 +1,6 @@
 package waitConceptExamples;
 
 import java.time.Duration;
-import java.util.function.Function;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -11,37 +10,32 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 
+import support.PracticePages;
+
+/**
+ * FluentWait: you choose the timeout, how often to check, and which exceptions to ignore while waiting.
+ * The first version logged in to a travel demo site that now blocks automated browsers;
+ * this uses the local waits page, whose search results load 2 seconds after you type.
+ */
 public class FluentWaitExample {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.navigate().to(PracticePages.url("waits.html"));
+			driver.findElement(By.id("src")).sendKeys("Ban");
 
-		driver.navigate().to("https://www.phptravels.net/login");
+			Wait<WebDriver> wait = new FluentWait<>(driver)
+					.withTimeout(Duration.ofSeconds(30))
+					.pollingEvery(Duration.ofMillis(500))
+					.ignoring(NoSuchElementException.class);
 
-		WebElement userName = driver.findElement(By.name("username"));
-		userName.sendKeys("user@phptravels.com");
-
-		WebElement password = driver.findElement(By.name("password"));
-		password.sendKeys("demouser");
-
-		WebElement submit = driver.findElement(By.xpath("//*[@id='loginfrm']/button"));
-		submit.click();
-
-		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(Duration.ofSeconds(30))
-				.pollingEvery(Duration.ofSeconds(3)).ignoring(NoSuchElementException.class);
-
-		WebElement profile = wait.until(new Function<WebDriver, WebElement>() {
-			public WebElement apply(WebDriver driver) {
-				// TODO Auto-generated method stub
-				return driver.findElement(By.xpath("//*[@id='body-section']/div[2]/div[2]/div/div[1]/ul/li[2]/a"));
-			}
-
-		});
-
-		profile.click();
-
+			// A lambda replaces the anonymous "new Function<WebDriver, WebElement>() { ... }" class (Java 8+).
+			WebElement firstResult = wait.until(d -> d.findElement(By.xpath("//li[@select-id='results[0]']")));
+			System.out.println("First result: " + firstResult.getText());
+			firstResult.click();
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

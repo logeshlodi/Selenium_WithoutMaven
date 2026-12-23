@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Local practice page for an auto-complete list (it replaces an old practice page that no longer exists). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Auto complete practice</title></head>
+<body>
+  <h1>Auto complete practice</h1>
+  <label for="tags">Select your favourite training program</label>
+  <input id="tags" autocomplete="off">
+  <ul id="ui-id-1"></ul>
+  <script>
+    var programs = ["Selenium", "Web Services", "Java", "SQL", "Shell scripting", "Appium", "Postman"];
+    var input = document.getElementById("tags");
+    var list = document.getElementById("ui-id-1");
+    input.addEventListener("input", function () {
+      list.innerHTML = "";
+      var typed = input.value.toLowerCase();
+      if (!typed) { return; }
+      programs.filter(function (p) { return p.toLowerCase().indexOf(typed) >= 0; }).forEach(function (p) {
+        var li = document.createElement("li");
+        li.textContent = p;
+        li.onclick = function () { input.value = p; list.innerHTML = ""; };
+        list.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

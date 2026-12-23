@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Local practice page for waits. Every element changes after a delay, so a script without a wait fails. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Waits practice</title></head>
+<body>
+  <h1>Waits practice</h1>
+
+  <!-- 1. A button that disappears after 3 seconds, then a message appears. -->
+  <button id="btn">I will disappear</button>
+  <p id="disappearText" style="display: none">I know you can do it! Button is disappeared!</p>
+
+  <!-- 2. Text that appears after 3 seconds. -->
+  <p id="appear" data-message="Voila! I'm here Guys"></p>
+
+  <!-- 3. A button whose text changes after 3 seconds. -->
+  <button id="changeText" onclick="alert('You clicked the button whose text changed')">Wait for it</button>
+
+  <!-- 4. A timer that writes WebDriver after 5 seconds. -->
+  <button onclick="setTimeout(function () { document.getElementById('demo').innerHTML = 'WebDriver'; }, 5000)">Click me to start timer</button>
+  <p id="demo">Selenium</p>
+
+  <!-- 5. An alert that opens 2 seconds after the click. -->
+  <button id="accept" onclick="setTimeout(function () { alert('This alert waited 2 seconds'); }, 2000)">Alert after 2 seconds</button>
+
+  <!-- 6. A search box whose results load after 2 seconds. -->
+  <input id="src" placeholder="From" oninput="var v = this.value; setTimeout(function () {
+      document.getElementById('results').innerHTML = '<li select-id=&quot;results[0]&quot;>' + v + 'galore</li>'; }, 2000)">
+  <ul id="results"></ul>
+
+  <script>
+    setTimeout(function () {
+      document.getElementById("btn").style.display = "none";
+      document.getElementById("disappearText").style.display = "block";
+      // The text comes from data-message, so a text() XPath cannot match this script by mistake.
+      var appear = document.getElementById("appear");
+      appear.textContent = appear.dataset.message;
+      document.getElementById("changeText").textContent = "Click " + "ME!";
+    }, 3000);
+  </script>
+</body>
+</html>

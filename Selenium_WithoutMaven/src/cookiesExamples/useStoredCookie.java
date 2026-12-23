@@ -3,52 +3,63 @@ package cookiesExamples;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.Date;
-import java.util.StringTokenizer;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/**
+ * Reuses the cookies that ReadCookieDetails saved, to open a logged-in page without the login form.
+ * Run ReadCookieDetails first.
+ *
+ * Two bugs from the first version are fixed:
+ * - Cookies were added before opening the site. Browsers only accept a cookie for the site you are on,
+ *   so you must open the domain first, add the cookies, then go to the page.
+ * - Every cookie got "now" as its expiry date, which made it expire straight away.
+ */
 public class useStoredCookie {
 
-	public static void main(String[] args) {
-		WebDriver driver;
-		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-		driver = new ChromeDriver();
+	public static void main(String[] args) throws IOException {
+		File file = new File("output/Cookies.data");
+		if (!file.isFile()) {
+			throw new IllegalStateException("Run cookiesExamples.ReadCookieDetails first, it creates " + file);
+		}
+
+		WebDriver driver = new ChromeDriver();
 		try {
+			// 1. Open the site so the browser is on the cookies' domain.
+			driver.get("https://the-internet.herokuapp.com/");
 
-			File file = new File("Cookies.data");
-			FileReader fileReader = new FileReader(file);
-			BufferedReader Buffreader = new BufferedReader(fileReader);
-			String strline;
-			while ((strline = Buffreader.readLine()) != null) {
-				StringTokenizer token = new StringTokenizer(strline, ";");
-				while (token.hasMoreTokens()) {
-					String name = token.nextToken();
-					System.out.println(name);
-					String value = token.nextToken();
-					System.out.println(value);
-					String domain = token.nextToken();
-					System.out.println(domain);
-					String path = token.nextToken();
-					System.out.println(path);
-					Date expiry = null;
+			// 2. Add each saved cookie.
+			try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+				String line;
+				while ((line = reader.readLine()) != null) {
+					String[] parts = line.split(";", -1);
+					String name = parts[0];
+					String value = parts[1];
+					String domain = parts[2];
+					String path = parts[3];
+					Date expiry = parts[4].equals("null") ? null : new Date(Long.parseLong(parts[4]));
+					boolean isSecure = Boolean.parseBoolean(parts[5]);
 
-					String val;
-					if (!(val = token.nextToken()).equals("null")) {
-						expiry = new Date();
-						System.out.println(expiry);
-					}
-					boolean isSecure = Boolean.parseBoolean(token.nextToken());
-					System.out.println(isSecure);
 					Cookie ck = new Cookie(name, value, domain, path, expiry, isSecure);
-					System.out.println(ck);
-					driver.manage().addCookie(ck); // This will add the stored cookie to your current session
+					driver.manage().addCookie(ck);
+					System.out.println("Added cookie " + name);
 				}
 			}
-		} catch (Exception ex) {
-			ex.printStackTrace();
+
+			// 3. Open the logged-in page directly.
+			driver.get("https://the-internet.herokuapp.com/secure");
+			String heading = driver.findElement(By.tagName("h2")).getText();
+			System.out.println("Page heading: " + heading);
+			if (!heading.contains("Secure Area")) {
+				throw new AssertionError("Stored cookies did not log us in; page heading is " + heading);
+			}
+		} finally {
+			driver.quit();
 		}
-		driver.get("http://demo.guru99.com/test/cookie/selenium_aut.php");
 	}
 }

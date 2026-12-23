@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Local practice page for JavaScript alerts (alert, confirm, prompt) and a page "modal". -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alerts practice</title>
+  <style> #sweet { display: none; border: 2px solid #333; padding: 12px; width: 240px; } </style>
+</head>
+<body>
+  <h1>Alerts practice</h1>
+  <button onclick="alert('I am an alert box!')">Alert Box</button>
+  <button onclick="document.getElementById('result').textContent = confirm('Press a button!') ? 'You pressed OK' : 'You pressed Cancel'">Confirm Box</button>
+  <button onclick="var n = prompt('Your name?'); document.getElementById('result').textContent = 'Hello ' + n">Prompt Box</button>
+  <button onclick="alert('Hello\nHow are you today?')">Line Breaks?</button>
+  <button onclick="document.getElementById('sweet').style.display = 'block'">Sweet Alert</button>
+  <!-- A "sweet alert" is plain HTML on the page, not a browser alert, so you click it like any element. -->
+  <div id="sweet"><p>This is a page modal, not a browser alert.</p>
+    <button onclick="document.getElementById('sweet').style.display = 'none'">OK</button></div>
+  <label id="result">Result shows here</label>
+</body>
+</html>

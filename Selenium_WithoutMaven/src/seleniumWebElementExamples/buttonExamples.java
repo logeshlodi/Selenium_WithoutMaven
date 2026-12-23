@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 public class buttonExamples {
 
 	public static void main(String[] args) {
@@ -19,7 +21,8 @@ public class buttonExamples {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("https://www.leafground.com/button.xhtml");
+		// Local practice page (the public practice page it was written for has changed).
+		driver.get(PracticePages.url("buttons.html"));
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
