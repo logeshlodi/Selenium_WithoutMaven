@@ -33,12 +33,10 @@ public class alertExamples {
 			Alert simpleAlert = wait.until(ExpectedConditions.alertIsPresent());
 			System.out.println("Alert says: " + simpleAlert.getText());
 			simpleAlert.accept();
-			waitUntilClosed(wait);
 
 			// 2. Confirm: OK or Cancel. dismiss() presses Cancel.
 			driver.findElement(By.id("confirmBox")).click();
 			wait.until(ExpectedConditions.alertIsPresent()).dismiss();
-			waitUntilClosed(wait);
 			wait.until(ExpectedConditions.textToBe(By.id("result"), "You pressed Cancel"));
 			System.out.println(driver.findElement(By.id("result")).getText());
 
@@ -47,7 +45,6 @@ public class alertExamples {
 			Alert prompt = wait.until(ExpectedConditions.alertIsPresent());
 			prompt.sendKeys("Hi");
 			prompt.accept();
-			waitUntilClosed(wait);
 			wait.until(ExpectedConditions.textToBe(By.id("result"), "Hello Hi"));
 			System.out.println(driver.findElement(By.id("result")).getText());
 
@@ -56,7 +53,6 @@ public class alertExamples {
 			Alert lineBreak = wait.until(ExpectedConditions.alertIsPresent());
 			System.out.println("Alert says: " + lineBreak.getText().replace("\n", " / "));
 			lineBreak.accept();
-			waitUntilClosed(wait);
 
 			// 5. "Sweet alert": HTML on the page, not a browser dialog, so switchTo().alert() would fail.
 			//    Click its button like any other element.
@@ -66,13 +62,5 @@ public class alertExamples {
 		} finally {
 			driver.quit();
 		}
-	}
-
-	/**
-	 * accept() and dismiss() return as soon as the browser has been told to close the dialog; closing can
-	 * take a moment. Waiting until no alert is present stops the next step from finding the old dialog.
-	 */
-	private static void waitUntilClosed(WebDriverWait wait) {
-		wait.until(ExpectedConditions.not(ExpectedConditions.alertIsPresent()));
 	}
 }

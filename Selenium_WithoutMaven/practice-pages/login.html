@@ -21,8 +21,7 @@
       // Expires in one hour, so the cookie survives closing the browser.
       var expires = new Date(Date.now() + 60 * 60 * 1000).toUTCString();
       document.cookie = "practiceSession=" + user + "; path=/; expires=" + expires;
-      // Move on a moment after the click, as many sites do after a login request (see alerts.html for why).
-      setTimeout(function () { location.href = "secure.html"; }, 500);
+      location.href = "secure.html";
     }
   </script>
 </body>
