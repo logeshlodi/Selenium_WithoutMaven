@@ -13,7 +13,7 @@ public class handleCalendar_clickDatePicker {
  static WebDriver driver;
  public static void main(String[] args) throws InterruptedException {
   // TODO Auto-generated method stub
-  //System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir")+"\\drivers\\chromedriver.exe");
+  // No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
   driver = new ChromeDriver();
   driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
   driver.get("https://www.spicejet.com/");

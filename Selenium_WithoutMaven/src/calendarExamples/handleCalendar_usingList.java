@@ -12,7 +12,7 @@ public class handleCalendar_usingList {
 	public static void main(String[] args) 
 	{
 		// Set the driver path
-		//System.setProperty("webdriver.firefox.marionette","G:\\Selenium\\Firefox driver\\geckodriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 
 		// start firefox
 		WebDriver driver=new FirefoxDriver();

@@ -11,8 +11,7 @@ import org.openqa.selenium.interactions.Actions;
 public class RightClick {
 	
 	public static void main(String[] args) {
-		System.setProperty("webdriver.chrome.driver",
-				"./drivers/chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		ChromeDriver driver =  new ChromeDriver();
 		driver.get("https://play.letcode.in/contextmenu");
 		driver.manage().window().maximize();

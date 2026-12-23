@@ -12,7 +12,7 @@ public class handleDropDown_letCode {
 
 	public static void main(String[] args) {
 		
-		//System.setProperty("webdriver.chrome.driver", "./drivers/chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		ChromeDriver driver = new ChromeDriver();
 		driver.get("https://letcode.in/dropdowns");
 		driver.manage().window().maximize();

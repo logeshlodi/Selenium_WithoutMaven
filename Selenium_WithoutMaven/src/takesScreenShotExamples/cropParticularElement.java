@@ -17,7 +17,7 @@ public class cropParticularElement {
 	public static void main(String[] args) throws IOException {
 		// TODO Auto-generated method stub
 
-		//Configured the Chrome driver in Environment Variable so not call System.setProperty
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
 
 		//navigate to url
@@ -52,7 +52,7 @@ public class cropParticularElement {
 
 		//Save cropped Image at destination location physically.
 		//FileUtils class comes from common.io need to include separately for this feature
-		FileHandler.copy(screenshot, new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\CropParticularElement_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("ScreenShots/CropParticularElement_"+timestamp+extension));
 
 		driver.quit();
 

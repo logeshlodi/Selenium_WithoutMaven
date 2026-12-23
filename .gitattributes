@@ -1,0 +1,6 @@
+# Keep line endings consistent: LF in the repo, CRLF only for Windows scripts.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.crx binary
+*.jar binary

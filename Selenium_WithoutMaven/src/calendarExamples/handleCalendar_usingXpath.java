@@ -11,7 +11,7 @@ public class handleCalendar_usingXpath {
 
 	public static void main(String[] args) {
 		// Set the driver path
-		// System.setProperty("webdriver.firefox.marionette","G:\\Selenium\\Firefox
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		// driver\\geckodriver.exe");
 
 		// start firefox

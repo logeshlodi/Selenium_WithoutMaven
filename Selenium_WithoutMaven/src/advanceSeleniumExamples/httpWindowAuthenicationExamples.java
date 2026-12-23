@@ -15,7 +15,7 @@ public class httpWindowAuthenicationExamples {
 	options.addExtensions(new File("Extension/httpWindowAuthenication.crx"));
 	ChromeDriver driver = new ChromeDriver(options);
 	
-	//C:\Users\HP\AppData\Local\Google\Chrome\User Data\Default\Extensions\enhldmjbphoeibbpdhmjkchohnidgnah -> Path that contains crx file
+	// The extension id below is fixed by the .crx file; Chrome shows it on chrome://extensions
 		
 	driver.get("chrome-extension://enhldmjbphoeibbpdhmjkchohnidgnah/popin.html");
 	driver.findElement(By.id("url")).sendKeys("https://the-internet.herokuapp.com/basic_auth");

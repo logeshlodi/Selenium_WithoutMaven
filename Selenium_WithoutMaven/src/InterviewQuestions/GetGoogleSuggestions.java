@@ -11,9 +11,7 @@ public class GetGoogleSuggestions {
 
 	public static void main(String[] args) throws InterruptedException {
 	
-		/*NOTE : As I have set the PATH for Chrome driver already I'm not using 
-		System.setProperty()
-		*/
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		
 		WebDriver driver= new ChromeDriver();
 		driver.manage().window().maximize();

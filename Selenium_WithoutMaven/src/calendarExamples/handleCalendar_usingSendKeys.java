@@ -11,7 +11,7 @@ public class handleCalendar_usingSendKeys {
 
 	public static void main(String[] args) {
 
-		//System.setProperty("webdriver.chrome.driver", "chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));

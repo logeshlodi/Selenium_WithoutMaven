@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Local practice page for the seleniumExceptionsExamples package.
+     It used to live only on the author's laptop, so the examples could not run anywhere else. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hidden field practice</title>
+</head>
+<body>
+  <h1>Hidden field practice</h1>
+
+  <!-- Hidden with CSS: clicking it throws ElementNotInteractableException
+       (older Selenium versions called this ElementNotVisibleException). -->
+  <button id="buttonID" style="display: none" onclick="document.getElementById('result').textContent = 'Clicked'">Hidden button</button>
+
+  <!-- Read-only: clear() on it throws InvalidElementStateException. -->
+  <label for="textID">Read-only text box</label>
+  <input id="textID" type="text" value="You cannot clear me" readonly>
+
+  <p id="result"></p>
+</body>
+</html>

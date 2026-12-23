@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Keeps the GitHub Actions in .github/workflows current.
+  # Java libraries live in Selenium_WithoutMaven/libraries.txt, which Dependabot
+  # cannot read; the "Library updates" workflow checks those weekly instead.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

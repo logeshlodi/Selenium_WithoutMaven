@@ -1,0 +1,2 @@
+This file is used by advanceSeleniumExamples.fileUploadExamples.
+Any small file works; this one is kept in the repo so the example runs on every machine.

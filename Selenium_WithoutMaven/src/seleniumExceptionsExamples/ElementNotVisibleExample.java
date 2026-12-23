@@ -1,5 +1,7 @@
 package seleniumExceptionsExamples;
 
+import java.io.File;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,11 +11,12 @@ public class ElementNotVisibleExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		//System.setProperty("webdriver.chrome.driver", "C:\\Users\\Elcot\\Desktop\\drivers\\chromedriver.exe");	
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 
 		WebDriver driver= new ChromeDriver();
 
-		driver.get("C:/Users/Elcot/Documents/HiddenField.html");
+		// Local practice page in this repo, opened as a file:// URL so it works offline.
+		driver.get(new File("practice-pages/HiddenField.html").toURI().toString());
 		
 		WebElement button = driver.findElement(By.id("buttonID"));
 		button.click();

@@ -20,7 +20,7 @@ public class takesparticularElementScreenShot {
 	public static void main(String[] args) throws IOException {
 		// TODO Auto-generated method stub
 
-		//Configured the Chrome driver in Environment Variable so not call System.setProperty
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
 
 		//navigate to url
@@ -41,7 +41,7 @@ public class takesparticularElementScreenShot {
 
 		//Save cropped Image at destination location physically.
 		//FileHandler class is inbuilt in Selenium WebDriver
-		FileHandler.copy(screenshot, new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesParticularElementScreenshot_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("ScreenShots/TakesParticularElementScreenshot_"+timestamp+extension));
 
 		driver.quit();
 

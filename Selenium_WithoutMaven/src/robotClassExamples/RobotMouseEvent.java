@@ -16,7 +16,7 @@ public class RobotMouseEvent {
 
 	public static void main(String[] args) throws InterruptedException, AWTException, IOException {
 
-		//System.setProperty("webdriver.gecko.driver","C:\\Selenium\\lib\\geckodriver-v0.24.0-win64\\geckodriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 
 		// Start browser
 		WebDriver driver = new FirefoxDriver();
