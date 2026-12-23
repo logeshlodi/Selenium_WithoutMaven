@@ -98,6 +98,10 @@ jobs:
           DISPLAY=:99 fluxbox > /dev/null 2>&1 &
           sleep 2
 
+      - name: Click probe (temporary)
+        continue-on-error: true
+        run: timeout 120 java -cp "bin:lib/*" support.ClickProbe 2>&1 | grep -v JAVA_TOOL | tail -40
+
       - name: Run the offline and local-page examples
         run: ./scripts/run-examples.sh offline local
 

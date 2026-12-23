@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>probe</title></head>
+<body>
+<button id="b" onclick="log('onclick')">Probe</button>
+<pre id="log"></pre>
+<script>
+function log(kind, e) { document.getElementById('log').textContent += kind + ' t=' + Math.round(performance.now()) + '\n'; }
+['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function (t) {
+  document.getElementById('b').addEventListener(t, function (e) { log(t + ' trusted=' + e.isTrusted + ' detail=' + e.detail); });
+});
+</script>
+</body></html>
