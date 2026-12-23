@@ -1,52 +1,174 @@
 # Selenium WebDriver with Java, without Maven
 
-A learning repository of small, runnable Selenium WebDriver examples in plain Java.
-It deliberately uses **no Maven and no Gradle**, so you see what a build tool normally hides:
-which jars Selenium needs, how the classpath works and how `javac` and `java` run your code.
+[![Build](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/build.yml)
+[![Live sites](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/live-sites.yml)
+![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
+![Java 21+](https://img.shields.io/badge/Java-21%2B-007396)
 
-> A full guide (learning roadmap, interview questions, enterprise notes and the validation report)
-> is coming in the documentation pull request. This page covers getting started.
+A learning repository of **82 small, runnable Selenium WebDriver examples** in plain Java, from the first
+browser launch to cookies, frames, waits, screenshots and interview questions.
+
+It deliberately uses **no Maven and no Gradle**. You see what a build tool normally hides: which jars Selenium
+needs, how the classpath works, and what `javac` and `java` really run. When you move on to a build tool,
+you will know what it is doing for you.
+
+## Learning objectives
+
+- Drive Chrome, Edge and Firefox with Selenium 4, with no manual driver downloads (Selenium Manager).
+- Locate and use every common kind of element, including drop-downs, tables, frames, windows and alerts.
+- Wait correctly (implicit, explicit, fluent) instead of sleeping.
+- Recognise the common Selenium exceptions and their fixes.
+- Use Actions, JavaScript, the Robot class, screenshots, cookies, uploads and downloads.
+- Answer the interview questions that come up again and again, with working code to back the answers.
+
+## Technology stack
+
+| Part | Version | Notes |
+| --- | --- | --- |
+| Java | 21 or newer | compiled with `--release 21`; CI also runs Java 25 |
+| Selenium | 4.55.0 | `selenium-java` and its runtime jars, listed in `libraries.txt` |
+| AShot | 1.5.4 | full-page screenshots (unmaintained, kept for one lesson) |
+| Browsers | Chrome, Edge, Firefox | drivers come from Selenium Manager |
+| Build | `javac` and shell / PowerShell scripts | no Maven, no Gradle |
+| CI | GitHub Actions | Ubuntu and Windows, Java 21 and 25, examples on Chrome, Firefox and Edge |
 
 ## Quick start
 
-You need **Java 21 or newer** (Java 25 works too) and Chrome, Edge or Firefox.
-Selenium Manager, built into Selenium, downloads the matching browser driver for you.
-
 ```bash
 cd Selenium_WithoutMaven
-./scripts/fetch-libs.sh        # downloads the 42 jars in libraries.txt into lib/ and checks each one
+./scripts/fetch-libs.sh        # downloads the 42 jars in libraries.txt into lib/ and checks each SHA-256
 ./scripts/build.sh             # compiles every example into bin/ with javac
-./scripts/run.sh waitConceptExamples.ExplicitWait_alertIsPresent
+./scripts/run.sh seleniumWebElementExamples.alertExamples   # runs one example
+./scripts/run-examples.sh      # runs every example that needs no internet, then prints a report
 ```
 
-On Windows (PowerShell):
+Windows (PowerShell):
 
 ```powershell
 cd Selenium_WithoutMaven
 powershell -ExecutionPolicy Bypass -File scripts\fetch-libs.ps1
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
-powershell -ExecutionPolicy Bypass -File scripts\run.ps1 waitConceptExamples.ExplicitWait_alertIsPresent
+powershell -ExecutionPolicy Bypass -File scripts\run.ps1 seleniumWebElementExamples.alertExamples
 ```
 
-### In an IDE
+Eclipse, IntelliJ IDEA and VS Code setup, CI and a troubleshooting table are in
+[docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
 
-- **Eclipse:** run `fetch-libs` once, then *File > Import > Existing Projects into Workspace* and pick
-  `Selenium_WithoutMaven`. The build path already points at `lib/`.
-- **VS Code:** open the `Selenium_WithoutMaven` folder with the Extension Pack for Java;
-  `.vscode/settings.json` adds `lib/` to the classpath.
-- **IntelliJ IDEA:** open the folder, mark `src` as *Sources Root*, then add `lib/` as a library
-  (*Project Structure > Libraries > + > Java*).
+## How it works without a build tool
 
-## How the jars are managed without a build tool
+```
+libraries.txt ──fetch-libs──> lib/*.jar ──┐
+                                          ├── javac --release 21 -cp "lib/*" ──> bin/ ──> java -cp "bin:lib/*" package.Class
+src/**/*.java ────────────────────────────┘
+```
 
 | File | Purpose |
 | --- | --- |
 | `libraries.txt` | Every jar the examples need, with its version and SHA-256 checksum |
 | `scripts/fetch-libs.sh`, `.ps1` | Downloads those jars from Maven Central into `lib/` and verifies each checksum |
-| `scripts/build.sh`, `.ps1` | Compiles `src/` into `bin/` with `javac --release 21` |
-| `scripts/run.sh`, `.ps1` | Runs one example: `java -cp "bin:lib/*" package.ClassName` |
-| `scripts/eclipse-classpath.sh` | Keeps Eclipse's `.classpath` in step with `libraries.txt` |
+| `scripts/build.sh`, `.ps1` | Compiles `src/` into `bin/` |
+| `scripts/run.sh`, `.ps1` | Runs one example |
+| `scripts/run-examples.sh` | Runs every example of the kinds you pass (`offline`, `local`, `live`) with a timeout and writes `output/example-results.md` |
+| `scripts/eclipse-classpath.sh` | Keeps Eclipse's `.classpath` in step with `libraries.txt` (CI checks this) |
 | `scripts/check-updates.sh` | Lists newer Selenium or AShot releases (runs weekly in CI) |
 | `scripts/resolve-libraries.sh` | Maintainers only: regenerates `libraries.txt` after an upgrade |
+| `examples.txt` | Every example, its kind and its browser |
+| `practice-pages/` | Local practice pages, served on `http://localhost` by `src/support/PracticePages.java` |
 
-Jars are never committed: they are downloaded, checked and ignored by git.
+### Local practice pages
+
+Many public demo sites that these examples first used have changed or gone offline, and search engines block
+automated browsers. `practice-pages/` holds small pages with the same elements, and `PracticePages.url("alerts.html")`
+serves them from a tiny web server built into the JDK. Those examples need no internet and run on every pull request.
+The rest use public practice sites (letcode.in, jqueryui.com, demoqa.com, the-internet.herokuapp.com, badssl.com,
+leafground.com), which are checked on pull requests and every week.
+
+## Folder structure
+
+```
+Selenium_WithoutMaven/              Eclipse project
+  libraries.txt  examples.txt       jar list and example list
+  scripts/                          fetch, build, run, run-examples, maintenance
+  src/
+    InterviewQuestions/             "how would you..." questions with working answers
+    seleniumWebElementExamples/     text boxes, buttons, links, check boxes, radios, drop-downs, alerts, tooltips
+    seleniumExceptionsExamples/     the exceptions you will meet, and why
+    waitConceptExamples/            implicit, explicit and fluent waits
+    dragAndDropExamples/            Actions: hover, right-click, drag and drop, multi-select
+    framesHandlingExamples/         iframes and nested iframes
+    windowHandlingExamples/         windows and tabs
+    javascriptExecutorExamples/     scrolling and reading the page with JavaScript
+    dynamicTablesExamples/          web tables
+    calendarExamples/               date pickers
+    advanceSeleniumExamples/        uploads, downloads, zip, certificates, HTTP login, extensions, clipboard
+    takesScreenShotExamples/        page, element, cropped, full-page and alert screenshots
+    cookiesExamples/                save and reuse a login
+    desiredCapabilitiesExamples/    browser options: private mode, attach to a running browser
+    robotClassExamples/             operating-system keyboard and mouse
+    support/PracticePages.java      the local practice page server
+  practice-pages/                   local practice pages
+  testdata/                         files the examples upload, download and zip
+  Extension/                        third-party Chrome extensions for the extension lessons
+docs/                               roadmap, interview prep, enterprise notes, setup, validation report
+```
+
+## Running examples
+
+- **One example:** `./scripts/run.sh package.ClassName` (some take an argument, for example
+  `./scripts/run.sh InterviewQuestions.differentWays_GoogleSearch 4`).
+- **Everything offline:** `./scripts/run-examples.sh` (kinds `offline` and `local`).
+- **Public-site examples:** `./scripts/run-examples.sh live`.
+- **By hand:** examples marked `manual` in `examples.txt` need something CI cannot give (an extension, Opera,
+  your own Chrome window, a real clipboard). Their comments say how to run them.
+
+Output: screenshots in `ScreenShots/`, other files and the example report in `output/` (both ignored by git).
+
+## Configuration
+
+There is deliberately little to configure:
+
+| Setting | Where | Default |
+| --- | --- | --- |
+| Jar mirror | `MAVEN_REPO_URL` environment variable for `fetch-libs` | Maven Central |
+| Extra JVM options | `JAVA_OPTS` for `run.sh` / `run-examples.sh` | none |
+| Extra `javac` options | `JAVAC_OPTS` for `build.sh` (CI sets `-Werror`) | none |
+| Example timeout | `EXAMPLE_TIMEOUT` (seconds) for `run-examples.sh` | 120 |
+| Selenium Manager statistics | `SE_AVOID_STATS=true` turns them off (CI does) | on |
+
+## Best practices shown here
+
+- Explicit waits instead of `Thread.sleep`; never mixing implicit and explicit waits in one check.
+- `driver.quit()` in a `finally` block.
+- Stable locators (ids, names, `data-*`, `iframe[src*=...]`) instead of absolute XPath or indexes.
+- Checks that throw `AssertionError`, so a failed example fails the build.
+- No secrets in code; the only logins are made-up practice logins.
+- Every jar verified by checksum; nothing generated is committed.
+
+## Learning roadmap and interview preparation
+
+- [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md): the order to work through the examples, in 24 steps.
+- [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md): beginner to advanced questions per topic, enterprise scenarios,
+  common mistakes and trade-offs, each linked to an example.
+- [docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md): why companies use build tools, frameworks, page objects and
+  Grid, and when not to.
+- [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): what changed in the 2026 modernization and the validation results.
+
+## Related repositories
+
+- `Selenium_Maven`: the same starting point with Maven. Read this repository first, then compare.
+- `TestNG_Maven`: a test framework, data providers, parallel runs and reports on top of Selenium.
+
+## Future enhancements
+
+- Relative locators and Shadow DOM examples (Selenium 4 features not yet covered).
+- WebDriver BiDi examples: console logs, network interception.
+- A Selenium Grid example with Docker.
+- Retire AShot once a maintained full-page screenshot option works in every browser.
+
+## Credits
+
+The examples were written while learning from public practice sites and courses, notably
+[Leafground](https://www.leafground.com) by TestLeaf and [LetCode](https://letcode.in) by Koushik Chatterjee.
+Other practice sites used: [jQuery UI demos](https://jqueryui.com), [the-internet](https://the-internet.herokuapp.com),
+[DEMOQA](https://demoqa.com) and [badssl.com](https://badssl.com). The local practice pages in `practice-pages/`
+were written for this repository.
