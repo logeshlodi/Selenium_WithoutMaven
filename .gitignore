@@ -10,6 +10,11 @@
 *.part
 
 # IDE and OS files
+# /target/ came from the laptop .gitignore; Eclipse or VS Code may write it if a Maven tool is enabled.
+/target/
+# Written by Eclipse m2e / VS Code Java even though this project has no pom.xml.
+.settings/org.eclipse.m2e.core.prefs
+.settings/org.eclipse.jdt.apt.core.prefs
 .idea/
 *.iml
 .metadata/

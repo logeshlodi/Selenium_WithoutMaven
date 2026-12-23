@@ -50,6 +50,15 @@ Windows: use the `.ps1` scripts, for example
 2. Open the `Selenium_WithoutMaven` folder. `.vscode/settings.json` already adds `src` and `lib/**/*.jar`.
 3. Click *Run* above `main` in any example.
 
+### IDE changes to the tracked Eclipse files
+`.classpath`, `.project` and `.settings/org.eclipse.jdt.core.prefs` are committed on purpose: CI checks that
+`.classpath` matches `libraries.txt`. Your IDE may still edit them. For example, Eclipse can switch the JRE to the JDK
+you have installed (such as `jdk-26...` or `JavaSE-25`), and VS Code adds a `filteredResources` block to `.project`.
+Those edits are local. Don't commit them. Undo them with `git restore .classpath .project .settings`, or hide them
+on your machine only with `git update-index --skip-worktree .classpath .project .settings/org.eclipse.jdt.core.prefs`.
+The other files these tools create (`.settings/org.eclipse.m2e.core.prefs`, `.settings/org.eclipse.jdt.apt.core.prefs`,
+`bin/`, `target/`) are ignored.
+
 ## CI
 
 `.github/workflows/build.yml` compiles on Ubuntu and Windows with Java 21 and 25 and runs every offline and

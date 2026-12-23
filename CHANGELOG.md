@@ -1,5 +1,13 @@
 # Changelog
 
+## Laptop files (December 2026)
+
+- Sorted the `laptop-files` branch (commit 358a4775). Nothing in it was new source. Every one of its 84 deleted
+  `bin/**/*.class` files has its `.java` source on master. Its IDE edits (JRE switched to the local JDK, a VS Code
+  filter in `.project`, an m2e prefs file) stay local.
+- `.gitignore`: `/target/` from the laptop `.gitignore`, plus the m2e and apt prefs files that Eclipse or VS Code create.
+- Setup guide: how to keep IDE edits to `.classpath`, `.project` and `.settings` out of commits.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `Selenium_WithoutMaven/` subfolder to the repository root, so a clone opens
