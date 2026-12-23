@@ -9,8 +9,7 @@ public class windowHandling_LearnAutomation {
 
 	public static void main(String[] args) {
 
-		System.setProperty("webdriver.chrome.driver",
-				"D:\\Automation Dependency\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver=new ChromeDriver();
 
 		// Maximize browser

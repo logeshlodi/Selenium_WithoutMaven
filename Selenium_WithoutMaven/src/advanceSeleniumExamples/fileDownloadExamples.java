@@ -41,7 +41,8 @@ public class fileDownloadExamples {
 		
 		Thread.sleep(3000);
 		
-		File fileLocation = new File("C:\\Users\\HP\\Downloads");
+		// Chrome saves to your Downloads folder by default; user.home works on Windows, macOS and Linux.
+		File fileLocation = new File(System.getProperty("user.home"), "Downloads");
 		
 		File[] totalfiles = fileLocation.listFiles();
 		

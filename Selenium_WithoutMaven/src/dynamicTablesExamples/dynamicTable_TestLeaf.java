@@ -14,8 +14,7 @@ public class dynamicTable_TestLeaf {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
-		System.setProperty("webdriver.chrome.driver",
-				"D:\\Automation Dependency\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver=new ChromeDriver();
 
 		// Maximize browser

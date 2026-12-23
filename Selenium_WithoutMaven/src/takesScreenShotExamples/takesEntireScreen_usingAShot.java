@@ -37,7 +37,7 @@ public class takesEntireScreen_usingAShot {
 
 		// capture screenshot and store the image
 		Screenshot s=new AShot().shootingStrategy(ShootingStrategies.viewportPasting(1000)).takeScreenshot(driver);//(driver.Element) used to takes particular element Screenshot
-		ImageIO.write(s.getImage(),"PNG",new File("D:\\Java Workplace\\Selenium_WithoutMaven\\ScreenShots\\TakesFullScreenshot_"+timestamp+extension));
+		ImageIO.write(s.getImage(),"PNG",new File("ScreenShots/TakesFullScreenshot_"+timestamp+extension));
 
 		//closing the webdriver
 		driver.quit();

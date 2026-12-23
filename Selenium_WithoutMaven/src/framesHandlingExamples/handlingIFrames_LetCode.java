@@ -12,7 +12,7 @@ public class handlingIFrames_LetCode {
 
 	public static void main(String[] args) {
 
-		//Configured the Chrome driver in Environment Variable so not call System.setProperty
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
 
 		// Maximize browser

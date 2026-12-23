@@ -13,7 +13,7 @@ public class useStoredCookie {
 
 	public static void main(String[] args) {
 		WebDriver driver;
-		//System.setProperty("webdriver.chrome.driver", "G://chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		driver = new ChromeDriver();
 		try {
 
@@ -39,7 +39,7 @@ public class useStoredCookie {
 						expiry = new Date();
 						System.out.println(expiry);
 					}
-					Boolean isSecure = new Boolean(token.nextToken()).booleanValue();
+					boolean isSecure = Boolean.parseBoolean(token.nextToken());
 					System.out.println(isSecure);
 					Cookie ck = new Cookie(name, value, domain, path, expiry, isSecure);
 					System.out.println(ck);

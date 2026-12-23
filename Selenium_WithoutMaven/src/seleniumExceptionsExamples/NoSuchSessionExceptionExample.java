@@ -8,7 +8,7 @@ public class NoSuchSessionExceptionExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		//System.setProperty("webdriver.chrome.driver", "C:\\Users\\Elcot\\Desktop\\drivers\\chromedriver.exe");	
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		
 		WebDriver driver= new ChromeDriver();
 		

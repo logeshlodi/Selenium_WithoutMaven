@@ -14,7 +14,7 @@ public class firefoxIncognitoExamples {
 		/*
 		 * This FirefoxProfile is configured, then it displays all bookmarks & extensions 
 		 * FirefoxProfile firefoxProfile = new FirefoxProfile(new File(
-		 * "C:\\Users\\HP\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\oescc9go.default-release-1632288571965")); //Firefox Profile Path
+		 * "<path to your Firefox profile folder>")); //Firefox Profile Path
 		 * firefoxProfile.setPreference("browser.private.browsing.autostart",true);
 		 */
 		

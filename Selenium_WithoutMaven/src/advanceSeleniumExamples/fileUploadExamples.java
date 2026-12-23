@@ -1,6 +1,7 @@
 package advanceSeleniumExamples;
 
 import java.awt.AWTException;
+import java.io.File;
 import java.awt.Robot;
 import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
@@ -35,7 +36,8 @@ public class fileUploadExamples {
 		builder.moveToElement(fileUpload).click().build().perform();
 
 		
-		String file = "C:\\Users\\HP\\Downloads\\testleaf.xlsx";
+		// A small file kept in this repo, so the example works on every machine.
+		String file = new File("testdata/upload-sample.txt").getAbsolutePath();
 		
 		//StringSelection used to tarnsfer the string
 		StringSelection selection = new StringSelection(file);

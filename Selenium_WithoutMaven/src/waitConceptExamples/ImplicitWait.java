@@ -13,7 +13,7 @@ public class ImplicitWait {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
-		//Configured the Chrome driver in Environment Variable so not call System.setProperty
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
 
 		// Maximize browser
@@ -23,7 +23,7 @@ public class ImplicitWait {
 
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(100));
 
-		driver.manage().timeouts().setScriptTimeout(Duration.ofSeconds(100));
+		driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(100));
 
 		// Loading a URL
 		driver.get("https://www.redbus.in/");

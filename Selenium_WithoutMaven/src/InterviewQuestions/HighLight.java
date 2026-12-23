@@ -9,7 +9,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 public class HighLight {
 
 	public static void main(String[] args) throws InterruptedException, AWTException{
-		//System.setProperty("webdriver.chrome.driver", "./driver/chromedriver.exe");
+		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		ChromeDriver driver = new ChromeDriver();		
 		driver.manage().window().maximize();		
 		driver.get("http://google.com/");
