@@ -14,7 +14,9 @@ Get-ChildItem src -Recurse -Filter *.java |
     ForEach-Object { '"' + $_.FullName.Replace('\', '/') + '"' } |
     Set-Content -Encoding ascii bin\sources.txt
 # $env:JAVAC_OPTS adds options; CI sets it to -Werror so a new warning fails the build.
-$javacOpts = if ($env:JAVAC_OPTS) { $env:JAVAC_OPTS -split " " } else { @() }
+# @(...) keeps a single option as an array; a bare string would be split into characters.
+$javacOpts = @()
+if ($env:JAVAC_OPTS) { $javacOpts = @($env:JAVAC_OPTS -split " " | Where-Object { $_ }) }
 javac --release 21 -encoding UTF-8 -Xlint:deprecation,removal @javacOpts -cp "lib/*" -d bin "@bin/sources.txt"
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 Remove-Item bin\sources.txt

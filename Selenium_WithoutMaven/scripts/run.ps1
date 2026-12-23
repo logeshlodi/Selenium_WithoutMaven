@@ -6,7 +6,9 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 if (-not (Test-Path bin)) { & "$PSScriptRoot\build.ps1" }
-$javaOpts = if ($env:JAVA_OPTS) { $env:JAVA_OPTS -split " " } else { @() }
+# @(...) keeps a single option as an array; a bare string would be split into characters.
+$javaOpts = @()
+if ($env:JAVA_OPTS) { $javaOpts = @($env:JAVA_OPTS -split " " | Where-Object { $_ }) }
 # On Windows the classpath separator is ';' (on Linux and macOS it is ':').
 & java @javaOpts -cp "bin;lib/*" $Class @Rest
 exit $LASTEXITCODE
