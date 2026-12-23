@@ -18,9 +18,10 @@
     <button onclick="document.getElementById('sweet').style.display = 'none'">OK</button></div>
   <label id="result">Result shows here</label>
   <script>
-    // Each dialog opens just after the click has finished, as on many real sites. Opening a dialog in the
-    // middle of a click can make some browser and driver versions report the click twice.
-    function later(fn) { setTimeout(fn, 50); }
+    // Each dialog opens a moment after the click, as on many real sites. A dialog that opens while the
+    // click command is still finishing makes some driver versions report an error and send the click again,
+    // which would open the dialog twice.
+    function later(fn) { setTimeout(fn, 500); }
     function show(text) { document.getElementById("result").textContent = text; }
   </script>
 </body>
