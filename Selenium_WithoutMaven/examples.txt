@@ -64,8 +64,8 @@ advanceSeleniumExamples.httpWindowAuthenicationExamples   live     chrome
 calendarExamples.handleCalendar_clickDatePicker           live     chrome
 calendarExamples.handleCalendar_usingList                 live     firefox
 calendarExamples.handleCalendar_usingXpath                live     firefox
-cookiesExamples.ReadCookieDetails                         live     chrome
-cookiesExamples.useStoredCookie                           live     chrome
+cookiesExamples.ReadCookieDetails                         local    chrome
+cookiesExamples.useStoredCookie                           local    chrome
 desiredCapabilitiesExamples.chromeIncognitoExamples       live     chrome
 desiredCapabilitiesExamples.edgeIncognitoExamples         live     edge
 desiredCapabilitiesExamples.firefoxIncognitoExamples      live     firefox

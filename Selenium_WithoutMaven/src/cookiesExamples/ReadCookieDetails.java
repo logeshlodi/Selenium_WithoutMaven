@@ -13,11 +13,15 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.PracticePages;
+
 /**
  * Logs in, then saves every cookie to output/Cookies.data so useStoredCookie can log in again without the form.
  *
- * Live site: the-internet.herokuapp.com/login. Its login (tomsmith / SuperSecretPassword!) is printed on
- * the page itself for practice; never put a real password in code.
+ * Local practice page: practice-pages/login.html (any user name, password "practice"). It keeps the login
+ * in a cookie, as many real sites keep a session id. Never put a real password in code.
+ * (A public demo site was tried first, but its server only accepts a session cookie on the connection
+ * that created it, so the reuse step could not be shown reliably.)
  *
  * Cookie API cheat sheet:
  *   driver.manage().getCookies()             all cookies
@@ -31,9 +35,9 @@ public class ReadCookieDetails {
 	public static void main(String[] args) throws IOException {
 		WebDriver driver = new ChromeDriver();
 		try {
-			driver.get("https://the-internet.herokuapp.com/login");
-			driver.findElement(By.id("username")).sendKeys("tomsmith");
-			driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");
+			driver.get(PracticePages.url("login.html"));
+			driver.findElement(By.id("username")).sendKeys("learner");
+			driver.findElement(By.id("password")).sendKeys("practice");
 			driver.findElement(By.cssSelector("button[type='submit']")).click();
 			// Wait until the login has finished: the site sets the logged-in session cookie on the next page.
 			new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.urlContains("/secure"));

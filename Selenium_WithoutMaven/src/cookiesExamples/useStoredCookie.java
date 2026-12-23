@@ -11,6 +11,8 @@ import org.openqa.selenium.Cookie;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.PracticePages;
+
 /**
  * Reuses the cookies that ReadCookieDetails saved, to open a logged-in page without the login form.
  * Run ReadCookieDetails first.
@@ -31,7 +33,7 @@ public class useStoredCookie {
 		WebDriver driver = new ChromeDriver();
 		try {
 			// 1. Open the site so the browser is on the cookies' domain.
-			driver.get("https://the-internet.herokuapp.com/");
+			driver.get(PracticePages.url("login.html"));
 
 			// 2. Remove the fresh cookies the site just gave this new browser, then add each saved cookie.
 			//    Otherwise the site sees two session cookies and may read the new, logged-out one.
@@ -54,7 +56,7 @@ public class useStoredCookie {
 			}
 
 			// 3. Open the logged-in page directly.
-			driver.get("https://the-internet.herokuapp.com/secure");
+			driver.get(PracticePages.url("secure.html"));
 			String heading = driver.findElement(By.tagName("h2")).getText();
 			System.out.println("Page heading: " + heading);
 			if (!heading.contains("Secure Area")) {

@@ -8,14 +8,20 @@
 </head>
 <body>
   <h1>Alerts practice</h1>
-  <button id="alertBox" onclick="alert('I am an alert box!')">Alert Box</button>
-  <button id="confirmBox" onclick="document.getElementById('result').textContent = confirm('Press a button!') ? 'You pressed OK' : 'You pressed Cancel'">Confirm Box</button>
-  <button id="promptBox" onclick="var n = prompt('Your name?'); document.getElementById('result').textContent = 'Hello ' + n">Prompt Box</button>
-  <button id="lineBreaks" onclick="alert('Hello\nHow are you today?')">Line Breaks?</button>
+  <button id="alertBox" onclick="later(function () { alert('I am an alert box!'); })">Alert Box</button>
+  <button id="confirmBox" onclick="later(function () { show(confirm('Press a button!') ? 'You pressed OK' : 'You pressed Cancel'); })">Confirm Box</button>
+  <button id="promptBox" onclick="later(function () { show('Hello ' + prompt('Your name?')); })">Prompt Box</button>
+  <button id="lineBreaks" onclick="later(function () { alert('Hello\nHow are you today?'); })">Line Breaks?</button>
   <button id="sweetAlert" onclick="document.getElementById('sweet').style.display = 'block'">Sweet Alert</button>
   <!-- A "sweet alert" is plain HTML on the page, not a browser alert, so you click it like any element. -->
   <div id="sweet"><p>This is a page modal, not a browser alert.</p>
     <button onclick="document.getElementById('sweet').style.display = 'none'">OK</button></div>
   <label id="result">Result shows here</label>
+  <script>
+    // Each dialog opens just after the click has finished, as on many real sites. Opening a dialog in the
+    // middle of a click can make some browser and driver versions report the click twice.
+    function later(fn) { setTimeout(fn, 50); }
+    function show(text) { document.getElementById("result").textContent = text; }
+  </script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 package seleniumExceptionsExamples;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.UnexpectedAlertBehaviour;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import support.PracticePages;
 
@@ -24,7 +28,8 @@ public class UnhandledAlertExample {
 		try {
 			driver.get(PracticePages.url("alerts.html"));
 			driver.findElement(By.xpath("//button[contains(text(),'Alert Box')]")).click();
-			// The alert is still open, so the next command fails.
+			// Wait until the alert is open (alertIsPresent does not close it), then use the page: that command fails.
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
 			driver.findElement(By.id("result")).click();
 			throw new AssertionError("Expected UnhandledAlertException, but nothing was thrown");
 		} catch (UnhandledAlertException e) {

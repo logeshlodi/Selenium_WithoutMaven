@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Shows "Secure Area" only when the login cookie from login.html is present. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Secure area practice</title></head>
+<body>
+  <h2 id="heading"></h2>
+  <p id="welcome"></p>
+  <script>
+    var match = document.cookie.match(/(?:^|; )practiceSession=([^;]*)/);
+    if (match) {
+      document.getElementById("heading").textContent = "Secure Area";
+      document.getElementById("welcome").textContent = "Welcome, " + decodeURIComponent(match[1]);
+    } else {
+      document.getElementById("heading").textContent = "Login Page";
+    }
+  </script>
+</body>
+</html>
