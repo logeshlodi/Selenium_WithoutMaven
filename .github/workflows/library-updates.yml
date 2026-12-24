@@ -1,0 +1,23 @@
+name: Library updates
+
+# Dependabot cannot read libraries.txt, so this job checks Maven Central once a week
+# and lists newer Selenium or AShot releases in the run summary.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Maven Central for newer releases
+        run: |
+          ./scripts/check-updates.sh | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -q "UPDATE AVAILABLE" "$GITHUB_STEP_SUMMARY"; then
+            echo "::warning::A newer Selenium or AShot release is available. See the run summary."
+          fi

@@ -1,0 +1,94 @@
+# Every example and how it is checked. scripts/run-examples.sh reads this file.
+#
+# Kinds:
+#   offline  needs no browser at all
+#   local    uses the local pages in practice-pages/ (no internet needed; runs on every pull request)
+#   live     uses a public practice site (needs internet; runs on pull requests and weekly, may break when a site changes)
+#   manual   needs something CI cannot give: your own Chrome profile, Opera, a Chrome extension, a real clipboard
+#
+# class                                                   kind     browser
+advanceSeleniumExamples.zipFileExamples                   offline  -
+seleniumExceptionsExamples.UnreachableBrowserExample      offline  -
+
+InterviewQuestions.GetGoogleSuggestions                   local    chrome
+InterviewQuestions.HighLight                              local    chrome
+InterviewQuestions.SearchResultLinks                      local    chrome
+InterviewQuestions.TextUnderlinedOrNot                    local    chrome
+InterviewQuestions.UST_AutomationQuestion                 local    chrome
+InterviewQuestions.activeElementExamples                  local    chrome
+InterviewQuestions.differentWays_GoogleSearch             local    chrome
+InterviewQuestions.inputWithoutSendKeysExample            local    chrome
+advanceSeleniumExamples.fileDownloadExamples              local    chrome
+advanceSeleniumExamples.fileUploadExamples                local    chrome
+calendarExamples.handleCalendar_usingSendKeys             local    chrome
+dragAndDropExamples.Example_moveToElement                 local    chrome
+dynamicTablesExamples.dynamicTable_TestLeaf               local    chrome
+javascriptExecutorExamples.scrollDownExamples             local    chrome
+robotClassExamples.scrollDownExamples_usingRobot          local    chrome
+robotClassExamples.RobotMouseEvent                        local    firefox
+seleniumExceptionsExamples.ElementNotVisibleExample       local    chrome
+seleniumExceptionsExamples.InvalidElementStateExample     local    chrome
+seleniumExceptionsExamples.NoSuchElementExample           local    chrome
+seleniumExceptionsExamples.NoSuchFrameExceptionExample    local    chrome
+seleniumExceptionsExamples.NoSuchSessionExceptionExample  local    chrome
+seleniumExceptionsExamples.StaleElementReferenceExample   local    chrome
+seleniumExceptionsExamples.UnhandledAlertExample          local    chrome
+seleniumWebElementExamples.alertExamples                  local    chrome
+seleniumWebElementExamples.autoCompletionExamples         local    chrome
+seleniumWebElementExamples.buttonExamples                 local    chrome
+seleniumWebElementExamples.checkBoxExample                local    chrome
+seleniumWebElementExamples.editFieldsExamples             local    chrome
+seleniumWebElementExamples.handleDropDown_TestLeaf        local    chrome
+seleniumWebElementExamples.hyperLinkExamples              local    chrome
+seleniumWebElementExamples.radioButtonExampes             local    chrome
+seleniumWebElementExamples.tooltipExample_usingTitleAttribute local chrome
+seleniumWebElementExamples.tooltipExample_usingActionClass local   chrome
+waitConceptExamples.ExplicitWait_alertIsPresent           local    chrome
+waitConceptExamples.ExplicitWait_invisibilityOf           local    chrome
+waitConceptExamples.ExplicitWait_presenceOfElementLocated local    chrome
+waitConceptExamples.ExplicitWait_textToBe                 local    chrome
+waitConceptExamples.FluentWaitExample                     local    chrome
+waitConceptExamples.Fluent_Wait_Function                  local    chrome
+waitConceptExamples.Fluent_Wait_Predicate                 local    chrome
+waitConceptExamples.ImplicitWait                          local    chrome
+windowHandlingExamples.windowHandling_LearnAutomation     local    chrome
+
+InterviewQuestions.ItemsPrice                             live     chrome
+InterviewQuestions.PrintTitle                             live     chrome
+InterviewQuestions.differentWays_Maximize                 live     chrome
+InterviewQuestions.differentWays_Refresh                  live     chrome
+advanceSeleniumExamples.handleUntrustedSSL_Chrome         live     chrome
+advanceSeleniumExamples.handleUntrustedSSL_Edge           live     edge
+advanceSeleniumExamples.handleUntrustedSSL_Firefox        live     firefox
+advanceSeleniumExamples.httpWindowAuthenicationExamples   live     chrome
+calendarExamples.handleCalendar_clickDatePicker           live     chrome
+calendarExamples.handleCalendar_usingList                 live     firefox
+calendarExamples.handleCalendar_usingXpath                live     firefox
+cookiesExamples.ReadCookieDetails                         local    chrome
+cookiesExamples.useStoredCookie                           local    chrome
+desiredCapabilitiesExamples.chromeIncognitoExamples       live     chrome
+desiredCapabilitiesExamples.edgeIncognitoExamples         live     edge
+desiredCapabilitiesExamples.firefoxIncognitoExamples      live     firefox
+dragAndDropExamples.RightClick                            live     chrome
+dragAndDropExamples.draggableExample_dragAndDropBy        live     chrome
+dragAndDropExamples.droppableExample_clickAndHold         live     chrome
+dragAndDropExamples.droppableExample_dragAndDrop          live     chrome
+dragAndDropExamples.selectableExample_keyDown             live     chrome
+dragAndDropExamples.sortableExample                       live     chrome
+dynamicTablesExamples.dynamicTable_letCode                live     chrome
+framesHandlingExamples.handlingIFrames_LetCode            live     chrome
+framesHandlingExamples.handlingIFrames_TestLeaf           live     chrome
+javascriptExecutorExamples.handleSSLExamples              live     chrome
+seleniumWebElementExamples.handleDropDown_letCode         live     chrome
+takesScreenShotExamples.cropParticularElement             live     chrome
+takesScreenShotExamples.takesEntireScreen_usingAShot      live     chrome
+takesScreenShotExamples.takesFullScreenShot               live     chrome
+takesScreenShotExamples.takesScreenShotwithAlert_usingRobot live   chrome
+takesScreenShotExamples.takesparticularElementScreenShot  live     chrome
+windowHandlingExamples.windowHandling_letCode             live     chrome
+
+advanceSeleniumExamples.AutomateWeatherApp                manual   chrome
+advanceSeleniumExamples.ChromeExtDictionary               manual   chrome
+advanceSeleniumExamples.clipBoardCopyPasteExamples        manual   chrome
+desiredCapabilitiesExamples.operaIncognitoExamples        manual   opera
+desiredCapabilitiesExamples.runInExistingBrowserExamples  manual   chrome

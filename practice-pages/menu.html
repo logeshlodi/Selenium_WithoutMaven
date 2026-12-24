@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Local practice page for mouse hover menus (moveToElement). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hover menu practice</title>
+  <style>
+    .menu { display: inline-block; position: relative; padding: 8px; background: #eee; }
+    .submenu { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; }
+    .menu:hover .submenu { display: block; }
+    .submenu a { display: block; padding: 6px 12px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Hover menu practice</h1>
+  <div class="menu"><span>MOBILES &amp; TABLETS</span>
+    <div class="submenu">
+      <a href="#phones" onclick="document.title = 'Smartphones'">Smartphones</a>
+      <a href="#accessories" onclick="document.title = 'Mobile Accessories'">Mobile Accessories</a>
+    </div>
+  </div>
+</body>
+</html>

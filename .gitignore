@@ -1,0 +1,26 @@
+<<<<<<< HEAD:Selenium_WithoutMaven/.gitignore
+/target/
+=======
+# Jars are downloaded by scripts/fetch-libs.sh from libraries.txt, so they are never committed.
+/lib/
+# Compiled classes (javac and Eclipse both write here).
+/bin/
+# Files the examples create when they run.
+/output/
+/ScreenShots/*
+!/ScreenShots/.gitkeep
+/Cookies.data
+*.part
+
+# IDE and OS files
+# /target/ came from the laptop .gitignore; Eclipse or VS Code may write it if a Maven tool is enabled.
+/target/
+# Written by Eclipse m2e / VS Code Java even though this project has no pom.xml.
+.settings/org.eclipse.m2e.core.prefs
+.settings/org.eclipse.jdt.apt.core.prefs
+.idea/
+*.iml
+.metadata/
+.DS_Store
+Thumbs.db
+>>>>>>> 1673e7a46e3a17c223fd7fc3b2f76d0ea26ad8c9:.gitignore

@@ -1,0 +1,37 @@
+package InterviewQuestions;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import support.PracticePages;
+
+/**
+ * Interview question: "Type into a text box without sendKeys."
+ * Answer: set the value with JavaScript (or press keys with the Robot class).
+ * Note: setting .value skips key events, so pages that react to typing may not notice. Prefer sendKeys in real tests.
+ */
+public class inputWithoutSendKeysExample {
+
+	public static void main(String[] args) {
+		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.url("search.html"));
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+			WebElement searchBox = driver.findElement(By.name("q"));
+			JavascriptExecutor executor = (JavascriptExecutor) driver;
+			// Alternative without a WebElement: document.getElementsByName('q')[0].value='Theni'
+			executor.executeScript("arguments[0].value='Theni'", searchBox);
+
+			System.out.println("Box now holds: " + searchBox.getDomProperty("value"));
+		} finally {
+			driver.quit();
+		}
+	}
+}
