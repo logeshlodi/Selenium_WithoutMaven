@@ -43,10 +43,14 @@ why companies do it (or something like it), when not to, and what to watch for a
 - **Enterprise rule of thumb:** explicit waits on real conditions, no `Thread.sleep`, no mixing implicit and explicit waits.
 - **Performance:** waits end as soon as the condition is met, so they are faster and more stable than sleeps.
 
-## Local practice pages (`practice-pages/`) and the built-in web server
+## Live sites by default, local copies (`practice-pages/`) and the built-in web server
 
-- **Why:** public demo sites change or vanish (several used here did), and search engines block bots.
-  Local pages make the lessons deterministic and runnable offline.
+- **Why live by default:** a lesson that only ever ran on a hand-made copy does not prove it works on a real page,
+  with real delays, adverts and redesigns. Every browser example opens a public practice site, and a separate
+  workflow runs them all there.
+- **Why local copies too:** public demo sites change or vanish (several used here did), and search engines block bots.
+  The copies keep the live pages' ids and names, so `-Dpages=local` runs the same code deterministically and
+  offline, and the pull-request build is not blocked by a site that is down.
 - **Enterprise equivalent:** test against an environment you control (a test deployment, a container, or
   mocked back-end services) rather than public sites.
 - **Why a server and not `file://`:** browsers treat `file://` pages differently (dialogs, downloads, cookies).
@@ -55,8 +59,9 @@ why companies do it (or something like it), when not to, and what to watch for a
 
 ## Running in CI (`.github/workflows/`)
 
-- **What runs:** a compile matrix (Ubuntu and Windows, Java 21 and 25) with warnings as errors, every local-page
-  example on Chrome and Firefox on each pull request, and the live-site examples on pull requests and weekly.
+- **What runs:** a compile matrix (Ubuntu and Windows, Java 21 and 25) with warnings as errors, every example
+  with a local copy on that copy (Chrome and Firefox) on each pull request, and every example on its live site on
+  pull requests, weekly and by hand.
 - **Virtual screen:** Xvfb plus a small window manager, so the same code runs with real windows on a server.
   Many teams prefer headless mode instead; it is faster but behaves slightly differently.
 - **Scalability:** the next step is Selenium Grid (Docker images `selenium/standalone-chrome` and friends)

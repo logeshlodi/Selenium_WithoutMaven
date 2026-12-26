@@ -38,7 +38,7 @@ you will know what it is doing for you.
 ./scripts/fetch-libs.sh        # downloads the 42 jars in libraries.txt into lib/ and checks each SHA-256
 ./scripts/build.sh             # compiles every example into bin/ with javac
 ./scripts/run.sh seleniumWebElementExamples.alertExamples   # runs one example
-./scripts/run-examples.sh      # runs every example that needs no internet, then prints a report
+./scripts/run-examples.sh live # runs every example on its live practice site, then prints a report
 ```
 
 Windows (PowerShell):
@@ -66,20 +66,27 @@ src/**/*.java ──────────────────────
 | `scripts/fetch-libs.sh`, `.ps1` | Downloads those jars from Maven Central into `lib/` and verifies each checksum |
 | `scripts/build.sh`, `.ps1` | Compiles `src/` into `bin/` |
 | `scripts/run.sh`, `.ps1` | Runs one example |
-| `scripts/run-examples.sh` | Runs every example of the kinds you pass (`offline`, `local`, `live`) with a timeout and writes `output/example-results.md` |
+| `scripts/run-examples.sh` | Runs every example of the kinds you pass (`offline`, `live`, or `local` for the local copies) with a timeout and writes `output/example-results.md` |
 | `scripts/eclipse-classpath.sh` | Keeps Eclipse's `.classpath` in step with `libraries.txt` (CI checks this) |
 | `scripts/check-updates.sh` | Lists newer Selenium or AShot releases (runs weekly in CI) |
 | `scripts/resolve-libraries.sh` | Maintainers only: regenerates `libraries.txt` after an upgrade |
-| `examples.txt` | Every example, its kind and its browser |
-| `practice-pages/` | Local practice pages, served on `http://localhost` by `src/support/PracticePages.java` |
+| `examples.txt` | Every example, its kind, its browser and whether it has a local copy |
+| `practice-pages/` | Local copies of the live practice pages, served on `http://localhost` by `src/support/PracticePages.java` |
 
-### Local practice pages
+### Live sites by default, local copies for fast checks
 
-Many public demo sites that these examples first used have changed or gone offline, and search engines block
-automated browsers. `practice-pages/` holds small pages with the same elements, and `PracticePages.url("alerts.html")`
-serves them from a tiny web server built into the JDK. Those examples need no internet and run on every pull request.
-The rest use public practice sites (letcode.in, jqueryui.com, demoqa.com, the-internet.herokuapp.com, badssl.com,
-leafground.com), which are checked on pull requests and every week.
+Every browser example opens a **public practice site**: [the-internet](https://the-internet.herokuapp.com),
+Selenium's own [test pages](https://www.selenium.dev/selenium/web/web-form.html), [jQuery UI demos](https://jqueryui.com),
+[LetCode](https://letcode.in), [Leafground](https://www.leafground.com), [DEMOQA](https://demoqa.com),
+[Wikipedia](https://www.wikipedia.org) (instead of Google, which shows automated browsers a bot check),
+[Sauce Demo](https://www.saucedemo.com), [Guru99](https://demo.guru99.com/test/), [badssl.com](https://badssl.com),
+[echoecho](http://www.echoecho.com/htmlforms11.htm) and [clipboard.js](https://clipboardjs.com).
+[docs/LIVE-SITES.md](docs/LIVE-SITES.md) lists the site of every example.
+
+46 of them also have a **local copy** of their page in `practice-pages/`, with the same ids and names, served by a
+tiny web server built into the JDK. `JAVA_OPTS=-Dpages=local` opens the copy instead (`PracticePages.page(copy, liveUrl)`
+decides). The pull-request build runs those on their copies, so a practice site that is down does not block a change;
+the live-sites workflow runs every example on its real site on pull requests, every week and by hand.
 
 ## Folder structure
 
@@ -103,8 +110,9 @@ Selenium_WithoutMaven/              repository root, the Eclipse project
     cookiesExamples/                save and reuse a login
     desiredCapabilitiesExamples/    browser options: private mode, attach to a running browser
     robotClassExamples/             operating-system keyboard and mouse
-    support/PracticePages.java      the local practice page server
-  practice-pages/                   local practice pages
+    support/PracticePages.java      live site or local copy, and the local page server
+    support/Check.java              check(...) and checkEquals(...): a failed check fails the example
+  practice-pages/                   local copies of the live practice pages
   testdata/                         files the examples upload, download and zip
   Extension/                        third-party Chrome extensions for the extension lessons
 docs/                               roadmap, interview prep, enterprise notes, setup, validation report
@@ -114,10 +122,11 @@ docs/                               roadmap, interview prep, enterprise notes, s
 
 - **One example:** `./scripts/run.sh package.ClassName` (some take an argument, for example
   `./scripts/run.sh InterviewQuestions.differentWays_GoogleSearch 4`).
-- **Everything offline:** `./scripts/run-examples.sh` (kinds `offline` and `local`).
-- **Public-site examples:** `./scripts/run-examples.sh live`.
-- **By hand:** examples marked `manual` in `examples.txt` need something CI cannot give (an extension, Opera,
-  your own Chrome window, a real clipboard). Their comments say how to run them.
+- **Every example on its live site:** `./scripts/run-examples.sh live`.
+- **Everything offline:** `./scripts/run-examples.sh` (the `offline` examples, and the others on their local copies).
+- **One example on its local copy:** `JAVA_OPTS=-Dpages=local ./scripts/run.sh package.ClassName`.
+- **By hand:** the 3 examples marked `manual` in `examples.txt` need something CI cannot give (a browser that still
+  loads extensions from ChromeDriver, Opera). Their comments say how to run them.
 
 Output: screenshots in `ScreenShots/`, other files and the example report in `output/` (both ignored by git).
 
@@ -167,9 +176,11 @@ There is deliberately little to configure:
 
 The examples were written while learning from public practice sites and courses, notably
 [Leafground](https://www.leafground.com) by TestLeaf and [LetCode](https://letcode.in) by Koushik Chatterjee.
-Other practice sites used: [jQuery UI demos](https://jqueryui.com), [the-internet](https://the-internet.herokuapp.com),
-[DEMOQA](https://demoqa.com) and [badssl.com](https://badssl.com). The local practice pages in `practice-pages/`
-were written for this repository.
+Other practice sites used: [jQuery UI demos](https://jqueryui.com), [the-internet](https://the-internet.herokuapp.com)
+and [Sauce Demo](https://www.saucedemo.com) by Sauce Labs, the [Selenium project's test pages](https://www.selenium.dev/selenium/web/),
+[DEMOQA](https://demoqa.com), [Guru99](https://demo.guru99.com), [Wikipedia](https://www.wikipedia.org),
+[echoecho](http://www.echoecho.com), [clipboard.js](https://clipboardjs.com) and [badssl.com](https://badssl.com).
+The local copies in `practice-pages/` were written for this repository; they copy the structure of those pages, not their content.
 
 ## License
 

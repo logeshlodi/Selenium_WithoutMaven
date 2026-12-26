@@ -1,5 +1,9 @@
 # Modernization and validation report
 
+> **Update, December 2026:** the 44 "local-page" examples below (and two "manual" ones) now open live practice
+> sites by default, with the local copies kept for the fast build. [LIVE-SITES.md](LIVE-SITES.md) has the current
+> site of every example; the tables below describe the first modernization.
+
 Repository: `logeshlodi/Selenium_WithoutMaven` · Modernized December 2026 in three pull requests
 (build and tooling, runnable examples, documentation).
 
