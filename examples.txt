@@ -77,12 +77,12 @@ seleniumWebElementExamples.handleDropDown_TestLeaf        live     chrome   loca
 seleniumWebElementExamples.handleDropDown_letCode         live     chrome   -
 seleniumWebElementExamples.hyperLinkExamples              live     chrome   local-copy
 seleniumWebElementExamples.radioButtonExampes             live     chrome   local-copy
-seleniumWebElementExamples.tooltipExample_usingActionClasslive     chrome   local-copy
-seleniumWebElementExamples.tooltipExample_usingTitleAttributelive     chrome   local-copy
+seleniumWebElementExamples.tooltipExample_usingActionClass live     chrome   local-copy
+seleniumWebElementExamples.tooltipExample_usingTitleAttribute live     chrome   local-copy
 takesScreenShotExamples.cropParticularElement             live     chrome   -
 takesScreenShotExamples.takesEntireScreen_usingAShot      live     chrome   -
 takesScreenShotExamples.takesFullScreenShot               live     chrome   -
-takesScreenShotExamples.takesScreenShotwithAlert_usingRobotlive     chrome   -
+takesScreenShotExamples.takesScreenShotwithAlert_usingRobot live     chrome   -
 takesScreenShotExamples.takesparticularElementScreenShot  live     chrome   -
 waitConceptExamples.ExplicitWait_alertIsPresent           live     chrome   local-copy
 waitConceptExamples.ExplicitWait_invisibilityOf           live     chrome   local-copy
