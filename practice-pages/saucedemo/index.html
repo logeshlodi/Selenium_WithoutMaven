@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Swag Labs</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <!-- Local stand-in for www.saucedemo.com, Sauce Labs' practice shop (ReadCookieDetails,
+       useStoredCookie). The same ids as the live page: #user-name, #password, #login-button.
+       Like the live site, the login is kept in a cookie named "session-username", and
+       inventory.html sends you back here without it. The login is the public demo login the
+       live page prints: standard_user / secret_sauce. -->
+  <h1>Swag Labs (local practice copy)</h1>
+  <form id="login" onsubmit="return false">
+    <input id="user-name" name="user-name" placeholder="Username">
+    <input id="password" name="password" type="password" placeholder="Password">
+    <input id="login-button" type="submit" value="Login">
+  </form>
+  <h3 data-test="error" id="error"></h3>
+  <p>Accepted usernames: standard_user. Password for all users: secret_sauce</p>
+  <script>
+    const error = new URLSearchParams(location.search).get("error");
+    if (error) { document.getElementById("error").textContent = error; }
+    document.getElementById("login").addEventListener("submit", () => {
+      const user = document.getElementById("user-name").value;
+      if (user === "standard_user" && document.getElementById("password").value === "secret_sauce") {
+        const expires = new Date(Date.now() + 10 * 60 * 1000).toUTCString();
+        document.cookie = "session-username=" + user + "; expires=" + expires + "; path=/";
+        location.href = "inventory.html";
+      } else {
+        document.getElementById("error").textContent = "Epic sadface: Username and password do not match any user in this service";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -13,11 +13,21 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 /**
- * Serves the local pages in practice-pages/ (and the files in testdata/) on http://localhost.
+ * Chooses the page an example opens: the live practice site (the default), or its local copy in
+ * practice-pages/ served on http://localhost (with -Dpages=local).
  *
- * Why: many public demo sites that these examples first used have changed or gone offline, and
- * search engines block automated browsers. The local pages keep the same elements, so the lessons
- * still work, offline and in CI.
+ * Every browser example opens a public practice site by default, because that is what you will
+ * automate at work: real pages, with their delays, adverts and changes. Each local copy in
+ * practice-pages/ keeps the ids, names and structure of the live page it stands for, so the same
+ * locators work on both. The fast pull-request check (build.yml) runs the examples on the local
+ * copies, so a site that is down for an hour does not block a change; the live run
+ * (live-sites.yml) runs them on the real sites.
+ *
+ *   ./scripts/run.sh seleniumWebElementExamples.alertExamples                            live site
+ *   JAVA_OPTS=-Dpages=local ./scripts/run.sh seleniumWebElementExamples.alertExamples    local copy
+ *
+ * (December 2026: before this, 44 examples opened only the local copies. They now open the live
+ * sites by default; see docs/LIVE-SITES.md for which site each one uses.)
  *
  * Why a web server instead of file:// links: browsers treat file:// pages differently from real
  * sites (for example for alerts, downloads and cookies). The JDK's built-in HttpServer makes the
@@ -33,14 +43,33 @@ public final class PracticePages {
 			"html", "text/html; charset=utf-8",
 			"txt", "text/plain; charset=utf-8",
 			"csv", "text/csv; charset=utf-8",
-			"png", "image/png");
+			"png", "image/png",
+			"jpg", "image/jpeg",
+			"svg", "image/svg+xml",
+			"css", "text/css; charset=utf-8",
+			"js", "text/javascript; charset=utf-8");
 
 	private static HttpServer server;
 
 	private PracticePages() {
 	}
 
-	/** For example {@code PracticePages.url("alerts.html")} returns http://localhost:PORT/practice-pages/alerts.html. */
+	/** True with -Dpages=local (or the environment variable PRACTICE_PAGES=local): open the local copies. */
+	public static boolean local() {
+		String mode = System.getProperty("pages", System.getenv("PRACTICE_PAGES"));
+		return "local".equalsIgnoreCase(mode == null ? "" : mode.strip());
+	}
+
+	/**
+	 * The page an example opens: {@code liveUrl} by default, or the local copy {@code localPage}
+	 * (a path under practice-pages/) with -Dpages=local. For example
+	 * {@code PracticePages.page("theinternet/javascript_alerts.html", "https://the-internet.herokuapp.com/javascript_alerts")}.
+	 */
+	public static String page(String localPage, String liveUrl) {
+		return local() ? url(localPage) : liveUrl;
+	}
+
+	/** For example {@code PracticePages.url("theinternet/login.html")} returns http://localhost:PORT/practice-pages/theinternet/login.html, whatever the mode. */
 	public static synchronized String url(String page) {
 		if (!Files.isRegularFile(ROOT.resolve("practice-pages").resolve(page))) {
 			throw new IllegalStateException("Practice page not found: practice-pages/" + page
@@ -78,7 +107,15 @@ public final class PracticePages {
 			// Serve only practice-pages/ and testdata/, never other files on the computer.
 			boolean allowed = file.startsWith(ROOT.resolve("practice-pages")) || file.startsWith(ROOT.resolve("testdata"));
 			if (!allowed || !Files.isRegularFile(file)) {
-				exchange.sendResponseHeaders(404, -1);
+				// A page like the one most web servers send, so a "broken link" check can read its title.
+				byte[] notFound = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>404 Not Found</title>"
+						+ "</head><body><h1>Not Found</h1><p>The requested page was not found on this server.</p></body></html>")
+						.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+				exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+				exchange.sendResponseHeaders(404, notFound.length);
+				try (OutputStream out = exchange.getResponseBody()) {
+					out.write(notFound);
+				}
 				return;
 			}
 			String name = file.getFileName().toString();

@@ -7,46 +7,50 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Picks one of the suggestions an auto-complete field shows while you type.
+ *
+ * Dec 2026: the public practice page it was written for has changed, so this uses jQuery UI's
+ * own live auto-complete demo (jqueryui.com/resources/demos/autocomplete/default.html), the widget
+ * that page used, instead of only a local copy. The suggestions appear a moment after typing, so
+ * the program waits for them instead of reading the list at once, and checks the field's value.
+ * Local copy: practice-pages/jqueryui/autocomplete-default.html.
+ */
 public class autoCompletionExamples {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.page("jqueryui/autocomplete-default.html", "https://jqueryui.com/resources/demos/autocomplete/default.html"));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			WebElement enterOptions = driver.findElement(By.id("tags"));
+			enterOptions.sendKeys("s");
 
-		// Load app
-		// Local practice page (the public practice page it was written for has changed).
-		driver.get(PracticePages.url("autocomplete.html"));
+			List<WebElement> multipleOptions = new WebDriverWait(driver, Duration.ofSeconds(10))
+					.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//ul[contains(@class,'ui-autocomplete')]/li")));
+			System.out.println("No of Options : " + multipleOptions.size());
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		
-		WebElement enterOptions = driver.findElement(By.id("tags"));
-		enterOptions.sendKeys("s");
-		
-		
-		List<WebElement> multipleOptions  = driver.findElements(By.xpath("//ul[@id='ui-id-1']/li"));
-		System.out.println("No of Options : "+multipleOptions.size());
-		
-		for (WebElement webElement : multipleOptions) {
-		 String options =	webElement.getText().toString();
-		 System.out.println(options);
-			if(options.equals("Web Services"))
-			{
-				webElement.click();
-				break;
+			boolean clicked = false;
+			for (WebElement webElement : multipleOptions) {
+				String option = webElement.getText();
+				System.out.println(option);
+				if (option.equals("Scala")) {
+					webElement.click();
+					clicked = true;
+					break;
+				}
 			}
+			Check.check(clicked, "'Scala' is one of the suggestions");
+			Check.checkEquals("Scala", enterOptions.getDomProperty("value"), "the field holds the clicked suggestion");
+		} finally {
+			driver.quit();
 		}
-		
-		
-		driver.quit();
-		
-
 	}
-
 }

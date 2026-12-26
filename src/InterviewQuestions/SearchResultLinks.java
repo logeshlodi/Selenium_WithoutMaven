@@ -11,30 +11,38 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.Check;
 import support.PracticePages;
 
 /**
  * Interview question: "Print the URLs of the search results."
- * Uses the local search page, because Google shows bot checks to automated browsers.
+ *
+ * Dec 2026: searches the live Wikipedia portal (www.wikipedia.org) and reads Wikipedia's result
+ * list, instead of a local copy of Google's results (Google shows bot checks to automated
+ * browsers). "12 Angry Men jury" matches no article title exactly, so Wikipedia shows a list of
+ * results. Local copy: practice-pages/wikipedia/.
  */
 public class SearchResultLinks {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 		try {
-			driver.get(PracticePages.url("search.html"));
+			driver.get(PracticePages.page("wikipedia/index.html", "https://www.wikipedia.org/"));
 			driver.manage().window().maximize();
 
-			driver.findElement(By.name("q")).sendKeys("12 Angry men" + Keys.ENTER);
+			driver.findElement(By.name("search")).sendKeys("12 Angry Men jury" + Keys.ENTER);
 
 			// Wait for the results instead of a fixed Thread.sleep.
-			List<WebElement> mainLinks = new WebDriverWait(driver, Duration.ofSeconds(10))
-					.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("#search h3 + div cite")));
+			new WebDriverWait(driver, Duration.ofSeconds(15))
+					.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("ul.mw-search-results")));
 
-			// To print every link on the page instead: driver.findElements(By.tagName("a")) and getAttribute("href").
+			// To print every link on the page instead: driver.findElements(By.tagName("a")) and getDomAttribute("href").
+			List<WebElement> mainLinks = driver.findElements(By.cssSelector("ul.mw-search-results .mw-search-result-heading a"));
 			for (WebElement link : mainLinks) {
-				System.out.println(link.getText());
+				System.out.println(link.getText() + " -> " + link.getDomAttribute("href"));
 			}
+			Check.check(!mainLinks.isEmpty(), "the results page lists result links (" + mainLinks.size() + ")");
+			Check.check(mainLinks.stream().allMatch(link -> link.getDomAttribute("href") != null), "every result link has an address");
 		} finally {
 			driver.quit();
 		}

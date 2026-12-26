@@ -64,7 +64,7 @@ jobs:
         run: ./scripts/run.ps1 advanceSeleniumExamples.zipFileExamples
 
   examples:
-    name: Run examples (local pages, Chrome and Firefox)
+    name: Run examples (local copies of the live pages, Chrome and Firefox)
     needs: compile
     runs-on: ubuntu-latest
     env:
@@ -95,7 +95,9 @@ jobs:
           DISPLAY=:99 fluxbox > /dev/null 2>&1 &
           sleep 2
 
-      - name: Run the offline and local-page examples
+      # Every example with a local copy in practice-pages/ runs on that copy (-Dpages=local): fast, and
+      # not blocked by a practice site that is down. live-sites.yml runs them on the real sites.
+      - name: Run the offline examples, and the others on their local copies
         run: ./scripts/run-examples.sh offline local
 
       - name: Add the results to the run summary

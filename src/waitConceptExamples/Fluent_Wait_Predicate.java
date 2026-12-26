@@ -8,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
+import support.Check;
 import support.PracticePages;
 
 /**
@@ -16,6 +17,10 @@ import support.PracticePages;
  * The first version built a Guava Predicate and never used it (wait.until(predicate) was commented out),
  * because Selenium 3.x removed until(Predicate). In Selenium 4 a condition is any
  * Function<WebDriver, Boolean>; the wait ends when it returns true. A lambda is the simplest way to write it.
+ *
+ * Dec 2026: the blog post with the timer is gone, so this uses the live dynamic loading page 1 of
+ * the-internet.herokuapp.com (kept by Sauce Labs for practice): after Start, the hidden
+ * "Hello World!" is shown a few seconds later. Local copy: practice-pages/theinternet/dynamic_loading/1.html.
  */
 public class Fluent_Wait_Predicate {
 
@@ -23,22 +28,23 @@ public class Fluent_Wait_Predicate {
 		WebDriver driver = new ChromeDriver();
 		try {
 			driver.manage().window().maximize();
-			driver.get(PracticePages.url("waits.html"));
+			driver.get(PracticePages.page("theinternet/dynamic_loading/1.html", "https://the-internet.herokuapp.com/dynamic_loading/1"));
 
-			// Click on timer so clock will start; after 5 seconds the text changes to WebDriver
-			driver.findElement(By.xpath("//button[text()='Click me to start timer']")).click();
+			// Click Start; a few seconds later the text "Hello World!" shows
+			driver.findElement(By.xpath("//div[@id='start']/button[text()='Start']")).click();
 
 			FluentWait<WebDriver> wait = new FluentWait<>(driver)
 					.pollingEvery(Duration.ofSeconds(1))
 					.withTimeout(Duration.ofSeconds(30))
-					.ignoring(NoSuchElementException.class); // make sure that this exception is ignored
+					.ignoring(NoSuchElementException.class); // keep polling while the element is missing
 
-			Boolean ready = wait.until(d -> {
-				String text = d.findElement(By.id("demo")).getText();
-				System.out.println("Value is >>> " + text);
-				return text.equalsIgnoreCase("WebDriver");
+			Boolean shown = wait.until(d -> {
+				String text = d.findElement(By.cssSelector("#finish h4")).getText();
+				System.out.println("Value is >>> '" + text + "'");
+				return text.equals("Hello World!");
 			});
-			System.out.println("Condition met: " + ready);
+			System.out.println("Condition met: " + shown);
+			Check.check(shown, "the condition became true");
 		} finally {
 			driver.quit();
 		}

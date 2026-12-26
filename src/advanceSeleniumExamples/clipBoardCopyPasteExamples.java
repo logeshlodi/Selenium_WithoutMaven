@@ -5,40 +5,78 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import support.Check;
+import support.PracticePages;
 
 /*
- * Clicks a page's "copy" button, then reads the operating system clipboard with java.awt.
- * Needs a desktop session with a clipboard, so run it by hand rather than in CI.
+ * Clicks a page's "copy" button, then reads the operating system clipboard with java.awt and opens
+ * the copied address in a new window.
+ * Needs a desktop session with a clipboard and a visible browser: your own computer, or a virtual
+ * screen (Xvfb) as in CI.
+ *
+ * Dec 2026: was "manual" (not run by CI). It now runs in the live run on clipboardjs.com, on the
+ * virtual screen CI already gives the browser examples. The copy reaches the clipboard a moment
+ * after the click, so the program waits for the clipboard to change instead of reading it at once,
+ * and checks that the copied address opened. Local copy: practice-pages/clipboardjs/index.html.
  */
 public class clipBoardCopyPasteExamples {
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
+	public static void main(String[] args) throws UnsupportedFlavorException, IOException {
 		ChromeDriver driver = new ChromeDriver();
-		driver.get("https://clipboardjs.com/");
 		try {
-			
+			driver.get(PracticePages.page("clipboardjs/index.html", "https://clipboardjs.com/"));
 			WebElement button = driver.findElement(By.cssSelector("#example-target button"));
-			button.click();
 			Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+			String before = clipboardText(clipboard);
+			button.click();
+
+			try {
+				new FluentWait<>(clipboard)
+						.withTimeout(Duration.ofSeconds(10))
+						.pollingEvery(Duration.ofMillis(200))
+						.until(c -> {
+							String now = clipboardText(c);
+							return now != null && !now.isBlank() && !now.equals(before);
+						});
+			} catch (TimeoutException e) {
+				System.out.println("The clipboard did not change within 10 seconds");
+			}
 			Object data = clipboard.getData(DataFlavor.stringFlavor);
-			driver.executeScript("window.open(\""+data+"\")");
-			System.out.println(data);
-		} catch (UnsupportedFlavorException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("Clipboard holds: " + data);
+			String copied = String.valueOf(data).strip();
+			Check.check(copied.startsWith("http"), "the clipboard holds the address the button copied");
+
+			// Pass the text as an argument instead of building JavaScript from it
+			driver.executeScript("window.open(arguments[0])", copied);
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.numberOfWindowsToBe(2));
+			List<String> windows = new ArrayList<>(driver.getWindowHandles());
+			windows.remove(driver.getWindowHandle());
+			driver.switchTo().window(windows.get(0));
+			System.out.println("New window: " + driver.getCurrentUrl());
+			Check.check(driver.getCurrentUrl().startsWith("http"), "the new window opened the copied address");
 		} finally {
 			driver.quit();
 		}
-
 	}
 
+	/** What the clipboard holds as text, or null when it holds no text (or is busy). */
+	private static String clipboardText(Clipboard clipboard) {
+		try {
+			return (String) clipboard.getData(DataFlavor.stringFlavor);
+		} catch (UnsupportedFlavorException | IOException | IllegalStateException e) {
+			return null;
+		}
+	}
 }

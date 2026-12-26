@@ -8,57 +8,53 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Check boxes: is one ticked, tick one, untick the ticked ones, tick all.
+ *
+ * Dec 2026: the old practice page is gone, and LeafGround's new check boxes are drawn by its page
+ * framework (isSelected does not work on them), so this uses the plain check boxes of the web form
+ * the Selenium project keeps for practice (www.selenium.dev/selenium/web/web-form.html), live,
+ * instead of only a local copy. The program checks each step. Local copy: practice-pages/seleniumdev/web-form.html.
+ */
 public class checkBoxExample {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.get(PracticePages.page("seleniumdev/web-form.html", "https://www.selenium.dev/selenium/web/web-form.html"));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			// Is the check box ticked when the page opens?
+			WebElement checked = driver.findElement(By.id("my-check-1"));
+			System.out.println("Checkbox is Selected or not : " + checked.isSelected());
+			Check.check(checked.isSelected(), "'Checked checkbox' is ticked when the page opens");
 
-		// Load app
-		// Local practice page (the public practice page it was written for has changed).
-		driver.get(PracticePages.url("checkbox.html"));
+			// Tick one
+			WebElement unchecked = driver.findElement(By.id("my-check-2"));
+			Check.check(!unchecked.isSelected(), "'Default checkbox' is not ticked when the page opens");
+			unchecked.click();
+			Check.check(unchecked.isSelected(), "'Default checkbox' is ticked after the click");
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		
-		WebElement java = driver.findElement(By.xpath("//*[text()='Java']/input"));
-		java.click();
-		
-		WebElement SQL = driver.findElement(By.xpath("//*[text()='SQL']/input"));
-		SQL.click();
-		
-		//Check the checkbox is selected or not
-		WebElement Selenium = driver.findElement(By.xpath("//*[text()='Selenium']/input"));
-		boolean seleniumIsSelected = Selenium.isSelected();
-		System.out.println("Checkbox is Seletcted or not : "+seleniumIsSelected);
-		
-		//Deselect Selected Checkbox
-		WebElement firstCheckbox = driver.findElement(By.xpath("//*[text()='Not Selected']/input"));
-		if(firstCheckbox.isSelected())
-		{
-			firstCheckbox.click();
+			// Untick the ticked ones
+			List<WebElement> group = driver.findElements(By.name("my-check"));
+			for (WebElement checkbox : group) {
+				if (checkbox.isSelected()) {
+					checkbox.click();
+				}
+			}
+			Check.check(group.stream().noneMatch(WebElement::isSelected), "no box in the group is ticked");
+
+			// Tick all
+			for (WebElement checkbox : group) {
+				checkbox.click();
+			}
+			Check.check(group.size() == 2 && group.stream().allMatch(WebElement::isSelected), "all " + group.size() + " boxes are ticked");
+		} finally {
+			driver.quit();
 		}
-		
-		WebElement secondCheckbox = driver.findElement(By.xpath("//*[text()='I am Selected']/input"));
-		if(secondCheckbox.isSelected())
-		{
-			secondCheckbox.click();
-		}
-		
-		
-		//Select All Checkbox
-		List<WebElement> checkAll = driver.findElements(By.xpath("//*[contains(text(),'Option')]/input"));
-		for (WebElement checkAllCheckBox : checkAll) {
-			checkAllCheckBox.click();
-		}
-		
-		driver.quit();
-		
 	}
-
 }

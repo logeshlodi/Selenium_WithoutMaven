@@ -1,47 +1,53 @@
 package waitConceptExamples;
 
 import java.time.Duration;
-import java.util.Date;
+import java.time.LocalTime;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Implicit wait: every findElement keeps looking for up to this long before it gives up.
+ * Also the page load timeout and the script timeout. Do not mix an implicit wait with explicit waits.
+ *
+ * Dec 2026: the bus booking site of the first version changed its search box, so this uses the
+ * live dynamic loading page 2 of the-internet.herokuapp.com (kept by Sauce Labs for practice):
+ * after Start, "Hello World!" is added to the page a few seconds later, and findElement waits for
+ * it. The program checks that it found it and that it really waited.
+ * Local copy: practice-pages/theinternet/dynamic_loading/2.html.
+ */
 public class ImplicitWait {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(100));
+			driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(100));
+			Check.checkEquals(Duration.ofSeconds(30), driver.manage().timeouts().getImplicitWaitTimeout(), "the implicit wait");
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			driver.get(PracticePages.page("theinternet/dynamic_loading/2.html", "https://the-internet.herokuapp.com/dynamic_loading/2"));
+			driver.findElement(By.xpath("//div[@id='start']/button")).click();
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			LocalTime start = LocalTime.now();
+			System.out.println("Wait starts at : " + start);
+			// "Hello World!" is added a few seconds after Start; the implicit wait covers that gap
+			WebElement hello = driver.findElement(By.cssSelector("#finish h4"));
+			LocalTime end = LocalTime.now();
+			System.out.println("Wait ends at : " + end);
 
-		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(100));
-
-		driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(100));
-
-		// Loading a URL
-		// Local practice page: its search results load 2 seconds after you type (the first version used a bus booking site).
-		driver.get(PracticePages.url("waits.html"));
-
-		// Locating and typing in From text box. 
-		WebElement fromTextBox= driver.findElement(By.id("src"));
-		fromTextBox.sendKeys("Ban");
-
-		System.out.println("Wait starts at :"+new Date());
-		// Clicking on first search result
-		driver.findElement(By.xpath("//li[@select-id='results[0]']")).click();
-		System.out.println("Wait ends at:"+new Date());
-		//Closing browser
-		driver.quit();
-
+			Check.checkEquals("Hello World!", hello.getText(), "the implicit wait found the element that came later");
+			long waited = Duration.between(start, end).toMillis();
+			Check.check(waited >= 1000, "findElement waited (" + waited + " ms)");
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

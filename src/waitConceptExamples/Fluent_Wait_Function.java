@@ -10,6 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
+import support.Check;
 import support.PracticePages;
 
 /**
@@ -17,6 +18,9 @@ import support.PracticePages;
  * The written-out Function class is kept on purpose, so you can see what a lambda replaces.
  *
  * Fixed: it polled every 30 seconds with a 30 second timeout, so it only checked once.
+ * Dec 2026: the blog post with the timer is gone, so this uses the live dynamic loading page 1 of
+ * the-internet.herokuapp.com (kept by Sauce Labs for practice): after Start, the hidden
+ * "Hello World!" is shown a few seconds later. Local copy: practice-pages/theinternet/dynamic_loading/1.html.
  */
 public class Fluent_Wait_Function {
 
@@ -25,11 +29,10 @@ public class Fluent_Wait_Function {
 		WebDriver driver = new ChromeDriver();
 		try {
 			driver.manage().window().maximize();
-			// Local practice page (the first version used a blog post with the same timer).
-			driver.get(PracticePages.url("waits.html"));
+			driver.get(PracticePages.page("theinternet/dynamic_loading/1.html", "https://the-internet.herokuapp.com/dynamic_loading/1"));
 
-			// Click on timer so clock will start; after 5 seconds the text changes to WebDriver
-			driver.findElement(By.xpath("//button[text()='Click me to start timer']")).click();
+			// Click Start; a few seconds later the text "Hello World!" shows
+			driver.findElement(By.xpath("//div[@id='start']/button[text()='Start']")).click();
 
 			FluentWait<WebDriver> wait = new FluentWait<>(driver);
 			// Check every second
@@ -42,14 +45,16 @@ public class Fluent_Wait_Function {
 			WebElement element = wait.until(new Function<WebDriver, WebElement>() {
 				@Override
 				public WebElement apply(WebDriver d) {
-					WebElement ele = d.findElement(By.id("demo"));
+					WebElement ele = d.findElement(By.cssSelector("#finish h4"));
+					// getText() is empty while the element is hidden
 					String text = ele.getText();
-					System.out.println("Value is >>> " + text);
-					return text.equalsIgnoreCase("WebDriver") ? ele : null;
+					System.out.println("Value is >>> '" + text + "'");
+					return text.equals("Hello World!") ? ele : null;
 				}
 			});
 
 			System.out.println("Final visible status is >>>>> " + element.isDisplayed());
+			Check.check(element.isDisplayed(), "the wait returned the element once it showed 'Hello World!'");
 		} finally {
 			driver.quit();
 		}

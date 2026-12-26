@@ -9,43 +9,36 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Explicit waits for an element to disappear (invisibilityOf) and for a text to appear.
+ *
+ * Dec 2026: the LeafGround page it was written for is gone, so this uses the live dynamic controls
+ * page of the-internet.herokuapp.com (kept by Sauce Labs for practice): "Remove" takes the check
+ * box away after a delay and then shows "It's gone!". Local copy: practice-pages/theinternet/dynamic_controls.html.
+ */
 public class ExplicitWait_invisibilityOf {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
-		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-				WebDriver driver = new ChromeDriver();
+		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.page("theinternet/dynamic_controls.html", "https://the-internet.herokuapp.com/dynamic_controls"));
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
-				// Maximize browser
-				driver.manage().window().maximize();
+			WebElement checkbox = driver.findElement(By.id("checkbox"));
+			driver.findElement(By.xpath("//form[@id='checkbox-example']/button[text()='Remove']")).click();
+			Boolean gone = wait.until(ExpectedConditions.invisibilityOf(checkbox));
+			System.out.println("Check box disappeared : " + gone);
+			Check.check(gone, "the check box disappeared");
 
-				// Navigate to URL
-				// Local practice page: every element on it changes after a delay.
-		driver.get(PracticePages.url("waits.html"));
-				
-						
-				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-				WebElement buttonDisapper = driver.findElement(By.id("btn"));
-				Boolean btn = wait.until(ExpectedConditions.invisibilityOf(buttonDisapper));
-				System.out.println("Button get Disapper : " +btn);
-				
-				WebElement textAppear = driver.findElement(By.xpath("//*[contains(text(),'Button is disappeared')]"));
-				WebElement text = wait.until(ExpectedConditions.visibilityOf(textAppear));
-			    String textString =  text.getText().toString();
-				System.out.println("Text that Appear :  " +textString);
-				
-				String str = "I know you can do it! Button is disappeared!";
-				if(str.equalsIgnoreCase(textString))
-				{
-					System.out.println("Both are Same");
-				}
-				
-				
-				driver.quit();
-
+			String text = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("message"))).getText();
+			System.out.println("Text that appeared : " + text);
+			Check.checkEquals("It's gone!", text, "the text that appeared");
+		} finally {
+			driver.quit();
+		}
 	}
-
 }

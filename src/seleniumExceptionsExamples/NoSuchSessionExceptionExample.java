@@ -9,15 +9,18 @@ import support.PracticePages;
 
 /**
  * Using the driver after quit() throws NoSuchSessionException: the browser session is gone.
+ *
+ * Dec 2026: opens the live Wikipedia portal (www.wikipedia.org) instead of a local copy of
+ * Google's page. Local copy: practice-pages/wikipedia/index.html.
  */
 public class NoSuchSessionExceptionExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 		try {
-			driver.get(PracticePages.url("search.html"));
+			driver.get(PracticePages.page("wikipedia/index.html", "https://www.wikipedia.org/"));
 			driver.quit();
-			driver.findElement(By.name("q"));
+			driver.findElement(By.name("search"));
 			throw new AssertionError("Expected NoSuchSessionException, but nothing was thrown");
 		} catch (NoSuchSessionException e) {
 			// Catching it here shows the exception on purpose; in a real test you would fix the cause instead.

@@ -17,7 +17,9 @@ import support.PracticePages;
  * Working with the page while a JavaScript alert is open throws UnhandledAlertException.
  * Selenium 4 dismisses unexpected alerts by default and then throws, so this example asks it to
  * leave the alert alone (UnexpectedAlertBehaviour.IGNORE) to make the exception easy to see.
- * Local practice page: practice-pages/alerts.html
+ *
+ * Dec 2026: uses the live JavaScript alerts page of the-internet.herokuapp.com (kept by Sauce Labs
+ * for practice) instead of only a local page. Local copy: practice-pages/theinternet/javascript_alerts.html.
  */
 public class UnhandledAlertExample {
 
@@ -26,8 +28,8 @@ public class UnhandledAlertExample {
 		options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
 		WebDriver driver = new ChromeDriver(options);
 		try {
-			driver.get(PracticePages.url("alerts.html"));
-			driver.findElement(By.xpath("//button[contains(text(),'Alert Box')]")).click();
+			driver.get(PracticePages.page("theinternet/javascript_alerts.html", "https://the-internet.herokuapp.com/javascript_alerts"));
+			driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
 			// Wait until the alert is open (alertIsPresent does not close it), then use the page: that command fails.
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
 			driver.findElement(By.id("result")).click();

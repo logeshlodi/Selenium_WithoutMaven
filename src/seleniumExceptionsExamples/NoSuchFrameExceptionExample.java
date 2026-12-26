@@ -1,5 +1,6 @@
 package seleniumExceptionsExamples;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchFrameException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -7,15 +8,18 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import support.PracticePages;
 
 /**
- * Switching to a frame index that does not exist (the page has 2 frames, index 5 is asked for).
- * Local practice page: practice-pages/frames.html
+ * Switching to a frame index that does not exist (the page has 3 frames, index 5 is asked for).
+ *
+ * Dec 2026: uses LeafGround's live frame page (www.leafground.com/frame.xhtml), which replaced
+ * the old frames page, instead of only a local copy. Local copy: practice-pages/leafground/frame.html.
  */
 public class NoSuchFrameExceptionExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 		try {
-			driver.get(PracticePages.url("frames.html"));
+			driver.get(PracticePages.page("leafground/frame.html", "https://www.leafground.com/frame.xhtml"));
+			System.out.println("Frames on the page: " + driver.findElements(By.tagName("iframe")).size());
 			driver.switchTo().frame(5);
 			throw new AssertionError("Expected NoSuchFrameException, but nothing was thrown");
 		} catch (NoSuchFrameException e) {

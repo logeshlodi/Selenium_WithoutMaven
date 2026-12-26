@@ -4,73 +4,86 @@ import java.awt.AWTException;
 import java.awt.Robot;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
-import java.io.IOException;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Moves and clicks the real mouse with java.awt.Robot (Firefox). Robot works outside the browser,
+ * so it can reach things Selenium cannot, like an operating-system pop-up. Needs a visible desktop
+ * (CI gives it one with Xvfb).
+ *
+ * Dec 2026: uses LeafGround's live input page (www.leafground.com/input.xhtml), which replaced the
+ * old Edit page, instead of only a local copy; the e-mail field is found from the heading above it.
+ * The click point used to be a guess from the window size (window width / 4 + 20); it is now worked
+ * out from where the field is on the screen, and the program counts the field's mouse presses to
+ * check that Robot's click got there. Local copy: practice-pages/leafground/input.html.
+ */
 public class RobotMouseEvent {
 
-	public static void main(String[] args) throws InterruptedException, AWTException, IOException {
-
+	public static void main(String[] args) throws AWTException {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
-
-		// Start browser
 		WebDriver driver = new FirefoxDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.get(PracticePages.page("leafground/input.html", "https://www.leafground.com/input.xhtml"));
 
-		// The old practice page is gone; the local edit page has the same email box.
-		String URL = PracticePages.url("edit.html");
-		// maximize browser
-		driver.manage().window().maximize();
+			WebElement webElement = driver.findElement(By.xpath("//h5[starts-with(normalize-space(),'Type email and Tab')]/following::input[1]"));
+			webElement.sendKeys("ENTER");
 
-		driver.get(URL);
-		Thread.sleep(2000);
+			// Create object of Robot class
+			Robot robot = new Robot();
 
-		// This will click on Browse button
-		WebElement webElement = driver.findElement(By.id("email"));
-		webElement.sendKeys("ENTER");
+			// 1. The size of the browser window. Dimension holds a width and a height.
+			//    element.getLocation() alone cannot place an operating-system pop-up: the browser's developer tools cannot see it.
+			Dimension size = driver.manage().window().getSize();
+			System.out.println("Dimension x and y :" + size.getWidth() + " " + size.getHeight());
 
-		//Create object of Robot class
-		Robot robot = new Robot();
+			// 2. Where the field is on the screen: the page's place on the screen plus the field's place in the page.
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			@SuppressWarnings("unchecked")
+			List<Number> point = (List<Number>) js.executeScript(
+					"const r = arguments[0].getBoundingClientRect();"
+							+ "const left = window.mozInnerScreenX !== undefined ? window.mozInnerScreenX"
+							+ " : window.screenX + (window.outerWidth - window.innerWidth) / 2;"
+							+ "const top = window.mozInnerScreenY !== undefined ? window.mozInnerScreenY"
+							+ " : window.screenY + window.outerHeight - window.innerHeight;"
+							+ "return [Math.round(left + r.left + r.width / 2), Math.round(top + r.top + r.height / 2)];",
+					webElement);
+			int x = point.get(0).intValue();
+			int y = point.get(1).intValue();
+			// Count real mouse presses on the field, so the program can check that Robot's click got there
+			js.executeScript("const f = arguments[0]; f.dataset.mouseDowns = '0';"
+					+ "f.addEventListener('mousedown', () => { f.dataset.mouseDowns = String(Number(f.dataset.mouseDowns) + 1); });",
+					webElement);
 
-		//Find x and y coordinates to pass to mouseMove method 
-		//1. Get the size of the current window. 
-		//2. Dimension class is similar to java Point class which represents a location in a two-dimensional (x, y) coordinate space. 
-		//But here Point point = element.getLocation() method can't be used to find the position 
-		//as this is Windows Popup and its locator is not identifiable using browser developer tool 
-		Dimension i = driver.manage().window().getSize(); 
-		System.out.println("Dimension x and y :"+i.getWidth()+" "+i.getHeight()); 
-		
-		//3. Get the height and width of the screen 
-		int x = (i.getWidth()/4)+20; 
-		int y = (i.getHeight()/10)+50; 
-		
-		//4. Now, adjust the x and y coordinates with reference to the Windows popup size on the screen 
-		//e.g. On current screen , Windows popup displays on almost 1/4th of the screen . So with reference to the same, file name x and y position is specified. 
-		//Note : Please note that coordinates calculated in this sample i.e. x and y may vary as per the screen resolution settings
-		robot.mouseMove(x,y); 
+			// 3. Move there and click the left mouse button
+			robot.mouseMove(x, y);
+			robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
+			robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+			System.out.println("Clicked at " + x + ", " + y);
+			robot.delay(1000);
 
-		//Clicks Left mouse button
-		robot.mousePress(InputEvent.BUTTON1_DOWN_MASK); 
-		robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
-		System.out.println("Browse button clicked");
-		Thread.sleep(2000);
+			// 4. Press Enter, as you would to close a pop-up.
+			robot.keyPress(KeyEvent.VK_ENTER);
+			// Always release what you press. A key left pressed stays down for the whole computer after the
+			// program ends: here a stuck Enter key kept answering other programs' dialogs until it was fixed.
+			robot.keyRelease(KeyEvent.VK_ENTER);
+			System.out.println("Pressed Enter");
+			robot.delay(500);
 
-		//Closes the Desktop Windows popup
-		robot.keyPress(KeyEvent.VK_ENTER);
-		// Always release what you press. A key left pressed stays down for the whole computer after the
-		// program ends: here a stuck Enter key kept answering other programs' dialogs until it was fixed.
-		robot.keyRelease(KeyEvent.VK_ENTER);
-		System.out.println("Closed the windows popup");
-		Thread.sleep(1000);
-
-		// Close the main window 
-		driver.quit();
+			Check.check(!"0".equals(webElement.getDomAttribute("data-mouse-downs")), "Robot's click reached the e-mail field at " + x + ", " + y);
+		} finally {
+			// Close the main window
+			driver.quit();
+		}
 	}
-
 }

@@ -8,68 +8,57 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import support.Check;
 import support.PracticePages;
 
-
+/**
+ * Links: click one, read where one goes without clicking it, find a broken link, count the links.
+ *
+ * Dec 2026: LeafGround replaced its old Link page with www.leafground.com/link.xhtml, which has
+ * the same tasks; this now uses that live page instead of only a local copy. getAttribute("href")
+ * became getDomAttribute("href"), and the program checks each answer.
+ * Local copy: practice-pages/leafground/link.html.
+ */
 public class hyperLinkExamples {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.get(PracticePages.page("leafground/link.html", "https://www.leafground.com/link.xhtml"));
+			String linksTitle = driver.getTitle();
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			WebElement dashboardLink = driver.findElement(By.partialLinkText("Go to Dashboard"));
+			dashboardLink.click();
+			System.out.println("Opened : " + driver.getTitle());
+			Check.check(!driver.getTitle().equals(linksTitle), "'Go to Dashboard' left the links page");
+			driver.navigate().back();
 
-		// Load app
-		// Local practice page (the public practice page it was written for has changed).
-		driver.get(PracticePages.url("links.html"));
+			// Where to navigate, without clicking the hyperlink
+			WebElement wheretogo = driver.findElement(By.partialLinkText("without clicking me"));
+			String whereToNavigate = wheretogo.getDomAttribute("href");
+			System.out.println(whereToNavigate);
+			Check.check(whereToNavigate != null && whereToNavigate.contains("grid"), "the link says where it goes: " + whereToNavigate);
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			// Verify a broken link using the title of the page it opens
+			driver.findElement(By.partialLinkText("Broken")).click();
+			boolean broken = driver.getTitle().contains("404");
+			System.out.println(broken ? "Link is broken" : "Link is NOT broken");
+			Check.check(broken, "the broken link opens a 404 page");
+			driver.navigate().back();
 
-		WebElement clickHomeLink = driver.findElement(By.partialLinkText("Go to Home"));
-		clickHomeLink.click();
+			// Clicking dashboardLink again would throw StaleElementReferenceException: the page was reloaded,
+			// so find the link again.
+			driver.findElement(By.partialLinkText("Go to Dashboard")).click();
+			driver.navigate().back();
 
-		driver.navigate().back();
-
-		//Where to navigate, while click the hyperlink
-		WebElement wheretogo = driver.findElement(By.partialLinkText("supposed to go"));
-		String whereToNavigate = wheretogo.getAttribute("href");
-		System.out.println(whereToNavigate);
-
-		//Verify Broken link verify using the getTitle
-		WebElement brokenLink = driver.findElement(By.partialLinkText("I broken"));
-		brokenLink.click();
-
-		String currentURL = driver.getTitle();
-
-		if(currentURL.contains("404"))
-		{
-			System.out.println("Link is broken");
+			// Find No of Links in web page
+			List<WebElement> allLinks = driver.findElements(By.tagName("a"));
+			System.out.println("Number of HyperLinks : " + allLinks.size());
+			Check.check(allLinks.size() >= 6, "the page has at least the 6 links of its tasks (" + allLinks.size() + ")");
+		} finally {
+			driver.quit();
 		}
-		else
-		{
-			System.out.println("Link is NOT broken");
-		}
-
-		driver.navigate().back();
-
-		//Again click same link that already clicked --> Stale element exceptions occurred without creating the Webelement
-		//clickHomeLink.click();
-		
-		WebElement clickHomeLink1 = driver.findElement(By.partialLinkText("Go to Home"));
-		clickHomeLink1.click();
-
-		driver.navigate().back();
-		
-		//Find No of Links in web page
-		List<WebElement> allLinks = driver.findElements(By.tagName("a"));
-		int NoofCount = allLinks.size();
-		System.out.println("Number of HyperLinks : "+NoofCount);
-
-
-		driver.quit();	
-
 	}
-
 }

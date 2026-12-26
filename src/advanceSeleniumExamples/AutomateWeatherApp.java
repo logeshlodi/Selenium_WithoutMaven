@@ -14,6 +14,11 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * Loads a third-party Chrome extension (.crx) and drives its pop-up page.
  * Run this one by hand: current Chrome releases may refuse old extensions, and the
  * extension itself depends on its publisher's weather service.
+ *
+ * Why it stays "manual" in examples.txt (checked December 2026): Google Chrome 137 and newer
+ * ignore the --load-extension switch that ChromeDriver uses for addExtensions(), so the extension
+ * never loads in the Chrome that CI (and most laptops) have. Chrome for Testing and Chromium still
+ * load it: point ChromeOptions.setBinary(...) at one of those to run this lesson.
  */
 public class AutomateWeatherApp {
 
