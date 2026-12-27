@@ -15,8 +15,8 @@ Install a JDK from [Adoptium Temurin](https://adoptium.net/) (or your company's 
 ## Step by step
 
 ```bash
-git clone https://github.com/logeshlodi/Selenium_WithoutMaven.git
-cd Selenium_WithoutMaven
+git clone https://github.com/logeshlodi/learn-selenium-java-no-maven.git
+cd learn-selenium-java-no-maven
 ./scripts/fetch-libs.sh      # 1. download the jars into lib/ (checks every SHA-256)
 ./scripts/build.sh           # 2. compile src/ into bin/
 ./scripts/run.sh io.github.logeshlodi.selenium.classic.webelements.AlertExample   # 3. run one example
@@ -34,20 +34,20 @@ Windows: use the `.ps1` scripts, for example
 
 ### Eclipse
 1. Run `fetch-libs` once (the jars must exist in `lib/`).
-2. *File > Import > General > Existing Projects into Workspace*, choose the `Selenium_WithoutMaven` folder.
+2. *File > Import > General > Existing Projects into Workspace*, choose the `learn-selenium-java-no-maven` folder.
 3. Make sure a Java 21+ JRE is installed: *Window > Preferences > Java > Installed JREs*.
 4. Right-click an example > *Run As > Java Application*. The working directory is the project folder,
    which the examples expect.
 
 ### IntelliJ IDEA
-1. *File > Open* the `Selenium_WithoutMaven` folder (choose "Eclipse project" if asked, or open as a plain folder).
+1. *File > Open* the `learn-selenium-java-no-maven` folder (choose "Eclipse project" if asked, or open as a plain folder).
 2. Mark `src` as *Sources Root*.
 3. *Project Structure > Libraries > + > Java*, select the `lib` folder.
-4. In *Run Configuration*, set *Working directory* to the `Selenium_WithoutMaven` folder.
+4. In *Run Configuration*, set *Working directory* to the `learn-selenium-java-no-maven` folder.
 
 ### VS Code
 1. Install the *Extension Pack for Java*.
-2. Open the `Selenium_WithoutMaven` folder. `.vscode/settings.json` already adds `src` and `lib/**/*.jar`.
+2. Open the `learn-selenium-java-no-maven` folder. `.vscode/settings.json` already adds `src` and `lib/**/*.jar`.
 3. Click *Run* above `main` in any example.
 
 ### IDE changes to the tracked Eclipse files
@@ -86,7 +86,7 @@ fluxbox & ./scripts/run-examples.sh
 | `lib/ is empty. Run ./scripts/fetch-libs.sh first.` | Run the fetch script once after cloning. |
 | `Checksum mismatch for ...` | The download was broken or changed. Delete that jar from `lib/` and run fetch again; if it repeats, check your proxy or mirror. |
 | `error: package org.openqa.selenium does not exist` | The jars are missing or the classpath does not include `lib/*`. Use the scripts, or add `lib/` in your IDE. |
-| `Practice page not found ... Run the example from the Selenium_WithoutMaven folder.` | The working directory is wrong. Run from the project folder (set it in your IDE's run configuration). |
+| `Practice page not found ... Run the example from the learn-selenium-java-no-maven folder.` | The working directory is wrong. Run from the project folder (set it in your IDE's run configuration). |
 | `SessionNotCreatedException: ... version of ChromeDriver only supports Chrome version ...` | An old driver is on your `PATH`. Remove it and let Selenium Manager choose. |
 | `SessionNotCreatedException` behind a company proxy | Selenium Manager cannot download the driver. Set `HTTPS_PROXY`, or use a mirror (`SE_DRIVER_MIRROR_URL`). |
 | `window().maximize()` fails on Linux | No window manager. Start one (see CI above), or use `--start-maximized` / `setSize`. |

@@ -2,7 +2,7 @@
 
 Work through the examples in this order. Each step names the classes to read and run, what to look for,
 and where the topic continues. Run any example with `./scripts/run.sh <package.Class>` from the
-`Selenium_WithoutMaven` folder (or right-click > Run As > Java Application in Eclipse).
+`learn-selenium-java-no-maven` folder (or right-click > Run As > Java Application in Eclipse).
 
 Browser examples open public practice sites, which can change; [live-sites.md](live-sites.md) lists the site
 of each one. Most also have a local copy in `practice-pages/` for when you are offline:

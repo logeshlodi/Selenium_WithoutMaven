@@ -1,7 +1,7 @@
 # Selenium WebDriver with Java, without Maven
 
-[![Build](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/build.yml)
-[![Live sites](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/Selenium_WithoutMaven/actions/workflows/live-sites.yml)
+[![Build](https://github.com/logeshlodi/learn-selenium-java-no-maven/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/learn-selenium-java-no-maven/actions/workflows/build.yml)
+[![Live sites](https://github.com/logeshlodi/learn-selenium-java-no-maven/actions/workflows/live-sites.yml/badge.svg)](https://github.com/logeshlodi/learn-selenium-java-no-maven/actions/workflows/live-sites.yml)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-007396)
 
@@ -91,7 +91,7 @@ the live-sites workflow runs every example on its real site on pull requests, ev
 ## Folder structure
 
 ```
-Selenium_WithoutMaven/              repository root, the Eclipse project
+learn-selenium-java-no-maven/              repository root, the Eclipse project
   libraries.txt  examples.txt       jar list and example list
   scripts/                          fetch, build, run, run-examples, maintenance
   src/io/github/logeshlodi/selenium/ base package (the folders follow the package name)
