@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * Interview question: "Name different ways to maximize or size the browser window."
  * Fixed: the options were created but never passed to ChromeDriver, and the flag was misspelt "==start-maximized".
  */
-public class differentWays_Maximize {
+public class WaysToMaximizeExample {
 
 	public static void main(String[] args) {
 		// Way 1: a Chrome command-line flag, set before the browser starts

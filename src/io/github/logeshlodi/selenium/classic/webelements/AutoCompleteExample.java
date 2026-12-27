@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,8 +10,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Picks one of the suggestions an auto-complete field shows while you type.
@@ -22,7 +22,7 @@ import support.PracticePages;
  * the program waits for them instead of reading the list at once, and checks the field's value.
  * Local copy: practice-pages/jqueryui/autocomplete-default.html.
  */
-public class autoCompletionExamples {
+public class AutoCompleteExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -38,11 +38,11 @@ public class autoCompletionExamples {
 			System.out.println("No of Options : " + multipleOptions.size());
 
 			boolean clicked = false;
-			for (WebElement webElement : multipleOptions) {
-				String option = webElement.getText();
+			for (WebElement suggestion : multipleOptions) {
+				String option = suggestion.getText();
 				System.out.println(option);
 				if (option.equals("Scala")) {
-					webElement.click();
+					suggestion.click();
 					clicked = true;
 					break;
 				}

@@ -1,4 +1,4 @@
-package takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.io.FileHandler;
 
 
-public class takesparticularElementScreenShot {
+public class ElementScreenshotExample {
 
 	public static void main(String[] args) throws IOException {
 		// TODO Auto-generated method stub
@@ -43,7 +43,7 @@ public class takesparticularElementScreenShot {
 
 		//Save cropped Image at destination location physically.
 		//FileHandler class is inbuilt in Selenium WebDriver
-		FileHandler.copy(screenshot, new File("ScreenShots/TakesParticularElementScreenshot_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("screenshots/TakesParticularElementScreenshot_"+timestamp+extension));
 
 		driver.quit();
 

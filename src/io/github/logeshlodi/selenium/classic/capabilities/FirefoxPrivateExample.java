@@ -1,4 +1,4 @@
-package desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -15,7 +15,7 @@ import org.openqa.selenium.firefox.FirefoxProfile;
  * Pointing at your own everyday profile folder also loads its bookmarks and extensions,
  * which makes tests depend on one machine, so a fresh profile is the better habit.
  */
-public class firefoxIncognitoExamples {
+public class FirefoxPrivateExample {
 
 	public static void main(String[] args) {
 		FirefoxOptions firefoxOptions = new FirefoxOptions();

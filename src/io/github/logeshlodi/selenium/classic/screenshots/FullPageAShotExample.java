@@ -1,4 +1,4 @@
-package takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class takesEntireScreen_usingAShot {
+public class FullPageAShotExample {
 
 	public static void main(String[] args) throws IOException {
 		// TODO Auto-generated method stub
@@ -36,8 +36,8 @@ public class takesEntireScreen_usingAShot {
 		String extension = ".png";
 
 		// capture screenshot and store the image
-		Screenshot s=new AShot().shootingStrategy(ShootingStrategies.viewportPasting(1000)).takeScreenshot(driver);//(driver.Element) used to takes particular element Screenshot
-		ImageIO.write(s.getImage(),"PNG",new File("ScreenShots/TakesFullScreenshot_"+timestamp+extension));
+		Screenshot fullPageShot=new AShot().shootingStrategy(ShootingStrategies.viewportPasting(1000)).takeScreenshot(driver);//(driver.Element) used to takes particular element Screenshot
+		ImageIO.write(fullPageShot.getImage(),"PNG",new File("screenshots/TakesFullScreenshot_"+timestamp+extension));
 
 		//closing the webdriver
 		driver.quit();

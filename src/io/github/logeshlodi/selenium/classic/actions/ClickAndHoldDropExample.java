@@ -1,4 +1,4 @@
-package dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-public class droppableExample_clickAndHold {
+public class ClickAndHoldDropExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

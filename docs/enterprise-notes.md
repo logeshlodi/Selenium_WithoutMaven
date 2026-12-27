@@ -78,10 +78,10 @@ why companies do it (or something like it), when not to, and what to watch for a
 - Never commit real credentials or API keys; read them from environment variables or a secret store.
   The only logins in this repo are public demo logins printed on the practice sites.
 - `acceptInsecureCerts(true)` is for test environments only; never use it to hide a real certificate problem.
-- Chrome extensions (`Extension/*.crx`) are third-party binaries. Only load extensions you trust, and prefer
+- Chrome extensions (`extensions/*.crx`) are third-party binaries. Only load extensions you trust, and prefer
   the publisher's official download over a copy in a repository.
 - A browser started with `--remote-debugging-port` can be controlled by any local program; use a separate
-  profile folder and close it after use (`runInExistingBrowserExamples`).
+  profile folder and close it after use (`AttachToRunningBrowserExample`).
 
 ## Maintainability checklist for a growing suite
 

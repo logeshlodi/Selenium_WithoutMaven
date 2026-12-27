@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Links: click one, read where one goes without clicking it, find a broken link, count the links.
@@ -19,7 +19,7 @@ import support.PracticePages;
  * became getDomAttribute("href"), and the program checks each answer.
  * Local copy: practice-pages/leafground/link.html.
  */
-public class hyperLinkExamples {
+public class HyperlinkExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -36,8 +36,8 @@ public class hyperLinkExamples {
 			driver.navigate().back();
 
 			// Where to navigate, without clicking the hyperlink
-			WebElement wheretogo = driver.findElement(By.partialLinkText("without clicking me"));
-			String whereToNavigate = wheretogo.getDomAttribute("href");
+			WebElement whereToGoLink = driver.findElement(By.partialLinkText("without clicking me"));
+			String whereToNavigate = whereToGoLink.getDomAttribute("href");
 			System.out.println(whereToNavigate);
 			Check.check(whereToNavigate != null && whereToNavigate.contains("grid"), "the link says where it goes: " + whereToNavigate);
 

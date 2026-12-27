@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,8 +11,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Print the URLs of the search results."
@@ -22,7 +22,7 @@ import support.PracticePages;
  * browsers). "12 Angry Men jury" matches no article title exactly, so Wikipedia shows a list of
  * results. Local copy: practice-pages/wikipedia/.
  */
-public class SearchResultLinks {
+public class SearchResultLinksExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

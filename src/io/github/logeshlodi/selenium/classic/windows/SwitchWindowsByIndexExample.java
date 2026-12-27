@@ -1,4 +1,4 @@
-package windowHandlingExamples;
+package io.github.logeshlodi.selenium.classic.windows;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * the-internet.herokuapp.com/windows ("Click Here" opens a new window). The class name is kept
  * so the learning order stays the same.
  */
-public class windowHandling_letCode {
+public class SwitchWindowsByIndexExample {
 
 	public static void main(String[] args) {
 		ChromeDriver driver = new ChromeDriver();
@@ -30,14 +30,14 @@ public class windowHandling_letCode {
 			System.out.println("first Window: " + firstWindow);
 
 			driver.findElement(By.linkText("Click Here")).click();
-			new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> d.getWindowHandles().size() == 2);
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(webDriver -> webDriver.getWindowHandles().size() == 2);
 
 			Set<String> windowHandles = driver.getWindowHandles();
 			System.out.println(windowHandles);
-			List<String> list = new ArrayList<>(windowHandles);
-			list.remove(firstWindow);
+			List<String> windowList = new ArrayList<>(windowHandles);
+			windowList.remove(firstWindow);
 
-			driver.switchTo().window(list.get(0));
+			driver.switchTo().window(windowList.get(0));
 			System.out.println("New window: " + driver.getCurrentUrl());
 
 			driver.switchTo().window(firstWindow);
@@ -45,7 +45,7 @@ public class windowHandling_letCode {
 			driver.close();
 
 			// After close() the driver points at a closed window; switch to one that is still open.
-			driver.switchTo().window(list.get(0));
+			driver.switchTo().window(windowList.get(0));
 			System.out.println("Still open: " + driver.getCurrentUrl());
 
 			// Selenium 4 can also open a fresh tab itself:

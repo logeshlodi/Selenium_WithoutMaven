@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Type into a text box without sendKeys."
@@ -20,7 +20,7 @@ import support.PracticePages;
  * local copy of Google's page (Google shows bot checks to automated browsers), and checks the
  * value. Local copy: practice-pages/wikipedia/index.html.
  */
-public class inputWithoutSendKeysExample {
+public class InputWithoutSendKeysExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

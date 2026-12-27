@@ -1,11 +1,11 @@
-package seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchFrameException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Switching to a frame index that does not exist (the page has 3 frames, index 5 is asked for).
@@ -13,7 +13,7 @@ import support.PracticePages;
  * Dec 2026: uses LeafGround's live frame page (www.leafground.com/frame.xhtml), which replaced
  * the old frames page, instead of only a local copy. Local copy: practice-pages/leafground/frame.html.
  */
-public class NoSuchFrameExceptionExample {
+public class NoSuchFrameExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

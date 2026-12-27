@@ -1,4 +1,4 @@
-package javascriptExecutorExamples;
+package io.github.logeshlodi.selenium.classic.javascript;
 
 import java.time.Duration;
 
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Five ways to scroll with JavaScript: to a position, by an amount, to the bottom, to the top and to an element.
@@ -18,7 +18,7 @@ import support.PracticePages;
  * instead of only a local long page. The 3-second sleeps between the steps became a print and a
  * check of window.scrollY after each one. Local copy: practice-pages/echoecho/htmlforms11.html.
  */
-public class scrollDownExamples {
+public class ScrollWithJavaScriptExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -55,8 +55,8 @@ public class scrollDownExamples {
 	}
 
 	private static long position(JavascriptExecutor executor, String step) {
-		long y = Math.round(((Number) executor.executeScript("return window.scrollY")).doubleValue());
-		System.out.println(step + ": window.scrollY = " + y);
-		return y;
+		long scrollY = Math.round(((Number) executor.executeScript("return window.scrollY")).doubleValue());
+		System.out.println(step + ": window.scrollY = " + scrollY);
+		return scrollY;
 	}
 }

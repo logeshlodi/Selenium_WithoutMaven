@@ -1,4 +1,4 @@
-package dynamicTablesExamples;
+package io.github.logeshlodi.selenium.classic.tables;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,8 +10,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Reads a web table: headers, rows, cells, an action in the row found by its text, and the rows
@@ -22,7 +22,7 @@ import support.PracticePages;
  * people, the amount each is due, and an "edit" link in every row. The program now checks the
  * counts and the answers. Local copy: practice-pages/theinternet/tables.html.
  */
-public class dynamicTable_TestLeaf {
+public class WebTableExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.

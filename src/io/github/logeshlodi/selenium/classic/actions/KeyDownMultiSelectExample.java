@@ -1,4 +1,4 @@
-package dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-public class selectableExample_keyDown {
+public class KeyDownMultiSelectExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

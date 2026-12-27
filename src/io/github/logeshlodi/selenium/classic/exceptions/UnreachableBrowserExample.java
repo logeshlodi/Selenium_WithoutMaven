@@ -1,4 +1,4 @@
-package seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import java.net.MalformedURLException;
 import java.net.URI;

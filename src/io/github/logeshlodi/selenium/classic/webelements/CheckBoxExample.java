@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Check boxes: is one ticked, tick one, untick the ticked ones, tick all.
@@ -19,7 +19,7 @@ import support.PracticePages;
  * the Selenium project keeps for practice (www.selenium.dev/selenium/web/web-form.html), live,
  * instead of only a local copy. The program checks each step. Local copy: practice-pages/seleniumdev/web-form.html.
  */
-public class checkBoxExample {
+public class CheckBoxExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

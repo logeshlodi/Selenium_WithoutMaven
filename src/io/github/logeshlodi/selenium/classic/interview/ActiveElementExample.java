@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -11,8 +11,8 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Type into a box without using findElement."
@@ -24,7 +24,7 @@ import support.PracticePages;
  * automated browsers). Wikipedia's box is named "search", not "q". Each method now checks that the
  * search opened the "Theni" article. Local copy: practice-pages/wikipedia/.
  */
-public class activeElementExamples {
+public class ActiveElementExample {
 
 	// Method 2 below fills this in. @FindBy makes the locator explicit; without it PageFactory looks for id or name "search".
 	@FindBy(name = "search")
@@ -47,7 +47,7 @@ public class activeElementExamples {
 
 			// Method 2
 			driver.get(start);
-			PageFactory.initElements(driver, activeElementExamples.class);
+			PageFactory.initElements(driver, ActiveElementExample.class);
 			search.sendKeys("Theni" + Keys.ENTER);
 			wait.until(ExpectedConditions.titleContains("Theni"));
 			System.out.println("Method 2 title: " + driver.getTitle());

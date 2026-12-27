@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -6,7 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
  * Interview question: "Get the page title without driver.getTitle()." Answer: JavaScript.
  * Live site: letcode.in.
  */
-public class PrintTitle {
+public class PrintTitleExample {
 
 	public static void main(String[] args) {
 		ChromeDriver driver = new ChromeDriver();

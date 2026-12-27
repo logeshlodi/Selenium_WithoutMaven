@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.selenium.support;
 
 import java.io.File;
 import java.io.IOException;
@@ -23,11 +23,11 @@ import com.sun.net.httpserver.HttpServer;
  * copies, so a site that is down for an hour does not block a change; the live run
  * (live-sites.yml) runs them on the real sites.
  *
- *   ./scripts/run.sh seleniumWebElementExamples.alertExamples                            live site
- *   JAVA_OPTS=-Dpages=local ./scripts/run.sh seleniumWebElementExamples.alertExamples    local copy
+ *   ./scripts/run.sh io.github.logeshlodi.selenium.classic.webelements.AlertExample                            live site
+ *   JAVA_OPTS=-Dpages=local ./scripts/run.sh io.github.logeshlodi.selenium.classic.webelements.AlertExample    local copy
  *
  * (December 2026: before this, 44 examples opened only the local copies. They now open the live
- * sites by default; see docs/LIVE-SITES.md for which site each one uses.)
+ * sites by default; see docs/live-sites.md for which site each one uses.)
  *
  * Why a web server instead of file:// links: browsers treat file:// pages differently from real
  * sites (for example for alerts, downloads and cookies). The JDK's built-in HttpServer makes the

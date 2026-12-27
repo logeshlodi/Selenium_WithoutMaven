@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import org.openqa.selenium.InsecureCertificateException;
 import org.openqa.selenium.WebDriver;
@@ -11,7 +11,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
  * 2. acceptInsecureCerts = true: the page opens.
  * Live site: badssl.com, which serves broken certificates on purpose.
  */
-public class handleUntrustedSSL_Firefox {
+public class UntrustedCertificateFirefoxExample {
 
 	public static void main(String[] args) {
 		open(false);

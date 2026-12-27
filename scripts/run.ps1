@@ -1,5 +1,5 @@
 # Runs one example by its full class name. Windows version of run.sh.
-#   powershell -ExecutionPolicy Bypass -File scripts\run.ps1 waitConceptExamples.ExplicitWait_alertIsPresent
+#   powershell -ExecutionPolicy Bypass -File scripts\run.ps1 io.github.logeshlodi.selenium.classic.waits.ExplicitWaitAlertIsPresentExample
 # Extra JVM options go in $env:JAVA_OPTS, for example $env:JAVA_OPTS = "-Dheadless=true".
 param([Parameter(Mandatory = $true)][string]$Class, [Parameter(ValueFromRemainingArguments = $true)][string[]]$Rest)
 $ErrorActionPreference = "Stop"

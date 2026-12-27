@@ -1,4 +1,4 @@
-package calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,8 +11,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Types a date and time straight into a browser date-time field, without opening a calendar.
@@ -23,7 +23,7 @@ import support.PracticePages;
  * still has the "bdaytime" field, instead of only a local copy. The program asks the browser which
  * order it shows, types in that order, and checks the value. Local copy: practice-pages/guru99/test.html.
  */
-public class handleCalendar_usingSendKeys {
+public class DatePickerSendKeysExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

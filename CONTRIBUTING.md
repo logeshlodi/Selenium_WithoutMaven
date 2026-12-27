@@ -20,7 +20,11 @@ Thank you for helping improve this learning repository. Its goal is that every e
 
 ## Adding an example
 
-1. Put the class in the package for its topic (see `docs/LEARNING-ROADMAP.md`).
+1. Put the class in the package for its topic, under `src/io/github/logeshlodi/selenium/classic/<topic>/`
+   (see `docs/learning-roadmap.md`). Package names are short and lowercase (`waits`, `frames`); class names are
+   PascalCase, say what the example shows and end in `Example` (`ExplicitWaitAlertIsPresentExample`); variable
+   names say what they hold (`loginButton`, not `ele`). Keep the package and class name the same as the matching
+   classic program in `Selenium_Maven`.
 2. Add a line for it in `examples.txt` with its kind (`offline`, `live` or `manual`), its browser and, when it has
    one, `local-copy`.
 3. Run `./scripts/build.sh` (no warnings allowed), `./scripts/run-examples.sh live` and `./scripts/run-examples.sh`.

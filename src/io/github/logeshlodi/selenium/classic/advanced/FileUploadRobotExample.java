@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -14,8 +14,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Uploading a file.
@@ -23,7 +23,7 @@ import support.PracticePages;
  *   Way 1 (default, recommended): sendKeys the file's full path to the <input type="file">.
  *         No dialog opens, so it works headless, on Selenium Grid and in CI.
  *   Way 2: click the button, then paste the path into the operating system's file dialog with the Robot class.
- *         Only works on a visible desktop and is easily broken by focus changes. Run it with: ... fileUploadExamples 2
+ *         Only works on a visible desktop and is easily broken by focus changes. Run it with: ... FileUploadRobotExample 2
  *
  * Dec 2026: uses the live upload page of the-internet.herokuapp.com (kept by Sauce Labs for
  * practice) instead of only a local copy. The program chooses the file but does not press Upload,
@@ -31,7 +31,7 @@ import support.PracticePages;
  * On Linux (GTK) way 2 first presses Ctrl+L to get the dialog's "type a file name" box.
  * Local copy: practice-pages/theinternet/upload.html.
  */
-public class fileUploadExamples {
+public class FileUploadRobotExample {
 
 	public static void main(String[] args) throws AWTException, InterruptedException {
 		int way = args.length > 0 ? Integer.parseInt(args[0]) : 1;

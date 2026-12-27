@@ -1,4 +1,4 @@
-package desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -12,8 +12,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Attaches Selenium to a Chrome window that is already open, for example to continue
@@ -23,7 +23,7 @@ import support.PracticePages;
  * 1. Close Chrome, then start it with a debugging port and a separate profile folder:
  *      chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug
  *    (Windows: "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir=C:\chrome-debug)
- * 2. Run this example with that port: ./scripts/run.sh desiredCapabilitiesExamples.runInExistingBrowserExamples 9222
+ * 2. Run this example with that port: ./scripts/run.sh io.github.logeshlodi.selenium.classic.capabilities.AttachToRunningBrowserExample 9222
  *    Your Chrome stays open afterwards: it was yours before the example started.
  *
  * With no port, the example first starts a Chrome with a debugging port itself (the stand-in for
@@ -36,7 +36,7 @@ import support.PracticePages;
  * that page's ids are made up by its framework, so each field is found from the heading above it.
  * Local copy: practice-pages/leafground/input.html.
  */
-public class runInExistingBrowserExamples {
+public class AttachToRunningBrowserExample {
 
 	/** The first field after the h5 heading that starts with the given words. */
 	static By fieldAfter(String heading) {
@@ -52,9 +52,9 @@ public class runInExistingBrowserExamples {
 			try (ServerSocket socket = new ServerSocket(0)) {
 				port = String.valueOf(socket.getLocalPort()); // a free port
 			}
-			ChromeOptions first = new ChromeOptions();
-			first.addArguments("--remote-debugging-port=" + port);
-			running = new ChromeDriver(first);
+			ChromeOptions firstBrowserOptions = new ChromeOptions();
+			firstBrowserOptions.addArguments("--remote-debugging-port=" + port);
+			running = new ChromeDriver(firstBrowserOptions);
 			System.out.println("Started a Chrome with its debugging port at 127.0.0.1:" + port);
 		}
 

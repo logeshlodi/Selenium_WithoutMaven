@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Explicit waits for an element to disappear (invisibilityOf) and for a text to appear.
@@ -19,7 +19,7 @@ import support.PracticePages;
  * page of the-internet.herokuapp.com (kept by Sauce Labs for practice): "Remove" takes the check
  * box away after a delay and then shows "It's gone!". Local copy: practice-pages/theinternet/dynamic_controls.html.
  */
-public class ExplicitWait_invisibilityOf {
+public class ExplicitWaitInvisibilityOfExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

@@ -1,4 +1,4 @@
-package framesHandlingExamples;
+package io.github.logeshlodi.selenium.classic.frames;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 
-public class handlingIFrames_LetCode {
+public class NestedFramesExample {
 
 	public static void main(String[] args) {
 

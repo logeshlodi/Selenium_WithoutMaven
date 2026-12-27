@@ -1,11 +1,11 @@
-package seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Using the driver after quit() throws NoSuchSessionException: the browser session is gone.
@@ -13,7 +13,7 @@ import support.PracticePages;
  * Dec 2026: opens the live Wikipedia portal (www.wikipedia.org) instead of a local copy of
  * Google's page. Local copy: practice-pages/wikipedia/index.html.
  */
-public class NoSuchSessionExceptionExample {
+public class NoSuchSessionExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -7,8 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Radio buttons: which one is selected, and clicking one unselects the others in its group.
@@ -18,7 +18,7 @@ import support.PracticePages;
  * form the Selenium project keeps for practice (www.selenium.dev/selenium/web/web-form.html), live,
  * instead of only a local copy. Local copy: practice-pages/seleniumdev/web-form.html.
  */
-public class radioButtonExampes {
+public class RadioButtonExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -39,9 +39,9 @@ public class radioButtonExampes {
 			Check.check(button2.isSelected() && !button1.isSelected(), "'Default radio' is selected after the click, and only it");
 
 			// Click by name: findElement returns the first button of the group
-			WebElement first = driver.findElement(By.name("my-radio"));
-			first.click();
-			Check.check(first.isSelected() && !button2.isSelected(), "the first button of the group is selected after the click");
+			WebElement firstRadio = driver.findElement(By.name("my-radio"));
+			firstRadio.click();
+			Check.check(firstRadio.isSelected() && !button2.isSelected(), "the first button of the group is selected after the click");
 		} finally {
 			driver.quit();
 		}

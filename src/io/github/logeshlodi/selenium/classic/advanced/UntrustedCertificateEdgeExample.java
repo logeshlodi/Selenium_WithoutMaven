@@ -1,10 +1,10 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 
-public class handleUntrustedSSL_Edge {
+public class UntrustedCertificateEdgeExample {
 
 	public static void main(String[] args) {
 

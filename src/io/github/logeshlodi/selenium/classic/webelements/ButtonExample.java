@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -10,8 +10,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Buttons: click one, and read whether it is enabled, where it is, its colour and its size.
@@ -21,7 +21,7 @@ import support.PracticePages;
  * the page's framework, so each button is found from the heading above it. The program checks
  * every answer. Local copy: practice-pages/leafground/button.html.
  */
-public class buttonExamples {
+public class ButtonExample {
 
 	/** The first button after the h5 heading that starts with the given words. */
 	static By buttonAfter(String heading) {
@@ -38,7 +38,7 @@ public class buttonExamples {
 			// Click Button: it opens the dashboard, so the title changes
 			String titleBefore = driver.getTitle();
 			driver.findElement(buttonAfter("Click and Confirm title")).click();
-			new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> !titleBefore.equals(d.getTitle()));
+			new WebDriverWait(driver, Duration.ofSeconds(10)).until(webDriver -> !titleBefore.equals(webDriver.getTitle()));
 			System.out.println("Title after the click : " + driver.getTitle());
 			Check.check(!driver.getTitle().equals(titleBefore), "the button opened another page (" + driver.getTitle() + ")");
 			driver.navigate().back();

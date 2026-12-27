@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Explicit waits for an element that is added to the page later: textToBe and presenceOfElementLocated.
@@ -19,7 +19,7 @@ import support.PracticePages;
  * page 2 of the-internet.herokuapp.com (kept by Sauce Labs for practice): after Start, "Hello World!"
  * is added to the page a few seconds later. Local copy: practice-pages/theinternet/dynamic_loading/2.html.
  */
-public class ExplicitWait_presenceOfElementLocated {
+public class ExplicitWaitPresenceOfElementExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,7 +11,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
  * Interview question: "Add up the prices in a web table and check the total row."
  * Live site: letcode.in/table.
  */
-public class ItemsPrice {
+public class ItemsPriceTotalExample {
 
 	public static void main(String[] args) {
 		ChromeDriver driver = new ChromeDriver();

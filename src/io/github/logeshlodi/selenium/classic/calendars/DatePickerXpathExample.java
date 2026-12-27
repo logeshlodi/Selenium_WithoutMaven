@@ -1,4 +1,4 @@
-package calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.util.List;
@@ -12,7 +12,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
  * Picks a day with one XPath instead of a loop.
  * Uses the official jQuery UI date picker demo (the first version used a blog post with the same widget).
  */
-public class handleCalendar_usingXpath {
+public class DatePickerXpathExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
@@ -27,8 +27,8 @@ public class handleCalendar_usingXpath {
 
 			// print every cell of the calendar
 			List<WebElement> allDates = driver.findElements(By.xpath("//table[@class='ui-datepicker-calendar']//td"));
-			for (WebElement webElement : allDates) {
-				System.out.print(webElement.getText() + " ");
+			for (WebElement dateCell : allDates) {
+				System.out.print(dateCell.getText() + " ");
 			}
 			System.out.println();
 

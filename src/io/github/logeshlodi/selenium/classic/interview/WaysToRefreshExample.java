@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 /**
  * Interview question: "Name different ways to refresh a page."
  */
-public class differentWays_Refresh {
+public class WaysToRefreshExample {
 
 	public static void main(String[] args) throws AWTException, InterruptedException {
 		WebDriver driver = new ChromeDriver();

@@ -1,4 +1,4 @@
-package desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
  *   capabilities.setCapability(ChromeOptions.CAPABILITY, options);
  * The browser's Options class (ChromeOptions, EdgeOptions, FirefoxOptions) replaces it.
  */
-public class chromeIncognitoExamples {
+public class ChromeIncognitoExample {
 
 	public static void main(String[] args) {
 		ChromeOptions options = new ChromeOptions();

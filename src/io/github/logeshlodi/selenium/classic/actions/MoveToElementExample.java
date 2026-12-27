@@ -1,4 +1,4 @@
-package dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Hovers over an element so a hidden part appears, then clicks a link in that part.
@@ -20,7 +20,7 @@ import support.PracticePages;
  * before and shown after hovering, and that the link opened the profile page.
  * Local copy: practice-pages/theinternet/hovers.html.
  */
-public class Example_moveToElement {
+public class MoveToElementExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

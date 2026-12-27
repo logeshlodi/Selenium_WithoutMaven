@@ -1,4 +1,4 @@
-package takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.io.File;
 import java.io.IOException;
@@ -12,7 +12,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.io.FileHandler;
 
-public class takesFullScreenShot {
+public class WindowScreenshotExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -39,7 +39,7 @@ public class takesFullScreenShot {
 			String timestamp = new SimpleDateFormat("dd_MMM_yyyy HH_mm_ss").format(new Date());
 			String extension = ".png";
 			//FileHandler class is inbuilt in Selenium WebDriver
-			FileHandler.copy(screenshot, new File("ScreenShots/TakesFullScreenshot_"+timestamp+extension));
+			FileHandler.copy(screenshot, new File("screenshots/TakesFullScreenshot_"+timestamp+extension));
 
 		} catch (IOException e) {
 			System.out.println(e.getMessage());

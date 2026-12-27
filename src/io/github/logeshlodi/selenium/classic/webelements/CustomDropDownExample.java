@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
-public class handleDropDown_letCode {
+public class CustomDropDownExample {
 
 	public static void main(String[] args) {
 		
@@ -19,33 +19,33 @@ public class handleDropDown_letCode {
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		
 		// driver.findElementById("fruits")
-		WebElement fruits = driver.findElement(By.cssSelector("#fruits"));
-		Select myFruits = new Select(fruits);
-		myFruits.selectByVisibleText("Apple");
-		myFruits.selectByVisibleText("Banana");
-		System.out.println(myFruits.isMultiple());
-		List<WebElement> allFruits = myFruits.getOptions();
+		WebElement fruitsElement = driver.findElement(By.cssSelector("#fruits"));
+		Select fruitsDropDown = new Select(fruitsElement);
+		fruitsDropDown.selectByVisibleText("Apple");
+		fruitsDropDown.selectByVisibleText("Banana");
+		System.out.println(fruitsDropDown.isMultiple());
+		List<WebElement> allFruits = fruitsDropDown.getOptions();
 		allFruits.forEach(i -> System.out.println(i.getText()));
 
-		WebElement country = driver.findElement(By.id("country"));
-		Select myCountry = new Select(country);
-		myCountry.selectByValue("India");
-		WebElement selectedCountry = myCountry.getFirstSelectedOption();
+		WebElement countryElement = driver.findElement(By.id("country"));
+		Select countryDropDown = new Select(countryElement);
+		countryDropDown.selectByValue("India");
+		WebElement selectedCountry = countryDropDown.getFirstSelectedOption();
 		System.out.println(selectedCountry.getText());
 
-		WebElement heros = driver.findElement(By.id("superheros"));
-		Select myHeros = new Select(heros);
-		boolean isMul = myHeros.isMultiple();
-		System.out.println("Is Multiple? " + isMul);
-		myHeros.selectByIndex(1);
-		myHeros.selectByValue("bt");
+		WebElement heroesElement = driver.findElement(By.id("superheros"));
+		Select heroesDropDown = new Select(heroesElement);
+		boolean heroesAllowMultiple = heroesDropDown.isMultiple();
+		System.out.println("Is Multiple? " + heroesAllowMultiple);
+		heroesDropDown.selectByIndex(1);
+		heroesDropDown.selectByValue("bt");
 		// TODO: loops
-		List<WebElement> allHeros = myHeros.getAllSelectedOptions();
-		for (WebElement webElement : allHeros) {
-			System.out.println(webElement.getText());
+		List<WebElement> selectedHeroes = heroesDropDown.getAllSelectedOptions();
+		for (WebElement hero : selectedHeroes) {
+			System.out.println(hero.getText());
 		}
 
-		myHeros.deselectByIndex(1);
+		heroesDropDown.deselectByIndex(1);
 
 		// myFruits.deselectByVisibleText("Banana");
 

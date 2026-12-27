@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,8 +10,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Type into a search box and click one of the auto-suggestions."
@@ -22,7 +22,7 @@ import support.PracticePages;
  * search box, which suggests articles while you type, stands in for it. The program now checks
  * that the suggestion it clicked opened that article. Local copy: practice-pages/wikipedia/.
  */
-public class GetGoogleSuggestions {
+public class SearchSuggestionsExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.

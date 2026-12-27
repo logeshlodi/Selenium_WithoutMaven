@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -6,8 +6,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * CASE 1: a tooltip that is just the element's title attribute: read the attribute, no hovering needed.
@@ -17,7 +17,7 @@ import support.PracticePages;
  * from title attributes, instead of only a local copy. getAttribute became getDomAttribute.
  * Local copy: practice-pages/jqueryui/tooltip-default.html.
  */
-public class tooltipExample_usingTitleAttribute {
+public class TooltipTitleAttributeExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

@@ -1,4 +1,4 @@
-package cookiesExamples;
+package io.github.logeshlodi.selenium.classic.cookies;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -16,16 +16,16 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
- * Logs in, then saves every cookie to output/Cookies.data so useStoredCookie can log in again without the form.
+ * Logs in, then saves every cookie to output/Cookies.data so UseStoredCookiesExample can log in again without the form.
  *
  * Dec 2026: logs in to the live Sauce Demo shop (www.saucedemo.com, kept by Sauce Labs for
  * practice) with the public demo login its own login page prints (standard_user / secret_sauce),
  * instead of only a local page. Sauce Demo keeps the login in a cookie ("session-username"), so
- * the reuse step in useStoredCookie works on the live site too. Local copy: practice-pages/saucedemo/.
+ * the reuse step in UseStoredCookiesExample works on the live site too. Local copy: practice-pages/saucedemo/.
  * Never put a real password in code.
  *
  * Cookie API cheat sheet:
@@ -35,12 +35,12 @@ import support.PracticePages;
  *   driver.manage().deleteCookieNamed(name)  delete one
  *   driver.manage().deleteAllCookies()       delete all
  */
-public class ReadCookieDetails {
+public class SaveCookiesExample {
 
-	/** Where the cookies are saved; useStoredCookie reads the same file. */
+	/** Where the cookies are saved; UseStoredCookiesExample reads the same file. */
 	static final File COOKIE_FILE = new File("output/Cookies.data");
 
-	/** The shop's address, local or live; useStoredCookie opens the same one. */
+	/** The shop's address, local or live; UseStoredCookiesExample opens the same one. */
 	static String shop(String page) {
 		return PracticePages.page("saucedemo/" + (page.isEmpty() ? "index.html" : page), "https://www.saucedemo.com/" + page);
 	}
@@ -75,14 +75,14 @@ public class ReadCookieDetails {
 			COOKIE_FILE.getParentFile().mkdirs();
 			// try-with-resources closes the file even if something fails
 			try (BufferedWriter writer = new BufferedWriter(new FileWriter(COOKIE_FILE))) {
-				for (Cookie ck : cookies) {
+				for (Cookie cookie : cookies) {
 					// Expiry is saved as milliseconds since 1970, which is easy to read back. null = session cookie.
-					String expiry = ck.getExpiry() == null ? "null" : String.valueOf(ck.getExpiry().getTime());
-					String line = ck.getName() + ";" + ck.getValue() + ";" + ck.getDomain() + ";" + ck.getPath() + ";"
-							+ expiry + ";" + ck.isSecure();
+					String expiry = cookie.getExpiry() == null ? "null" : String.valueOf(cookie.getExpiry().getTime());
+					String line = cookie.getName() + ";" + cookie.getValue() + ";" + cookie.getDomain() + ";" + cookie.getPath() + ";"
+							+ expiry + ";" + cookie.isSecure();
 					writer.write(line);
 					writer.newLine();
-					System.out.println("Cookie : " + ck.getName() + " (domain " + ck.getDomain() + ")");
+					System.out.println("Cookie : " + cookie.getName() + " (domain " + cookie.getDomain() + ")");
 				}
 			}
 			System.out.println("Saved " + cookies.size() + " cookies to " + COOKIE_FILE);

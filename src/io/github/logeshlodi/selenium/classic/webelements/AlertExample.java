@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -13,8 +13,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * The three kinds of JavaScript dialog (alert, confirm, prompt), one with a line break, and a page
@@ -29,7 +29,7 @@ import support.PracticePages;
  * has no multi-line alert, so the program opens one with JavaScript.
  * Local copies: practice-pages/theinternet/javascript_alerts.html and entry_ad.html.
  */
-public class alertExamples {
+public class AlertExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -79,11 +79,11 @@ public class alertExamples {
 			new WebDriverWait(driver, Duration.ofSeconds(10))
 					.ignoring(ElementClickInterceptedException.class)
 					.ignoring(ElementNotInteractableException.class)
-					.until(d -> {
+					.until(webDriver -> {
 						if (!modal.isDisplayed()) {
 							return true;
 						}
-						d.findElement(close).click();
+						webDriver.findElement(close).click();
 						return !modal.isDisplayed();
 					});
 			Check.check(!modal.isDisplayed(), "Close closed the page modal");

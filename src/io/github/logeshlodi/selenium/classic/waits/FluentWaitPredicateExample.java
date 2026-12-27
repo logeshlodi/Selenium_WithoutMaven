@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * FluentWait with a true/false condition.
@@ -22,7 +22,7 @@ import support.PracticePages;
  * the-internet.herokuapp.com (kept by Sauce Labs for practice): after Start, the hidden
  * "Hello World!" is shown a few seconds later. Local copy: practice-pages/theinternet/dynamic_loading/1.html.
  */
-public class Fluent_Wait_Predicate {
+public class FluentWaitPredicateExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -38,8 +38,8 @@ public class Fluent_Wait_Predicate {
 					.withTimeout(Duration.ofSeconds(30))
 					.ignoring(NoSuchElementException.class); // keep polling while the element is missing
 
-			Boolean shown = wait.until(d -> {
-				String text = d.findElement(By.cssSelector("#finish h4")).getText();
+			Boolean shown = wait.until(webDriver -> {
+				String text = webDriver.findElement(By.cssSelector("#finish h4")).getText();
 				System.out.println("Value is >>> '" + text + "'");
 				return text.equals("Hello World!");
 			});

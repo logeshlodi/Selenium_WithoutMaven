@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -12,8 +12,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * CASE 2: a tooltip that the page draws when you hover: move the mouse there with the Actions class.
@@ -24,7 +24,7 @@ import support.PracticePages;
  * hovers again. It checks the tooltip text (it only printed Pass or Fail before), and quit()
  * replaces close(). Local copy: practice-pages/demoqa/tool-tips.html.
  */
-public class tooltipExample_usingActionClass {
+public class TooltipHoverExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

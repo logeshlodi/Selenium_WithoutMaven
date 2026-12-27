@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.selenium.support;
 
 import java.util.Objects;
 

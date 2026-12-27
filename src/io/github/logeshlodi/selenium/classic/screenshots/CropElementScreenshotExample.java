@@ -1,4 +1,4 @@
-package takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.io.File;
 
@@ -14,7 +14,7 @@ import java.time.Duration;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class cropParticularElement {
+public class CropElementScreenshotExample {
 
 	public static void main(String[] args) throws IOException {
 		// TODO Auto-generated method stub
@@ -31,7 +31,7 @@ public class cropParticularElement {
 		// demoqa.com changed its layout; the banner image is a stable element on the home page.
 		WebElement logo = driver.findElement(By.cssSelector("img.banner-image"));
 		// An image has width 0 until it has loaded, and getSubimage cannot crop 0 pixels, so wait for its size.
-		new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> logo.getSize().getWidth() > 0);
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(webDriver -> logo.getSize().getWidth() > 0);
 
 		// Get screenshot of the visible part of the web page
 		File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
@@ -57,7 +57,7 @@ public class cropParticularElement {
 
 		//Save cropped Image at destination location physically.
 		//FileUtils class comes from common.io need to include separately for this feature
-		FileHandler.copy(screenshot, new File("ScreenShots/CropParticularElement_"+timestamp+extension));
+		FileHandler.copy(screenshot, new File("screenshots/CropParticularElement_"+timestamp+extension));
 
 		driver.quit();
 

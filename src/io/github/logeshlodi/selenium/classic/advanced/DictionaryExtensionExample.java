@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.File;
 
@@ -18,19 +18,19 @@ import org.openqa.selenium.support.ui.Select;
  * addExtensions(). It keeps the lesson (driving an extension's own pages by their
  * chrome-extension:// address) for an older Chromium, or for a Manifest V3 extension of your own.
  */
-public class ChromeExtDictionary {
+public class DictionaryExtensionExample {
 
 	public static void main(String[] args) throws InterruptedException {
 		// TODO Auto-generated method stub
 		
-		ChromeOptions opt = new ChromeOptions();
-        opt.addExtensions(new File("Extension/ChromeExtDictionary.crx"));
-        ChromeDriver driver = new ChromeDriver(opt);
+		ChromeOptions chromeOptions = new ChromeOptions();
+        chromeOptions.addExtensions(new File("extensions/chrome-dictionary.crx"));
+        ChromeDriver driver = new ChromeDriver(chromeOptions);
         getData(driver);
         // option
         driver.get("chrome-extension://mgijmajocgfcbeboacabfgobmjgjcoja/options.html");
-        WebElement lanSel = driver.findElement(By.id("language-selector"));
-        new Select(lanSel).selectByVisibleText("Hindi");
+        WebElement languageSelector = driver.findElement(By.id("language-selector"));
+        new Select(languageSelector).selectByVisibleText("Hindi");
         driver.findElement(By.id("save-btn")).click();
         getData(driver);
         driver.quit();

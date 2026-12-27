@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -8,8 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Implicit wait: every findElement keeps looking for up to this long before it gives up.
@@ -21,7 +21,7 @@ import support.PracticePages;
  * it. The program checks that it found it and that it really waited.
  * Local copy: practice-pages/theinternet/dynamic_loading/2.html.
  */
-public class ImplicitWait {
+public class ImplicitWaitExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.

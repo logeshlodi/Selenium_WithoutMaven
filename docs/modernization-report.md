@@ -1,7 +1,7 @@
 # Modernization and validation report
 
 > **Update, December 2026:** the 44 "local-page" examples below (and two "manual" ones) now open live practice
-> sites by default, with the local copies kept for the fast build. [LIVE-SITES.md](LIVE-SITES.md) has the current
+> sites by default, with the local copies kept for the fast build. [live-sites.md](live-sites.md) has the current
 > site of every example; the tables below describe the first modernization.
 
 Repository: `logeshlodi/Selenium_WithoutMaven` · Modernized December 2026 in three pull requests
@@ -40,87 +40,87 @@ reference), not an automated metric.
 | Manual examples (extensions, clipboard, Opera, attach to running Chrome) | 5, not run in CI (each explains why and how to run it) |
 
 **Could not be validated automatically, and why**
-- `AutomateWeatherApp`, `ChromeExtDictionary`: depend on third-party Chrome extensions; current Chrome releases
+- `WeatherExtensionExample`, `DictionaryExtensionExample`: depend on third-party Chrome extensions; current Chrome releases
   may refuse old extensions, and one depends on its publisher's weather service.
-- `clipBoardCopyPasteExamples`: needs a desktop session with a system clipboard.
-- `operaIncognitoExamples`: needs Opera installed and a matching driver.
-- `runInExistingBrowserExamples`: needs a Chrome you started yourself with a debugging port.
-- `httpWindowAuthenicationExamples` way 3 (the extension) and `fileUploadExamples` way 2 (Robot and the file
+- `ClipboardCopyPasteExample`: needs a desktop session with a system clipboard.
+- `OperaPrivateExample`: needs Opera installed and a matching driver.
+- `AttachToRunningBrowserExample`: needs a Chrome you started yourself with a debugging port.
+- `HttpBasicAuthenticationExample` way 3 (the extension) and `FileUploadRobotExample` way 2 (Robot and the file
   dialog) are optional paths; their default paths are validated.
 
 ## File-by-file review
 
-Every changed source file. Five examples needed no change: `handleUntrustedSSL_Chrome`, `handleUntrustedSSL_Edge`,
-`draggableExample_dragAndDropBy`, `droppableExample_dragAndDrop`, `selectableExample_keyDown` (they compile and pass as they were).
+Every changed source file. Five examples needed no change: `UntrustedCertificateChromeExample`, `UntrustedCertificateEdgeExample`,
+`DragAndDropByOffsetExample`, `DragAndDropExample`, `KeyDownMultiSelectExample` (they compile and pass as they were).
 "Runs offline" means the example now uses `practice-pages/` and passes in CI; "Live, passes" means it uses a public
 site and passed in CI on the final run.
 
 | File (src/...) | Purpose | Problems found | Changes made | Result |
 | --- | --- | --- | --- | --- |
-| `InterviewQuestions/GetGoogleSuggestions` | Click an auto-suggestion | Google shows bot checks; Thread.sleep(5000) | Local search page; explicit wait; quit() | Runs offline |
-| `InterviewQuestions/HighLight` | Highlight an element with JS | Google btnK hidden/bot checks; commented driver path | Local search page; try/finally quit | Runs offline |
-| `InterviewQuestions/ItemsPrice` | Sum a table column | Footer XPath assumed no <tr>; printed Fail only | CSS `tfoot td`; AssertionError on mismatch; quit in finally | Live, passes |
-| `InterviewQuestions/PrintTitle` | Title via JavaScript | Never quit the browser | Compare with getTitle(); quit() | Live, passes |
-| `InterviewQuestions/SearchResultLinks` | Print result links | Google bot checks; sleep | Local search page; wait for results | Runs offline |
-| `InterviewQuestions/TextUnderlinedOrNot` | CSS before/after hover | Google page changed | Local page with hover underline | Runs offline |
-| `InterviewQuestions/UST_AutomationQuestion` | New window round trip | Hard-coded driver path; retailer site changed; assumed Set order | Local windows page; remove parent handle instead of get(1) | Runs offline |
-| `InterviewQuestions/activeElementExamples` | activeElement and PageFactory | Google page; field without @FindBy | Local page; @FindBy(name = "q") | Runs offline |
-| `InterviewQuestions/differentWays_GoogleSearch` | Four ways to submit | Only way 4 ran; Google | Pick the way by argument; local page | Runs offline |
-| `InterviewQuestions/differentWays_Maximize` | Ways to size the window | Options never passed; flag misspelt `==start-maximized` | Pass options; `--start-maximized`; quit | Live, passes |
-| `InterviewQuestions/differentWays_Refresh` | Four ways to refresh | Old leafground path | Leafground home; quit in finally | Live, passes |
-| `InterviewQuestions/inputWithoutSendKeysExample` | Type with JavaScript | Google; never showed the result | Local page; read back with getDomProperty | Runs offline |
-| `advanceSeleniumExamples/AutomateWeatherApp` | Drive a Chrome extension | No quit; extension may be refused by current Chrome | quit(); marked manual with a note | Manual |
-| `advanceSeleniumExamples/ChromeExtDictionary` | Drive a Chrome extension | No quit | quit(); marked manual | Manual |
-| `advanceSeleniumExamples/clipBoardCopyPasteExamples` | Read the OS clipboard | No quit | quit in finally; marked manual | Manual |
-| `advanceSeleniumExamples/fileDownloadExamples` | Download and check files | Dead page; personal Downloads path; sleep | Local page; Chrome download prefs; wait for each file | Runs offline |
-| `advanceSeleniumExamples/fileUploadExamples` | Upload a file | Dead page; personal file path; Robot only | sendKeys(path) by default, Robot as way 2; repo sample file | Runs offline |
-| `advanceSeleniumExamples/handleUntrustedSSL_Firefox` | Certificate errors in Firefox | Crashed with InsecureCertificateException (by design, unexplained) | Shows both false (exception) and true | Live, passes |
-| `advanceSeleniumExamples/httpWindowAuthenicationExamples` | HTTP Basic login | Extension-only; browser left open | HasAuthentication (default), URL credentials, extension as way 3; check result | Live, passes |
-| `advanceSeleniumExamples/zipFileExamples` | Selenium Zip helper | Unzipped a committed copyrighted book | Zips and unzips testdata/zip-sample into output/ | Offline, passes |
-| `calendarExamples/handleCalendar_clickDatePicker` | Navigate a pop-up calendar | Airline page and ids gone; date in 2019; unbounded recursion | jQuery UI demo; date 40 days ahead; bounded loop; check value | Live, passes |
-| `calendarExamples/handleCalendar_usingList` | Pick a day by looping | Blog page; no wait | jQuery UI demo in its iframe; quit | Live, passes |
-| `calendarExamples/handleCalendar_usingXpath` | Pick a day by XPath | Blog page | jQuery UI demo | Live, passes |
-| `calendarExamples/handleCalendar_usingSendKeys` | Type a date and time | Demo page changed; digits did not match the comment | Local datetime page; consistent mm/dd/yyyy; read back | Runs offline |
-| `cookiesExamples/ReadCookieDetails` | Save cookies after login | Writers not closed on error; file in project root; demo site changed | Local login page (the-internet only accepts its session on the connection that made it); try-with-resources; output/Cookies.data; wait for login | Runs offline |
-| `cookiesExamples/useStoredCookie` | Reuse saved cookies | Added cookies before opening the site; every expiry set to now; `new Boolean` | Open site, clear fresh cookies, add saved ones, verify Secure Area | Runs offline |
-| `desiredCapabilitiesExamples/chromeIncognitoExamples` | Incognito | No quit | quit; stable site | Live, passes |
-| `desiredCapabilitiesExamples/edgeIncognitoExamples` | InPrivate | Flag `InPrivate` did nothing; no quit | `-inprivate`; quit | Live, passes |
-| `desiredCapabilitiesExamples/firefoxIncognitoExamples` | Private window | Personal profile path in comment | Fresh profile with private browsing; quit | Live, passes |
-| `desiredCapabilitiesExamples/operaIncognitoExamples` | Opera | Entire file commented out (OperaDriver removed in 4.10) | ChromeDriver with Opera binary path | Manual |
-| `desiredCapabilitiesExamples/runInExistingBrowserExamples` | Attach to running Chrome | Options never passed; dead page; random port | Pass options; port 9222 or argument; steps in Javadoc | Manual |
-| `dragAndDropExamples/Example_moveToElement` | Hover menu | Store menu changed | Local hover menu page | Runs offline |
-| `dragAndDropExamples/RightClick` | Right-click | Hard-coded driver path; playground page gone | the-internet context menu; quit | Live, passes |
-| `dragAndDropExamples/droppableExample_clickAndHold` | Drag with clickAndHold | Never quit; misleading comment | quit; comment corrected | Live, passes |
-| `dragAndDropExamples/sortableExample` | Sort a list | No release(): item left under the mouse | release() added | Live, passes |
-| `dynamicTablesExamples/dynamicTable_TestLeaf` | Read a table | Dead page; hard-coded driver path; index loops tied to old layout | Local table page; loops start at tbody/tr[1]; following-sibling XPath | Runs offline |
-| `dynamicTablesExamples/dynamicTable_letCode` | Find a row and tick it | Hidden styled checkbox not clickable; printed fail; never quit | JavaScript click explained; AssertionError; quit | Live, passes |
-| `framesHandlingExamples/handlingIFrames_LetCode` | Frames and nested frames | Inner frame index changed | Inner frame found by src | Live, passes |
-| `framesHandlingExamples/handlingIFrames_TestLeaf` | Frames and nested frames | Frame indexes and names changed | frameToBeAvailableAndSwitchToIt by src and name | Live, passes |
-| `javascriptExecutorExamples/handleSSLExamples` | JS and certificate pages | Used an Internet Explorer-only script | acceptInsecureCerts, then read the page with JS | Live, passes |
-| `javascriptExecutorExamples/scrollDownExamples` | Scrolling with JS | Tutorial site | Local long page | Runs offline |
-| `robotClassExamples/RobotMouseEvent` | Robot mouse | Dead page; close() instead of quit(); Enter pressed but never released (the key stayed down for the whole machine and answered other programs' dialogs) | Local edit page; keyRelease; quit() | Runs offline (virtual screen) |
-| `robotClassExamples/scrollDownExamples_usingRobot` | Robot keys | Tutorial site | Local long page | Runs offline (virtual screen) |
-| `seleniumExceptionsExamples/* (7 browser classes)` | One exception each | Pages on a personal C: drive or Google; programs crashed on purpose and left browsers open | Local pages; catch and print the expected exception; quit in finally; Selenium 4 names (ElementNotInteractableException) | Run offline |
-| `seleniumExceptionsExamples/UnreachableBrowserExample` | Unreachable browser | Needed Internet Explorer (retired) | RemoteWebDriver to an unused Grid port: SessionNotCreatedException | Offline, passes |
-| `seleniumWebElementExamples/alertExamples` | alert, confirm, prompt, page modal | Dead page; no waits | Local page with ids; wait for each dialog; check the result text | Runs offline |
-| `seleniumWebElementExamples/autoCompletionExamples` | Auto-complete list | Dead page | Local page | Runs offline |
-| `seleniumWebElementExamples/buttonExamples` | Button position, colour, size | Locators for the old site | Local page with the same ids | Runs offline |
-| `seleniumWebElementExamples/checkBoxExample` | Check boxes | Locators for the old site | Local page | Runs offline |
-| `seleniumWebElementExamples/editFieldsExamples` | Text boxes | Dead page; personal email; isEnabled() asked of a label | Local page; example.com address; ask the input | Runs offline |
-| `seleniumWebElementExamples/handleDropDown_TestLeaf` | Select class | Ids from the old site | Local page | Runs offline |
-| `seleniumWebElementExamples/handleDropDown_letCode` | Select and custom drop-downs | Never quit | quit | Live, passes |
-| `seleniumWebElementExamples/hyperLinkExamples` | Links and broken links | Locators for the old site | Local page with a 404 page | Runs offline |
-| `seleniumWebElementExamples/radioButtonExampes` | Radio buttons | Absolute XPaths | Local page; ids | Runs offline |
-| `seleniumWebElementExamples/tooltipExample_usingActionClass` | Hover tooltip | demoqa rebuilt its tooltip page | Local page with a script-drawn tooltip | Runs offline |
-| `seleniumWebElementExamples/tooltipExample_usingTitleAttribute` | Tooltip attributes | Blog page; Bootstrap 3 attribute only | Local page; title and data-bs-title | Runs offline |
-| `takesScreenShotExamples/* (5 classes)` | Screenshots | Saved to D:\Java Workplace; demoqa logo XPath gone | ScreenShots/ relative path; stable elements | Live, passes |
-| `waitConceptExamples/ExplicitWait_* (4 classes)` | Explicit waits | Dead pages; sleep before accept | Local waits page; wait for the alert | Runs offline |
-| `waitConceptExamples/FluentWaitExample` | FluentWait | Travel site blocks bots; anonymous class | Local page; lambda | Runs offline |
-| `waitConceptExamples/Fluent_Wait_Function` | FluentWait with a Function | Polling 30 s with a 30 s timeout (one check) | Poll every second; local page | Runs offline |
-| `waitConceptExamples/Fluent_Wait_Predicate` | FluentWait with a condition | Guava Predicate never used (until(Predicate) removed) | Lambda returning Boolean, actually waited on | Runs offline |
-| `waitConceptExamples/ImplicitWait` | Implicit wait | setScriptTimeout removed (did not compile); 300 s wait; bus site | scriptTimeout; 30 s; local page | Runs offline |
-| `windowHandlingExamples/windowHandling_LearnAutomation` | Close pop-ups | Hard-coded driver path; job site no longer opens pop-ups | Local page opens two pop-ups; wait for them | Runs offline |
-| `windowHandlingExamples/windowHandling_letCode` | Switch windows | LetCode windows page removed (404) | the-internet windows page; newWindow(TAB) | Live, passes |
+| `interview/SearchSuggestionsExample` | Click an auto-suggestion | Google shows bot checks; Thread.sleep(5000) | Local search page; explicit wait; quit() | Runs offline |
+| `interview/HighlightElementExample` | Highlight an element with JS | Google btnK hidden/bot checks; commented driver path | Local search page; try/finally quit | Runs offline |
+| `interview/ItemsPriceTotalExample` | Sum a table column | Footer XPath assumed no <tr>; printed Fail only | CSS `tfoot td`; AssertionError on mismatch; quit in finally | Live, passes |
+| `interview/PrintTitleExample` | Title via JavaScript | Never quit the browser | Compare with getTitle(); quit() | Live, passes |
+| `interview/SearchResultLinksExample` | Print result links | Google bot checks; sleep | Local search page; wait for results | Runs offline |
+| `interview/TextUnderlinedExample` | CSS before/after hover | Google page changed | Local page with hover underline | Runs offline |
+| `interview/SwitchToNewWindowExample` | New window round trip | Hard-coded driver path; retailer site changed; assumed Set order | Local windows page; remove parent handle instead of get(1) | Runs offline |
+| `interview/ActiveElementExample` | activeElement and PageFactory | Google page; field without @FindBy | Local page; @FindBy(name = "q") | Runs offline |
+| `interview/WaysToPressEnterExample` | Four ways to submit | Only way 4 ran; Google | Pick the way by argument; local page | Runs offline |
+| `interview/WaysToMaximizeExample` | Ways to size the window | Options never passed; flag misspelt `==start-maximized` | Pass options; `--start-maximized`; quit | Live, passes |
+| `interview/WaysToRefreshExample` | Four ways to refresh | Old leafground path | Leafground home; quit in finally | Live, passes |
+| `interview/InputWithoutSendKeysExample` | Type with JavaScript | Google; never showed the result | Local page; read back with getDomProperty | Runs offline |
+| `advanced/WeatherExtensionExample` | Drive a Chrome extension | No quit; extension may be refused by current Chrome | quit(); marked manual with a note | Manual |
+| `advanced/DictionaryExtensionExample` | Drive a Chrome extension | No quit | quit(); marked manual | Manual |
+| `advanced/ClipboardCopyPasteExample` | Read the OS clipboard | No quit | quit in finally; marked manual | Manual |
+| `advanced/FileDownloadExample` | Download and check files | Dead page; personal Downloads path; sleep | Local page; Chrome download prefs; wait for each file | Runs offline |
+| `advanced/FileUploadRobotExample` | Upload a file | Dead page; personal file path; Robot only | sendKeys(path) by default, Robot as way 2; repo sample file | Runs offline |
+| `advanced/UntrustedCertificateFirefoxExample` | Certificate errors in Firefox | Crashed with InsecureCertificateException (by design, unexplained) | Shows both false (exception) and true | Live, passes |
+| `advanced/HttpBasicAuthenticationExample` | HTTP Basic login | Extension-only; browser left open | HasAuthentication (default), URL credentials, extension as way 3; check result | Live, passes |
+| `advanced/ZipFileExample` | Selenium Zip helper | Unzipped a committed copyrighted book | Zips and unzips testdata/zip-sample into output/ | Offline, passes |
+| `calendars/DatePickerClickExample` | Navigate a pop-up calendar | Airline page and ids gone; date in 2019; unbounded recursion | jQuery UI demo; date 40 days ahead; bounded loop; check value | Live, passes |
+| `calendars/DatePickerListExample` | Pick a day by looping | Blog page; no wait | jQuery UI demo in its iframe; quit | Live, passes |
+| `calendars/DatePickerXpathExample` | Pick a day by XPath | Blog page | jQuery UI demo | Live, passes |
+| `calendars/DatePickerSendKeysExample` | Type a date and time | Demo page changed; digits did not match the comment | Local datetime page; consistent mm/dd/yyyy; read back | Runs offline |
+| `cookies/SaveCookiesExample` | Save cookies after login | Writers not closed on error; file in project root; demo site changed | Local login page (the-internet only accepts its session on the connection that made it); try-with-resources; output/Cookies.data; wait for login | Runs offline |
+| `cookies/UseStoredCookiesExample` | Reuse saved cookies | Added cookies before opening the site; every expiry set to now; `new Boolean` | Open site, clear fresh cookies, add saved ones, verify Secure Area | Runs offline |
+| `capabilities/ChromeIncognitoExample` | Incognito | No quit | quit; stable site | Live, passes |
+| `capabilities/EdgeInPrivateExample` | InPrivate | Flag `InPrivate` did nothing; no quit | `-inprivate`; quit | Live, passes |
+| `capabilities/FirefoxPrivateExample` | Private window | Personal profile path in comment | Fresh profile with private browsing; quit | Live, passes |
+| `capabilities/OperaPrivateExample` | Opera | Entire file commented out (OperaDriver removed in 4.10) | ChromeDriver with Opera binary path | Manual |
+| `capabilities/AttachToRunningBrowserExample` | Attach to running Chrome | Options never passed; dead page; random port | Pass options; port 9222 or argument; steps in Javadoc | Manual |
+| `actions/MoveToElementExample` | Hover menu | Store menu changed | Local hover menu page | Runs offline |
+| `actions/RightClickExample` | Right-click | Hard-coded driver path; playground page gone | the-internet context menu; quit | Live, passes |
+| `actions/ClickAndHoldDropExample` | Drag with clickAndHold | Never quit; misleading comment | quit; comment corrected | Live, passes |
+| `actions/SortableListExample` | Sort a list | No release(): item left under the mouse | release() added | Live, passes |
+| `tables/WebTableExample` | Read a table | Dead page; hard-coded driver path; index loops tied to old layout | Local table page; loops start at tbody/tr[1]; following-sibling XPath | Runs offline |
+| `tables/TableRowCheckboxExample` | Find a row and tick it | Hidden styled checkbox not clickable; printed fail; never quit | JavaScript click explained; AssertionError; quit | Live, passes |
+| `frames/NestedFramesExample` | Frames and nested frames | Inner frame index changed | Inner frame found by src | Live, passes |
+| `frames/FramesByIndexExample` | Frames and nested frames | Frame indexes and names changed | frameToBeAvailableAndSwitchToIt by src and name | Live, passes |
+| `javascript/SafariCertificateWarningExample` | JS and certificate pages | Used an Internet Explorer-only script | acceptInsecureCerts, then read the page with JS | Live, passes |
+| `javascript/ScrollWithJavaScriptExample` | Scrolling with JS | Tutorial site | Local long page | Runs offline |
+| `robot/RobotMouseClickExample` | Robot mouse | Dead page; close() instead of quit(); Enter pressed but never released (the key stayed down for the whole machine and answered other programs' dialogs) | Local edit page; keyRelease; quit() | Runs offline (virtual screen) |
+| `robot/RobotScrollExample` | Robot keys | Tutorial site | Local long page | Runs offline (virtual screen) |
+| `exceptions/* (7 browser classes)` | One exception each | Pages on a personal C: drive or Google; programs crashed on purpose and left browsers open | Local pages; catch and print the expected exception; quit in finally; Selenium 4 names (ElementNotInteractableException) | Run offline |
+| `exceptions/UnreachableBrowserExample` | Unreachable browser | Needed Internet Explorer (retired) | RemoteWebDriver to an unused Grid port: SessionNotCreatedException | Offline, passes |
+| `webelements/AlertExample` | alert, confirm, prompt, page modal | Dead page; no waits | Local page with ids; wait for each dialog; check the result text | Runs offline |
+| `webelements/AutoCompleteExample` | Auto-complete list | Dead page | Local page | Runs offline |
+| `webelements/ButtonExample` | Button position, colour, size | Locators for the old site | Local page with the same ids | Runs offline |
+| `webelements/CheckBoxExample` | Check boxes | Locators for the old site | Local page | Runs offline |
+| `webelements/TextFieldExample` | Text boxes | Dead page; personal email; isEnabled() asked of a label | Local page; example.com address; ask the input | Runs offline |
+| `webelements/SelectDropDownExample` | Select class | Ids from the old site | Local page | Runs offline |
+| `webelements/CustomDropDownExample` | Select and custom drop-downs | Never quit | quit | Live, passes |
+| `webelements/HyperlinkExample` | Links and broken links | Locators for the old site | Local page with a 404 page | Runs offline |
+| `webelements/RadioButtonExample` | Radio buttons | Absolute XPaths | Local page; ids | Runs offline |
+| `webelements/TooltipHoverExample` | Hover tooltip | demoqa rebuilt its tooltip page | Local page with a script-drawn tooltip | Runs offline |
+| `webelements/TooltipTitleAttributeExample` | Tooltip attributes | Blog page; Bootstrap 3 attribute only | Local page; title and data-bs-title | Runs offline |
+| `screenshots/* (5 classes)` | Screenshots | Saved to D:\Java Workplace; demoqa logo XPath gone | screenshots/ relative path; stable elements | Live, passes |
+| `waits/ExplicitWait_* (4 classes)` | Explicit waits | Dead pages; sleep before accept | Local waits page; wait for the alert | Runs offline |
+| `waits/FluentWaitExample` | FluentWait | Travel site blocks bots; anonymous class | Local page; lambda | Runs offline |
+| `waits/FluentWaitFunctionExample` | FluentWait with a Function | Polling 30 s with a 30 s timeout (one check) | Poll every second; local page | Runs offline |
+| `waits/FluentWaitPredicateExample` | FluentWait with a condition | Guava Predicate never used (until(Predicate) removed) | Lambda returning Boolean, actually waited on | Runs offline |
+| `waits/ImplicitWaitExample` | Implicit wait | setScriptTimeout removed (did not compile); 300 s wait; bus site | scriptTimeout; 30 s; local page | Runs offline |
+| `windows/CloseChildWindowsExample` | Close pop-ups | Hard-coded driver path; job site no longer opens pop-ups | Local page opens two pop-ups; wait for them | Runs offline |
+| `windows/SwitchWindowsByIndexExample` | Switch windows | LetCode windows page removed (404) | the-internet windows page; newWindow(TAB) | Live, passes |
 | `support/PracticePages (new)` | Serve local pages | - | JDK HttpServer on loopback, only practice-pages/ and testdata/ | - |
 
 **Other files**
@@ -132,7 +132,7 @@ site and passed in CI on the final run.
 | `Books/`, `Books.zip` | Removed | A commercial book (not redistributable) used only to demo unzipping |
 | `Cookies.data` | Removed, now written to `output/` | Generated file holding tracking cookies |
 | `Extension/.crx` | Removed | Byte-for-byte duplicate of `ChromeExtDictionary.crx` with no name |
-| `ScreenShots/*.png` (5) | Removed, folder kept with `.gitkeep` | 2021 run output |
+| `screenshots/*.png` (5) | Removed, folder kept with `.gitkeep` | 2021 run output |
 | `libraries.txt`, `scripts/*` | New | The no-Maven build |
 | `examples.txt`, `scripts/run-examples.sh` | New | Catalogue and runner for every example |
 | `practice-pages/*` (25), `testdata/*` | New | Replacements for dead or bot-blocking sites |
@@ -170,9 +170,9 @@ or Chrome DevTools `Page.captureScreenshot` with `captureBeyondViewport`) and dr
 
 - **Duplicate code:** each example repeats browser start-up on purpose (one file, one idea). The only shared
   helper is `PracticePages`.
-- **Complexity:** low; the longest examples (`handleDropDown_TestLeaf`, `dynamicTable_TestLeaf`) are linear scripts.
-- **Naming:** many classes do not follow Java's `UpperCamelCase` (`alertExamples`, `radioButtonExampes`) and one
-  package is capitalised (`InterviewQuestions`). They are kept so links, notes and bookmarks to the original
+- **Complexity:** low; the longest examples (`SelectDropDownExample`, `WebTableExample`) are linear scripts.
+- **Naming:** many classes do not follow Java's `UpperCamelCase` (`AlertExample`, `RadioButtonExample`) and one
+  package is capitalised (`interview`). They are kept so links, notes and bookmarks to the original
   lessons still work; renaming is listed under future improvements.
 - **Test quality:** examples that check something now throw `AssertionError` on failure; exception examples assert
   that the expected exception happened.
@@ -195,7 +195,7 @@ or Chrome DevTools `Page.captureScreenshot` with `captureBeyondViewport`) and dr
 | Level | Risk | Mitigation |
 | --- | --- | --- |
 | High | Public practice sites change without notice (several did during this work) | Local pages for the most fragile ones; weekly live-site run shows breakage early |
-| Medium | Third-party `.crx` extensions in `Extension/` (licence and safety unknown) | Examples are manual and documented; consider removing them or linking to the publisher instead |
+| Medium | Third-party `.crx` extensions in `extensions/` (licence and safety unknown) | Examples are manual and documented; consider removing them or linking to the publisher instead |
 | Medium | AShot is unmaintained | Pinned with current commons-io and gson; replacement noted above |
 | Medium | Dependabot cannot update `libraries.txt` | Weekly `library-updates` job and documented upgrade steps |
 | Low | Robot-class examples depend on screen layout and focus | Marked in comments; run on a virtual screen in CI |
@@ -208,7 +208,7 @@ or Chrome DevTools `Page.captureScreenshot` with `captureBeyondViewport`) and dr
 
 **Medium priority**
 - Add Selenium 4 relative locators, Shadow DOM and WebDriver BiDi (console logs, network) examples.
-- Rename classes and the `InterviewQuestions` package to Java conventions, with a note mapping old names.
+- Rename classes and the `interview` package to Java conventions, with a note mapping old names.
 - Replace AShot.
 
 **Nice to have**

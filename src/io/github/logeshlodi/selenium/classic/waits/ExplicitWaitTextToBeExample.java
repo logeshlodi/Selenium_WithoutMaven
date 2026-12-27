@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Explicit wait until an element's text becomes a given value (textToBe), then use what it enabled.
@@ -20,7 +20,7 @@ import support.PracticePages;
  * field after a delay and changes its own text to "Disable".
  * Local copy: practice-pages/theinternet/dynamic_controls.html.
  */
-public class ExplicitWait_textToBe {
+public class ExplicitWaitTextToBeExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();

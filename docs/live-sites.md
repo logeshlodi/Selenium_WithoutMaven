@@ -34,52 +34,52 @@ logins are the demo logins the sites print on their own pages.
 
 | Example | Browser | Live page | Local copy (`practice-pages/`) | Why |
 | --- | --- | --- | --- | --- |
-| `InterviewQuestions.GetGoogleSuggestions` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check in CI): Wikipedia's search suggestions |
-| `InterviewQuestions.HighLight` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check, `btnK` gone): Wikipedia's search button |
-| `InterviewQuestions.SearchResultLinks` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check): Wikipedia's result list |
-| `InterviewQuestions.TextUnderlinedOrNot` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google: the Tamil link in Wikipedia's language list |
-| `InterviewQuestions.UST_AutomationQuestion` | chrome | <https://the-internet.herokuapp.com/windows> | `theinternet/windows.html` | moved from a retailer's corporate site (changed, not a practice site) |
-| `InterviewQuestions.activeElementExamples` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check); box is `name="search"` |
-| `InterviewQuestions.differentWays_GoogleSearch` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check); runs all four ways by default |
-| `InterviewQuestions.inputWithoutSendKeysExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check) |
-| `advanceSeleniumExamples.clipBoardCopyPasteExamples` | chrome | <https://clipboardjs.com/> | `clipboardjs/index.html` | was manual; now runs on the CI virtual screen; waits for the clipboard |
-| `advanceSeleniumExamples.fileDownloadExamples` | chrome | <https://www.selenium.dev/selenium/web/downloads/download.html> | `seleniumdev/download.html` | old page gone: Selenium's own download page |
-| `advanceSeleniumExamples.fileUploadExamples` | chrome | <https://the-internet.herokuapp.com/upload> | `theinternet/upload.html` | old page gone; chooses the file, never presses Upload |
-| `calendarExamples.handleCalendar_usingSendKeys` | chrome | <https://demo.guru99.com/test/> | `guru99/test.html` | the site it was written for, live; types in the browser's date order |
-| `cookiesExamples.ReadCookieDetails` | chrome | <https://www.saucedemo.com/> | `saucedemo/` | local login only before; Sauce Demo keeps its login in a cookie |
-| `cookiesExamples.useStoredCookie` | chrome | <https://www.saucedemo.com/> | `saucedemo/` | Sauce Demo's products page opens with the stored cookie |
-| `desiredCapabilitiesExamples.runInExistingBrowserExamples` | chrome | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | was manual; starts its own Chrome with a debugging port when no port is given |
-| `dragAndDropExamples.Example_moveToElement` | chrome | <https://the-internet.herokuapp.com/hovers> | `theinternet/hovers.html` | store menu gone: hover a picture to show its caption |
-| `dynamicTablesExamples.dynamicTable_TestLeaf` | chrome | <https://the-internet.herokuapp.com/tables> | `theinternet/tables.html` | TestLeaf table gone: the-internet's table #table1 |
-| `javascriptExecutorExamples.scrollDownExamples` | chrome | <http://www.echoecho.com/htmlforms11.htm> | `echoecho/htmlforms11.html` | the tutorial page it was written for, live |
-| `robotClassExamples.RobotMouseEvent` | firefox | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | LeafGround's new input page; clicks where the field really is |
-| `robotClassExamples.scrollDownExamples_usingRobot` | chrome | <http://www.echoecho.com/htmlforms11.htm> | `echoecho/htmlforms11.html` | the tutorial page it was written for, live |
-| `seleniumExceptionsExamples.ElementNotVisibleExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | local HiddenField.html replaced by a hidden element on a live page |
-| `seleniumExceptionsExamples.InvalidElementStateExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | local HiddenField.html replaced by the form's read-only field |
-| `seleniumExceptionsExamples.NoSuchElementExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google |
-| `seleniumExceptionsExamples.NoSuchFrameExceptionExample` | chrome | <https://www.leafground.com/frame.xhtml> | `leafground/frame.html` | LeafGround's new frame page |
-| `seleniumExceptionsExamples.NoSuchSessionExceptionExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google |
-| `seleniumExceptionsExamples.StaleElementReferenceExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google; waits for the new page first |
-| `seleniumExceptionsExamples.UnhandledAlertExample` | chrome | <https://the-internet.herokuapp.com/javascript_alerts> | `theinternet/javascript_alerts.html` | old page gone |
-| `seleniumWebElementExamples.alertExamples` | chrome | <https://the-internet.herokuapp.com/javascript_alerts>, <https://the-internet.herokuapp.com/entry_ad> | `theinternet/javascript_alerts.html`, `theinternet/entry_ad.html` | old page gone; multi-line alert opened with JavaScript |
-| `seleniumWebElementExamples.autoCompletionExamples` | chrome | <https://jqueryui.com/resources/demos/autocomplete/default.html> | `jqueryui/autocomplete-default.html` | old page gone: jQuery UI's own demo; waits for the list |
-| `seleniumWebElementExamples.buttonExamples` | chrome | <https://www.leafground.com/button.xhtml> | `leafground/button.html` | LeafGround's new button page; buttons found from their headings |
-| `seleniumWebElementExamples.checkBoxExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | old page gone (LeafGround's new boxes are not real check boxes) |
-| `seleniumWebElementExamples.editFieldsExamples` | chrome | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | LeafGround's new input page; fields found from their headings |
-| `seleniumWebElementExamples.handleDropDown_TestLeaf` | chrome | <https://www.selenium.dev/selenium/web/web-form.html>, <https://www.selenium.dev/selenium/web/formPage.html> | `seleniumdev/web-form.html`, `seleniumdev/formPage.html` | old page gone (LeafGround's new drop-downs are not `<select>`) |
-| `seleniumWebElementExamples.hyperLinkExamples` | chrome | <https://www.leafground.com/link.xhtml> | `leafground/link.html` | LeafGround's new link page |
-| `seleniumWebElementExamples.radioButtonExampes` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | old page gone (LeafGround's new radios are not real radio buttons) |
-| `seleniumWebElementExamples.tooltipExample_usingActionClass` | chrome | <https://demoqa.com/tool-tips> | `demoqa/tool-tips.html` | the site it was written for, live; hovers again if an advert moves the field |
-| `seleniumWebElementExamples.tooltipExample_usingTitleAttribute` | chrome | <https://jqueryui.com/resources/demos/tooltip/default.html> | `jqueryui/tooltip-default.html` | blog tooltip gone: jQuery UI's own tooltip demo |
-| `waitConceptExamples.ExplicitWait_alertIsPresent` | chrome | <https://letcode.in/waits> | `letcode/waits.html` | LetCode's waits page, live |
-| `waitConceptExamples.ExplicitWait_invisibilityOf` | chrome | <https://the-internet.herokuapp.com/dynamic_controls> | `theinternet/dynamic_controls.html` | LeafGround page gone |
-| `waitConceptExamples.ExplicitWait_presenceOfElementLocated` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/2> | `theinternet/dynamic_loading/2.html` | LeafGround page gone |
-| `waitConceptExamples.ExplicitWait_textToBe` | chrome | <https://the-internet.herokuapp.com/dynamic_controls> | `theinternet/dynamic_controls.html` | LeafGround page gone |
-| `waitConceptExamples.FluentWaitExample` | chrome | <https://the-internet.herokuapp.com/login> | `theinternet/login.html` | travel site blocks automated browsers: the-internet login (tomsmith, printed on the page) |
-| `waitConceptExamples.Fluent_Wait_Function` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | blog timer gone |
-| `waitConceptExamples.Fluent_Wait_Predicate` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | blog timer gone |
-| `waitConceptExamples.ImplicitWait` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/2> | `theinternet/dynamic_loading/2.html` | bus booking site changed |
-| `windowHandlingExamples.windowHandling_LearnAutomation` | chrome | <https://the-internet.herokuapp.com/windows> | `theinternet/windows.html` | job site no longer opens pop-ups: two "Click Here" windows |
+| `interview.SearchSuggestionsExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check in CI): Wikipedia's search suggestions |
+| `interview.HighlightElementExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check, `btnK` gone): Wikipedia's search button |
+| `interview.SearchResultLinksExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check): Wikipedia's result list |
+| `interview.TextUnderlinedExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google: the Tamil link in Wikipedia's language list |
+| `interview.SwitchToNewWindowExample` | chrome | <https://the-internet.herokuapp.com/windows> | `theinternet/windows.html` | moved from a retailer's corporate site (changed, not a practice site) |
+| `interview.ActiveElementExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check); box is `name="search"` |
+| `interview.WaysToPressEnterExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check); runs all four ways by default |
+| `interview.InputWithoutSendKeysExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google (bot check) |
+| `advanced.ClipboardCopyPasteExample` | chrome | <https://clipboardjs.com/> | `clipboardjs/index.html` | was manual; now runs on the CI virtual screen; waits for the clipboard |
+| `advanced.FileDownloadExample` | chrome | <https://www.selenium.dev/selenium/web/downloads/download.html> | `seleniumdev/download.html` | old page gone: Selenium's own download page |
+| `advanced.FileUploadRobotExample` | chrome | <https://the-internet.herokuapp.com/upload> | `theinternet/upload.html` | old page gone; chooses the file, never presses Upload |
+| `calendars.DatePickerSendKeysExample` | chrome | <https://demo.guru99.com/test/> | `guru99/test.html` | the site it was written for, live; types in the browser's date order |
+| `cookies.SaveCookiesExample` | chrome | <https://www.saucedemo.com/> | `saucedemo/` | local login only before; Sauce Demo keeps its login in a cookie |
+| `cookies.UseStoredCookiesExample` | chrome | <https://www.saucedemo.com/> | `saucedemo/` | Sauce Demo's products page opens with the stored cookie |
+| `capabilities.AttachToRunningBrowserExample` | chrome | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | was manual; starts its own Chrome with a debugging port when no port is given |
+| `actions.MoveToElementExample` | chrome | <https://the-internet.herokuapp.com/hovers> | `theinternet/hovers.html` | store menu gone: hover a picture to show its caption |
+| `tables.WebTableExample` | chrome | <https://the-internet.herokuapp.com/tables> | `theinternet/tables.html` | TestLeaf table gone: the-internet's table #table1 |
+| `javascript.ScrollWithJavaScriptExample` | chrome | <http://www.echoecho.com/htmlforms11.htm> | `echoecho/htmlforms11.html` | the tutorial page it was written for, live |
+| `robot.RobotMouseClickExample` | firefox | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | LeafGround's new input page; clicks where the field really is |
+| `robot.RobotScrollExample` | chrome | <http://www.echoecho.com/htmlforms11.htm> | `echoecho/htmlforms11.html` | the tutorial page it was written for, live |
+| `exceptions.ElementNotVisibleExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | local HiddenField.html replaced by a hidden element on a live page |
+| `exceptions.InvalidElementStateExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | local HiddenField.html replaced by the form's read-only field |
+| `exceptions.NoSuchElementExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google |
+| `exceptions.NoSuchFrameExample` | chrome | <https://www.leafground.com/frame.xhtml> | `leafground/frame.html` | LeafGround's new frame page |
+| `exceptions.NoSuchSessionExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google |
+| `exceptions.StaleElementReferenceExample` | chrome | <https://www.wikipedia.org/> | `wikipedia/index.html` | moved from Google; waits for the new page first |
+| `exceptions.UnhandledAlertExample` | chrome | <https://the-internet.herokuapp.com/javascript_alerts> | `theinternet/javascript_alerts.html` | old page gone |
+| `webelements.AlertExample` | chrome | <https://the-internet.herokuapp.com/javascript_alerts>, <https://the-internet.herokuapp.com/entry_ad> | `theinternet/javascript_alerts.html`, `theinternet/entry_ad.html` | old page gone; multi-line alert opened with JavaScript |
+| `webelements.AutoCompleteExample` | chrome | <https://jqueryui.com/resources/demos/autocomplete/default.html> | `jqueryui/autocomplete-default.html` | old page gone: jQuery UI's own demo; waits for the list |
+| `webelements.ButtonExample` | chrome | <https://www.leafground.com/button.xhtml> | `leafground/button.html` | LeafGround's new button page; buttons found from their headings |
+| `webelements.CheckBoxExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | old page gone (LeafGround's new boxes are not real check boxes) |
+| `webelements.TextFieldExample` | chrome | <https://www.leafground.com/input.xhtml> | `leafground/input.html` | LeafGround's new input page; fields found from their headings |
+| `webelements.SelectDropDownExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html>, <https://www.selenium.dev/selenium/web/formPage.html> | `seleniumdev/web-form.html`, `seleniumdev/formPage.html` | old page gone (LeafGround's new drop-downs are not `<select>`) |
+| `webelements.HyperlinkExample` | chrome | <https://www.leafground.com/link.xhtml> | `leafground/link.html` | LeafGround's new link page |
+| `webelements.RadioButtonExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` | old page gone (LeafGround's new radios are not real radio buttons) |
+| `webelements.TooltipHoverExample` | chrome | <https://demoqa.com/tool-tips> | `demoqa/tool-tips.html` | the site it was written for, live; hovers again if an advert moves the field |
+| `webelements.TooltipTitleAttributeExample` | chrome | <https://jqueryui.com/resources/demos/tooltip/default.html> | `jqueryui/tooltip-default.html` | blog tooltip gone: jQuery UI's own tooltip demo |
+| `waits.ExplicitWaitAlertIsPresentExample` | chrome | <https://letcode.in/waits> | `letcode/waits.html` | LetCode's waits page, live |
+| `waits.ExplicitWaitInvisibilityOfExample` | chrome | <https://the-internet.herokuapp.com/dynamic_controls> | `theinternet/dynamic_controls.html` | LeafGround page gone |
+| `waits.ExplicitWaitPresenceOfElementExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/2> | `theinternet/dynamic_loading/2.html` | LeafGround page gone |
+| `waits.ExplicitWaitTextToBeExample` | chrome | <https://the-internet.herokuapp.com/dynamic_controls> | `theinternet/dynamic_controls.html` | LeafGround page gone |
+| `waits.FluentWaitExample` | chrome | <https://the-internet.herokuapp.com/login> | `theinternet/login.html` | travel site blocks automated browsers: the-internet login (tomsmith, printed on the page) |
+| `waits.FluentWaitFunctionExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | blog timer gone |
+| `waits.FluentWaitPredicateExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/1> | `theinternet/dynamic_loading/1.html` | blog timer gone |
+| `waits.ImplicitWaitExample` | chrome | <https://the-internet.herokuapp.com/dynamic_loading/2> | `theinternet/dynamic_loading/2.html` | bus booking site changed |
+| `windows.CloseChildWindowsExample` | chrome | <https://the-internet.herokuapp.com/windows> | `theinternet/windows.html` | job site no longer opens pop-ups: two "Click Here" windows |
 
 ## Already on a live site (31)
 
@@ -87,44 +87,44 @@ These had no local copy and were already checked by the live run; they are uncha
 
 | Example | Browser | Live page |
 | --- | --- | --- |
-| `InterviewQuestions.ItemsPrice` | chrome | <https://letcode.in/table> |
-| `InterviewQuestions.PrintTitle` | chrome | <https://letcode.in/> |
-| `InterviewQuestions.differentWays_Maximize` | chrome | <https://www.leafground.com> |
-| `InterviewQuestions.differentWays_Refresh` | chrome | <https://www.leafground.com> |
-| `advanceSeleniumExamples.handleUntrustedSSL_Chrome` | chrome | <https://expired.badssl.com/> |
-| `advanceSeleniumExamples.handleUntrustedSSL_Edge` | edge | <https://self-signed.badssl.com/> |
-| `advanceSeleniumExamples.handleUntrustedSSL_Firefox` | firefox | <https://self-signed.badssl.com/> |
-| `advanceSeleniumExamples.httpWindowAuthenicationExamples` | chrome | <https://the-internet.herokuapp.com/basic_auth> |
-| `calendarExamples.handleCalendar_clickDatePicker` | chrome | <https://jqueryui.com/datepicker/> |
-| `calendarExamples.handleCalendar_usingList` | firefox | <https://jqueryui.com/datepicker/> |
-| `calendarExamples.handleCalendar_usingXpath` | firefox | <https://jqueryui.com/datepicker/> |
-| `desiredCapabilitiesExamples.chromeIncognitoExamples` | chrome | <https://the-internet.herokuapp.com/> |
-| `desiredCapabilitiesExamples.edgeIncognitoExamples` | edge | <https://the-internet.herokuapp.com/> |
-| `desiredCapabilitiesExamples.firefoxIncognitoExamples` | firefox | <https://the-internet.herokuapp.com/> |
-| `dragAndDropExamples.RightClick` | chrome | <https://the-internet.herokuapp.com/context_menu> |
-| `dragAndDropExamples.draggableExample_dragAndDropBy` | chrome | <https://jqueryui.com/draggable/> |
-| `dragAndDropExamples.droppableExample_clickAndHold` | chrome | <https://jqueryui.com/droppable/> |
-| `dragAndDropExamples.droppableExample_dragAndDrop` | chrome | <https://jqueryui.com/droppable/> |
-| `dragAndDropExamples.selectableExample_keyDown` | chrome | <https://jqueryui.com/selectable/> |
-| `dragAndDropExamples.sortableExample` | chrome | <https://jqueryui.com/sortable/> |
-| `dynamicTablesExamples.dynamicTable_letCode` | chrome | <https://letcode.in/table> |
-| `framesHandlingExamples.handlingIFrames_LetCode` | chrome | <https://letcode.in/frame> |
-| `framesHandlingExamples.handlingIFrames_TestLeaf` | chrome | <https://www.leafground.com/frame.xhtml> |
-| `javascriptExecutorExamples.handleSSLExamples` | chrome | <https://self-signed.badssl.com/> |
-| `seleniumWebElementExamples.handleDropDown_letCode` | chrome | <https://letcode.in/dropdowns>, <https://semantic-ui.com/modules/dropdown.html> |
-| `takesScreenShotExamples.cropParticularElement` | chrome | <https://demoqa.com> |
-| `takesScreenShotExamples.takesEntireScreen_usingAShot` | chrome | <https://demoqa.com/alerts> |
-| `takesScreenShotExamples.takesFullScreenShot` | chrome | <https://demoqa.com/alerts> |
-| `takesScreenShotExamples.takesScreenShotwithAlert_usingRobot` | chrome | <https://demoqa.com/alerts> |
-| `takesScreenShotExamples.takesparticularElementScreenShot` | chrome | <https://demoqa.com> |
-| `windowHandlingExamples.windowHandling_letCode` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
+| `interview.ItemsPriceTotalExample` | chrome | <https://letcode.in/table> |
+| `interview.PrintTitleExample` | chrome | <https://letcode.in/> |
+| `interview.WaysToMaximizeExample` | chrome | <https://www.leafground.com> |
+| `interview.WaysToRefreshExample` | chrome | <https://www.leafground.com> |
+| `advanced.UntrustedCertificateChromeExample` | chrome | <https://expired.badssl.com/> |
+| `advanced.UntrustedCertificateEdgeExample` | edge | <https://self-signed.badssl.com/> |
+| `advanced.UntrustedCertificateFirefoxExample` | firefox | <https://self-signed.badssl.com/> |
+| `advanced.HttpBasicAuthenticationExample` | chrome | <https://the-internet.herokuapp.com/basic_auth> |
+| `calendars.DatePickerClickExample` | chrome | <https://jqueryui.com/datepicker/> |
+| `calendars.DatePickerListExample` | firefox | <https://jqueryui.com/datepicker/> |
+| `calendars.DatePickerXpathExample` | firefox | <https://jqueryui.com/datepicker/> |
+| `capabilities.ChromeIncognitoExample` | chrome | <https://the-internet.herokuapp.com/> |
+| `capabilities.EdgeInPrivateExample` | edge | <https://the-internet.herokuapp.com/> |
+| `capabilities.FirefoxPrivateExample` | firefox | <https://the-internet.herokuapp.com/> |
+| `actions.RightClickExample` | chrome | <https://the-internet.herokuapp.com/context_menu> |
+| `actions.DragAndDropByOffsetExample` | chrome | <https://jqueryui.com/draggable/> |
+| `actions.ClickAndHoldDropExample` | chrome | <https://jqueryui.com/droppable/> |
+| `actions.DragAndDropExample` | chrome | <https://jqueryui.com/droppable/> |
+| `actions.KeyDownMultiSelectExample` | chrome | <https://jqueryui.com/selectable/> |
+| `actions.SortableListExample` | chrome | <https://jqueryui.com/sortable/> |
+| `tables.TableRowCheckboxExample` | chrome | <https://letcode.in/table> |
+| `frames.NestedFramesExample` | chrome | <https://letcode.in/frame> |
+| `frames.FramesByIndexExample` | chrome | <https://www.leafground.com/frame.xhtml> |
+| `javascript.SafariCertificateWarningExample` | chrome | <https://self-signed.badssl.com/> |
+| `webelements.CustomDropDownExample` | chrome | <https://letcode.in/dropdowns>, <https://semantic-ui.com/modules/dropdown.html> |
+| `screenshots.CropElementScreenshotExample` | chrome | <https://demoqa.com> |
+| `screenshots.FullPageAShotExample` | chrome | <https://demoqa.com/alerts> |
+| `screenshots.WindowScreenshotExample` | chrome | <https://demoqa.com/alerts> |
+| `screenshots.AlertScreenshotRobotExample` | chrome | <https://demoqa.com/alerts> |
+| `screenshots.ElementScreenshotExample` | chrome | <https://demoqa.com> |
+| `windows.SwitchWindowsByIndexExample` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
 
 ## Not run by CI (3)
 
 | Example | Why | How to run it |
 | --- | --- | --- |
-| `advanceSeleniumExamples.AutomateWeatherApp` | Google Chrome 137 and newer ignore `--load-extension`, which ChromeDriver uses for `addExtensions()` | point `ChromeOptions.setBinary(...)` at Chrome for Testing or Chromium |
-| `advanceSeleniumExamples.ChromeExtDictionary` | the same, and the extension is Manifest V2, which Chrome no longer runs | an older Chromium, or a Manifest V3 extension of your own |
-| `desiredCapabilitiesExamples.operaIncognitoExamples` | needs Opera, which CI does not have | `./scripts/run.sh desiredCapabilitiesExamples.operaIncognitoExamples "<path to opera>"` |
+| `advanced.WeatherExtensionExample` | Google Chrome 137 and newer ignore `--load-extension`, which ChromeDriver uses for `addExtensions()` | point `ChromeOptions.setBinary(...)` at Chrome for Testing or Chromium |
+| `advanced.DictionaryExtensionExample` | the same, and the extension is Manifest V2, which Chrome no longer runs | an older Chromium, or a Manifest V3 extension of your own |
+| `io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample` | needs Opera, which CI does not have | `./scripts/run.sh io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample "<path to opera>"` |
 
-The two offline examples (`zipFileExamples`, `UnreachableBrowserExample`) need no site.
+The two offline examples (`ZipFileExample`, `UnreachableBrowserExample`) need no site.

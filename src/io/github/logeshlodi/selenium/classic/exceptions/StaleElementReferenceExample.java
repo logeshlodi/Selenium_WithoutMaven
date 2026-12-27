@@ -1,4 +1,4 @@
-package seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import java.time.Duration;
 
@@ -12,8 +12,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * An element found before the page changed is "stale" afterwards.
@@ -38,7 +38,7 @@ public class StaleElementReferenceExample {
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 			wait.until(ExpectedConditions.stalenessOf(searchBox));
 			wait.until(ExpectedConditions.titleContains("Agni"));
-			wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+			wait.until(webDriver -> "complete".equals(((JavascriptExecutor) webDriver).executeScript("return document.readyState")));
 
 			boolean thrown = false;
 			try {

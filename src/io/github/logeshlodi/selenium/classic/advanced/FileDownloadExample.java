@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.File;
 import java.time.Duration;
@@ -11,8 +11,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Downloading files and checking that they arrived.
@@ -24,7 +24,7 @@ import support.PracticePages;
  * - Chrome is told where to save files (output/downloads) instead of reading a personal Downloads folder.
  * - A wait polls for the file instead of a fixed Thread.sleep.
  */
-public class fileDownloadExamples {
+public class FileDownloadExample {
 
 	public static void main(String[] args) {
 		File downloadFolder = new File("output/downloads").getAbsoluteFile();
@@ -55,7 +55,7 @@ public class fileDownloadExamples {
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 			for (String name : expectedFiles) {
 				File file = new File(downloadFolder, name);
-				wait.until(d -> file.isFile() && file.length() > 0);
+				wait.until(webDriver -> file.isFile() && file.length() > 0);
 				System.out.println("File is present: " + file);
 				Check.check(file.isFile() && file.length() > 0, "the download arrived: " + file);
 			}

@@ -1,4 +1,4 @@
-package cookiesExamples;
+package io.github.logeshlodi.selenium.classic.cookies;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -14,11 +14,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
+import io.github.logeshlodi.selenium.support.Check;
 
 /**
- * Reuses the cookies that ReadCookieDetails saved, to open a logged-in page without the login form.
- * When there are no saved cookies yet, or they have expired, it runs ReadCookieDetails first.
+ * Reuses the cookies that SaveCookiesExample saved, to open a logged-in page without the login form.
+ * When there are no saved cookies yet, or they have expired, it runs SaveCookiesExample first.
  *
  * Two bugs from the first version are fixed:
  * - Cookies were added before opening the site. Browsers only accept a cookie for the site you are on,
@@ -30,24 +30,24 @@ import support.Check;
  * stored cookie logged the new browser in. Sauce Demo's cookie lasts 10 minutes.
  * Local copy: practice-pages/saucedemo/.
  */
-public class useStoredCookie {
+public class UseStoredCookiesExample {
 
 	public static void main(String[] args) throws IOException {
 		if (!savedCookiesStillValid()) {
-			System.out.println("No saved cookies that are still valid in " + ReadCookieDetails.COOKIE_FILE
-					+ ". Running ReadCookieDetails first.");
-			ReadCookieDetails.main(args);
+			System.out.println("No saved cookies that are still valid in " + SaveCookiesExample.COOKIE_FILE
+					+ ". Running SaveCookiesExample first.");
+			SaveCookiesExample.main(args);
 		}
 
-		WebDriver driver = new ChromeDriver(ReadCookieDetails.withoutPasswordManager());
+		WebDriver driver = new ChromeDriver(SaveCookiesExample.withoutPasswordManager());
 		try {
 			// 1. Open the site so the browser is on the cookies' domain.
-			driver.get(ReadCookieDetails.shop(""));
+			driver.get(SaveCookiesExample.shop(""));
 
 			// 2. Remove the fresh cookies the site just gave this new browser, then add each saved cookie.
 			//    Otherwise the site sees two session cookies and may read the new, logged-out one.
 			driver.manage().deleteAllCookies();
-			try (BufferedReader reader = new BufferedReader(new FileReader(ReadCookieDetails.COOKIE_FILE))) {
+			try (BufferedReader reader = new BufferedReader(new FileReader(SaveCookiesExample.COOKIE_FILE))) {
 				String line;
 				while ((line = reader.readLine()) != null) {
 					String[] parts = line.split(";", -1);
@@ -58,14 +58,14 @@ public class useStoredCookie {
 					Date expiry = parts[4].equals("null") ? null : new Date(Long.parseLong(parts[4]));
 					boolean isSecure = Boolean.parseBoolean(parts[5]);
 
-					Cookie ck = new Cookie(name, value, domain, path, expiry, isSecure);
-					driver.manage().addCookie(ck);
+					Cookie cookie = new Cookie(name, value, domain, path, expiry, isSecure);
+					driver.manage().addCookie(cookie);
 					System.out.println("Added cookie " + name);
 				}
 			}
 
 			// 3. Open the logged-in page directly.
-			driver.get(ReadCookieDetails.shop("inventory.html"));
+			driver.get(SaveCookiesExample.shop("inventory.html"));
 			String heading = new WebDriverWait(driver, Duration.ofSeconds(15))
 					.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='title']"))).getText();
 			System.out.println("Page heading: " + heading);
@@ -77,12 +77,12 @@ public class useStoredCookie {
 
 	/** True when the file exists and none of its cookies has expired. */
 	private static boolean savedCookiesStillValid() throws IOException {
-		if (!ReadCookieDetails.COOKIE_FILE.isFile()) {
+		if (!SaveCookiesExample.COOKIE_FILE.isFile()) {
 			return false;
 		}
-		long now = System.currentTimeMillis() + 60_000; // a minute to spare
-		return Files.readAllLines(ReadCookieDetails.COOKIE_FILE.toPath()).stream()
+		long nowPlusOneMinute = System.currentTimeMillis() + 60_000; // a minute to spare
+		return Files.readAllLines(SaveCookiesExample.COOKIE_FILE.toPath()).stream()
 				.map(line -> line.split(";", -1)[4])
-				.allMatch(expiry -> expiry.equals("null") || Long.parseLong(expiry) > now);
+				.allMatch(expiry -> expiry.equals("null") || Long.parseLong(expiry) > nowPlusOneMinute);
 	}
 }

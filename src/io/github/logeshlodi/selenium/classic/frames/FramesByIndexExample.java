@@ -1,4 +1,4 @@
-package framesHandlingExamples;
+package io.github.logeshlodi.selenium.classic.frames;
 
 import java.time.Duration;
 import java.util.List;
@@ -12,7 +12,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 
 
-public class handlingIFrames_TestLeaf {
+public class FramesByIndexExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -30,10 +30,10 @@ public class handlingIFrames_TestLeaf {
 		//Switching to single frame
 		driver.switchTo().frame(0); //Switching to first frame using frame(0) if Id or Name is not available lets go with index and it starts from zero
 		
-		WebElement clickCheckboxinFirstFrame = driver.findElement(By.id("Click"));
-		clickCheckboxinFirstFrame.click();
+		WebElement firstFrameButton = driver.findElement(By.id("Click"));
+		firstFrameButton.click();
 		
-		String firstClickText = clickCheckboxinFirstFrame.getText();
+		String firstClickText = firstFrameButton.getText();
 		System.out.println(firstClickText);
 		
 		driver.switchTo().parentFrame(); //Come out from the frame. ParentFrame() moves one step backward not fully
@@ -48,9 +48,9 @@ public class handlingIFrames_TestLeaf {
 		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(By.cssSelector("iframe[src*='page.xhtml']")));
 		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame2"));
 		
-		WebElement clickCheckboxinNestedFrame = driver.findElement(By.tagName("button"));
-		clickCheckboxinNestedFrame.click();
-		String secondClickText = clickCheckboxinNestedFrame.getText();
+		WebElement nestedFrameButton = driver.findElement(By.tagName("button"));
+		nestedFrameButton.click();
+		String secondClickText = nestedFrameButton.getText();
 		System.out.println(secondClickText);
 		
 		driver.switchTo().defaultContent(); //defaultContent() will entirely comes back, if multiple frames we already switched in

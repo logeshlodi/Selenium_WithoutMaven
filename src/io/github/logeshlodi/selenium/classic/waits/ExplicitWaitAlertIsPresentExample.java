@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Explicit wait for an alert that opens a few seconds after a click.
@@ -19,7 +19,7 @@ import support.PracticePages;
  * after a delay, instead of only a local page, and checks the alert the wait returned.
  * Local copy: practice-pages/letcode/waits.html.
  */
-public class ExplicitWait_alertIsPresent {
+public class ExplicitWaitAlertIsPresentExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.

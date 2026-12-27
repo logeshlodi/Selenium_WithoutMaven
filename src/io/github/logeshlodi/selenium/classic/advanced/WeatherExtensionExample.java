@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.File;
 import java.time.Duration;
@@ -20,13 +20,13 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * never loads in the Chrome that CI (and most laptops) have. Chrome for Testing and Chromium still
  * load it: point ChromeOptions.setBinary(...) at one of those to run this lesson.
  */
-public class AutomateWeatherApp {
+public class WeatherExtensionExample {
 
 	public static void main(String[] args) throws InterruptedException {
-		ChromeOptions op = new ChromeOptions();
-		op.addExtensions(new File("Extension/AutomateWeatherApp.crx"));
+		ChromeOptions chromeOptions = new ChromeOptions();
+		chromeOptions.addExtensions(new File("extensions/automate-weather-app.crx"));
 
-		ChromeDriver driver = new ChromeDriver(op);
+		ChromeDriver driver = new ChromeDriver(chromeOptions);
 		driver.get("chrome-extension://ngeokhpbgoadbpdpnplcminbjhdecjeb/popup.html");
 		//		driver.manage().window().setSize(new Dimension(560, 526));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));

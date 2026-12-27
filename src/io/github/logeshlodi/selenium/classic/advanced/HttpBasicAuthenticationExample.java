@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.File;
 
@@ -16,15 +16,15 @@ import org.openqa.selenium.chrome.ChromeOptions;
  *   Way 1 (default): register the credentials with HasAuthentication (Selenium 4, Chromium browsers).
  *   Way 2: put the credentials in the URL. Simple, but some browsers block it and it leaks into logs.
  *   Way 3: a Chrome extension that answers the pop-up. This was the original lesson; current Chrome
- *          releases may refuse unpacked or old extensions, so try it with: ... httpWindowAuthenicationExamples 3
+ *          releases may refuse unpacked or old extensions, so try it with: ... HttpBasicAuthenticationExample 3
  */
-public class httpWindowAuthenicationExamples {
+public class HttpBasicAuthenticationExample {
 
 	public static void main(String[] args) {
 		int way = args.length > 0 ? Integer.parseInt(args[0]) : 1;
 		ChromeOptions options = new ChromeOptions();
 		if (way == 3) {
-			options.addExtensions(new File("Extension/httpWindowAuthenication.crx"));
+			options.addExtensions(new File("extensions/http-window-authentication.crx"));
 		}
 		ChromeDriver driver = new ChromeDriver(options);
 		try {

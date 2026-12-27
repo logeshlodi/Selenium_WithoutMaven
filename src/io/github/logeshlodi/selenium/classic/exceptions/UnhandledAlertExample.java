@@ -1,4 +1,4 @@
-package seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import java.time.Duration;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.UnexpectedAlertBehaviour;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Working with the page while a JavaScript alert is open throws UnhandledAlertException.

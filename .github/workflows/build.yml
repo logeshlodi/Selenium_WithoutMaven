@@ -56,12 +56,12 @@ jobs:
 
       - name: Run the example that needs no browser (Linux)
         if: runner.os != 'Windows'
-        run: ./scripts/run.sh advanceSeleniumExamples.zipFileExamples
+        run: ./scripts/run.sh io.github.logeshlodi.selenium.classic.advanced.ZipFileExample
 
       - name: Run the example that needs no browser (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: ./scripts/run.ps1 advanceSeleniumExamples.zipFileExamples
+        run: ./scripts/run.ps1 io.github.logeshlodi.selenium.classic.advanced.ZipFileExample
 
   examples:
     name: Run examples (local copies of the live pages, Chrome and Firefox)
@@ -111,5 +111,5 @@ jobs:
           name: example-logs-local
           path: |
             output/
-            ScreenShots/
+            screenshots/
           if-no-files-found: ignore

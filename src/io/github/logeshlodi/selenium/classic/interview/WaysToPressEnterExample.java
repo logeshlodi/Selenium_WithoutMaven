@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -14,20 +14,20 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Name different ways to submit a search."
  * With no argument it tries all four ways; pass a number 1 to 4 to try one, for example:
- *   ./scripts/run.sh InterviewQuestions.differentWays_GoogleSearch 4
+ *   ./scripts/run.sh io.github.logeshlodi.selenium.classic.interview.WaysToPressEnterExample 4
  * Way 4 uses the Robot class, which presses a real key: it needs a visible desktop (CI gives it one with Xvfb).
  *
  * Dec 2026: searches the live Wikipedia portal (www.wikipedia.org) instead of a local copy of
  * Google's page (Google shows bot checks to automated browsers). Wikipedia's box is named "search".
  * Each way now checks that the "Theni" article opened. Local copy: practice-pages/wikipedia/.
  */
-public class differentWays_GoogleSearch {
+public class WaysToPressEnterExample {
 
 	public static void main(String[] args) throws AWTException {
 		List<Integer> methods = args.length > 0 ? List.of(Integer.parseInt(args[0])) : List.of(1, 2, 3, 4);

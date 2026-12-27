@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.util.function.Function;
@@ -10,8 +10,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * FluentWait with a Function that returns an element (or null to keep waiting).
@@ -22,7 +22,7 @@ import support.PracticePages;
  * the-internet.herokuapp.com (kept by Sauce Labs for practice): after Start, the hidden
  * "Hello World!" is shown a few seconds later. Local copy: practice-pages/theinternet/dynamic_loading/1.html.
  */
-public class Fluent_Wait_Function {
+public class FluentWaitFunctionExample {
 
 	public static void main(String[] args) {
 		// Start browser
@@ -42,19 +42,19 @@ public class Fluent_Wait_Function {
 			wait.ignoring(NoSuchElementException.class);
 
 			// The Function takes the driver and returns the element when ready, or null to keep waiting.
-			WebElement element = wait.until(new Function<WebDriver, WebElement>() {
+			WebElement shownHello = wait.until(new Function<WebDriver, WebElement>() {
 				@Override
-				public WebElement apply(WebDriver d) {
-					WebElement ele = d.findElement(By.cssSelector("#finish h4"));
+				public WebElement apply(WebDriver webDriver) {
+					WebElement helloText = webDriver.findElement(By.cssSelector("#finish h4"));
 					// getText() is empty while the element is hidden
-					String text = ele.getText();
+					String text = helloText.getText();
 					System.out.println("Value is >>> '" + text + "'");
-					return text.equals("Hello World!") ? ele : null;
+					return text.equals("Hello World!") ? helloText : null;
 				}
 			});
 
-			System.out.println("Final visible status is >>>>> " + element.isDisplayed());
-			Check.check(element.isDisplayed(), "the wait returned the element once it showed 'Hello World!'");
+			System.out.println("Final visible status is >>>>> " + shownHello.isDisplayed());
+			Check.check(shownHello.isDisplayed(), "the wait returned the element once it showed 'Hello World!'");
 		} finally {
 			driver.quit();
 		}

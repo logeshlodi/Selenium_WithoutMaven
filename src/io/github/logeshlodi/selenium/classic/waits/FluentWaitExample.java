@@ -1,4 +1,4 @@
-package waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.util.Map;
@@ -12,8 +12,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * FluentWait: you choose the timeout, how often to check, and which exceptions to ignore while waiting.
@@ -46,14 +46,14 @@ public class FluentWaitExample {
 					.withTimeout(Duration.ofSeconds(30))
 					.pollingEvery(Duration.ofSeconds(1))
 					.ignoring(NoSuchElementException.class);
-			WebElement logout = wait.until(d -> d.findElement(By.xpath("//a[contains(normalize-space(),'Logout')]")));
+			WebElement logout = wait.until(webDriver -> webDriver.findElement(By.xpath("//a[contains(normalize-space(),'Logout')]")));
 			String message = driver.findElement(By.id("flash")).getText();
 			System.out.println("Message : " + message);
 			Check.check(message.contains("You logged into a secure area!"), "the login worked");
 
 			logout.click();
 			// The same fluent wait: the login page loads after the click
-			WebElement loginForm = wait.until(d -> d.findElement(By.id("login")));
+			WebElement loginForm = wait.until(webDriver -> webDriver.findElement(By.id("login")));
 			Check.check(loginForm.isDisplayed(), "Logout went back to the login page");
 		} finally {
 			driver.quit();

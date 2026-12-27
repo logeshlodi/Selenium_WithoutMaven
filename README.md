@@ -37,7 +37,7 @@ you will know what it is doing for you.
 ```bash
 ./scripts/fetch-libs.sh        # downloads the 42 jars in libraries.txt into lib/ and checks each SHA-256
 ./scripts/build.sh             # compiles every example into bin/ with javac
-./scripts/run.sh seleniumWebElementExamples.alertExamples   # runs one example
+./scripts/run.sh io.github.logeshlodi.selenium.classic.webelements.AlertExample   # runs one example
 ./scripts/run-examples.sh live # runs every example on its live practice site, then prints a report
 ```
 
@@ -46,11 +46,11 @@ Windows (PowerShell):
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\fetch-libs.ps1
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
-powershell -ExecutionPolicy Bypass -File scripts\run.ps1 seleniumWebElementExamples.alertExamples
+powershell -ExecutionPolicy Bypass -File scripts\run.ps1 io.github.logeshlodi.selenium.classic.webelements.AlertExample
 ```
 
 Eclipse, IntelliJ IDEA and VS Code setup, CI and a troubleshooting table are in
-[docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+[docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ## How it works without a build tool
 
@@ -71,7 +71,7 @@ src/**/*.java ──────────────────────
 | `scripts/check-updates.sh` | Lists newer Selenium or AShot releases (runs weekly in CI) |
 | `scripts/resolve-libraries.sh` | Maintainers only: regenerates `libraries.txt` after an upgrade |
 | `examples.txt` | Every example, its kind, its browser and whether it has a local copy |
-| `practice-pages/` | Local copies of the live practice pages, served on `http://localhost` by `src/support/PracticePages.java` |
+| `practice-pages/` | Local copies of the live practice pages, served on `http://localhost` by `src/io/github/logeshlodi/selenium/support/PracticePages.java` |
 
 ### Live sites by default, local copies for fast checks
 
@@ -81,7 +81,7 @@ Selenium's own [test pages](https://www.selenium.dev/selenium/web/web-form.html)
 [Wikipedia](https://www.wikipedia.org) (instead of Google, which shows automated browsers a bot check),
 [Sauce Demo](https://www.saucedemo.com), [Guru99](https://demo.guru99.com/test/), [badssl.com](https://badssl.com),
 [echoecho](http://www.echoecho.com/htmlforms11.htm) and [clipboard.js](https://clipboardjs.com).
-[docs/LIVE-SITES.md](docs/LIVE-SITES.md) lists the site of every example.
+[docs/live-sites.md](docs/live-sites.md) lists the site of every example.
 
 46 of them also have a **local copy** of their page in `practice-pages/`, with the same ids and names, served by a
 tiny web server built into the JDK. `JAVA_OPTS=-Dpages=local` opens the copy instead (`PracticePages.page(copy, liveUrl)`
@@ -94,41 +94,43 @@ the live-sites workflow runs every example on its real site on pull requests, ev
 Selenium_WithoutMaven/              repository root, the Eclipse project
   libraries.txt  examples.txt       jar list and example list
   scripts/                          fetch, build, run, run-examples, maintenance
-  src/
-    InterviewQuestions/             "how would you..." questions with working answers
-    seleniumWebElementExamples/     text boxes, buttons, links, check boxes, radios, drop-downs, alerts, tooltips
-    seleniumExceptionsExamples/     the exceptions you will meet, and why
-    waitConceptExamples/            implicit, explicit and fluent waits
-    dragAndDropExamples/            Actions: hover, right-click, drag and drop, multi-select
-    framesHandlingExamples/         iframes and nested iframes
-    windowHandlingExamples/         windows and tabs
-    javascriptExecutorExamples/     scrolling and reading the page with JavaScript
-    dynamicTablesExamples/          web tables
-    calendarExamples/               date pickers
-    advanceSeleniumExamples/        uploads, downloads, zip, certificates, HTTP login, extensions, clipboard
-    takesScreenShotExamples/        page, element, cropped, full-page and alert screenshots
-    cookiesExamples/                save and reuse a login
-    desiredCapabilitiesExamples/    browser options: private mode, attach to a running browser
-    robotClassExamples/             operating-system keyboard and mouse
+  src/io/github/logeshlodi/selenium/ base package (the folders follow the package name)
+    classic/                        the examples, one package per topic, every class ends in Example
+      interview/                    "how would you..." questions with working answers
+      webelements/                  text boxes, buttons, links, check boxes, radios, drop-downs, alerts, tooltips
+      exceptions/                   the exceptions you will meet, and why
+      waits/                        implicit, explicit and fluent waits
+      actions/                      Actions: hover, right-click, drag and drop, multi-select
+      frames/                       iframes and nested iframes
+      windows/                      windows and tabs
+      javascript/                   scrolling and reading the page with JavaScript
+      tables/                       web tables
+      calendars/                    date pickers
+      advanced/                     uploads, downloads, zip, certificates, HTTP login, extensions, clipboard
+      screenshots/                  page, element, cropped, full-page and alert screenshots
+      cookies/                      save and reuse a login
+      capabilities/                 browser options: private mode, attach to a running browser
+      robot/                        operating-system keyboard and mouse
     support/PracticePages.java      live site or local copy, and the local page server
     support/Check.java              check(...) and checkEquals(...): a failed check fails the example
   practice-pages/                   local copies of the live practice pages
   testdata/                         files the examples upload, download and zip
-  Extension/                        third-party Chrome extensions for the extension lessons
+  extensions/                       third-party Chrome extensions for the extension lessons
 docs/                               roadmap, interview prep, enterprise notes, setup, validation report
 ```
 
 ## Running examples
 
-- **One example:** `./scripts/run.sh package.ClassName` (some take an argument, for example
-  `./scripts/run.sh InterviewQuestions.differentWays_GoogleSearch 4`).
+- **One example:** `./scripts/run.sh <full class name>`, for example
+  `./scripts/run.sh io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample` (some take an argument, for example
+  `./scripts/run.sh io.github.logeshlodi.selenium.classic.interview.WaysToPressEnterExample 4`).
 - **Every example on its live site:** `./scripts/run-examples.sh live`.
 - **Everything offline:** `./scripts/run-examples.sh` (the `offline` examples, and the others on their local copies).
-- **One example on its local copy:** `JAVA_OPTS=-Dpages=local ./scripts/run.sh package.ClassName`.
+- **One example on its local copy:** `JAVA_OPTS=-Dpages=local ./scripts/run.sh <full class name>`.
 - **By hand:** the 3 examples marked `manual` in `examples.txt` need something CI cannot give (a browser that still
   loads extensions from ChromeDriver, Opera). Their comments say how to run them.
 
-Output: screenshots in `ScreenShots/`, other files and the example report in `output/` (both ignored by git).
+Output: screenshots in `screenshots/`, other files and the example report in `output/` (both ignored by git).
 
 ## Configuration
 
@@ -153,12 +155,13 @@ There is deliberately little to configure:
 
 ## Learning roadmap and interview preparation
 
-- [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md): the order to work through the examples, in 24 steps.
-- [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md): beginner to advanced questions per topic, enterprise scenarios,
+- [docs/learning-roadmap.md](docs/learning-roadmap.md): the order to work through the examples, in 24 steps.
+- [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions per topic, enterprise scenarios,
   common mistakes and trade-offs, each linked to an example.
-- [docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md): why companies use build tools, frameworks, page objects and
+- [docs/enterprise-notes.md](docs/enterprise-notes.md): why companies use build tools, frameworks, page objects and
   Grid, and when not to.
-- [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): what changed in the 2026 modernization and the validation results.
+- [docs/modernization-report.md](docs/modernization-report.md): what changed in the 2026 modernization and the validation results.
+- [docs/migration-notes.md](docs/migration-notes.md): the December 2026 renames, with every old and new class name.
 
 ## Related repositories
 
@@ -185,4 +188,4 @@ The local copies in `practice-pages/` were written for this repository; they cop
 ## License
 
 The code and the local practice pages are released under the [MIT License](LICENSE).
-The third-party browser extensions in `Extension/` belong to their publishers and are not covered by it.
+The third-party browser extensions in `extensions/` belong to their publishers and are not covered by it.

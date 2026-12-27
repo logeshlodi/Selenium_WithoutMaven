@@ -1,4 +1,4 @@
-package robotClassExamples;
+package io.github.logeshlodi.selenium.classic.robot;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -10,8 +10,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Scrolls with the operating system's Page Down and Page Up keys, pressed by java.awt.Robot.
@@ -21,7 +21,7 @@ import support.PracticePages;
  * instead of only a local long page. The sleeps became Robot's own delay and a wait for
  * window.scrollY, and the program checks that each key scrolled. Local copy: practice-pages/echoecho/.
  */
-public class scrollDownExamples_usingRobot {
+public class RobotScrollExample {
 
 	public static void main(String[] args) throws AWTException {
 		WebDriver driver = new ChromeDriver();
@@ -36,14 +36,14 @@ public class scrollDownExamples_usingRobot {
 			robot.keyPress(KeyEvent.VK_PAGE_DOWN);
 			robot.keyRelease(KeyEvent.VK_PAGE_DOWN);
 			robot.delay(1000);
-			wait.until(d -> scrollY(js) > 0);
+			wait.until(webDriver -> scrollY(js) > 0);
 			System.out.println("After Page Down: " + scrollY(js));
 			Check.check(scrollY(js) > 0, "Page Down scrolled down");
 
 			robot.keyPress(KeyEvent.VK_PAGE_UP);
 			robot.keyRelease(KeyEvent.VK_PAGE_UP);
 			robot.delay(1000);
-			wait.until(d -> scrollY(js) == 0);
+			wait.until(webDriver -> scrollY(js) == 0);
 			System.out.println("After Page Up: " + scrollY(js));
 			Check.check(scrollY(js) == 0, "Page Up scrolled back to the top");
 		} finally {

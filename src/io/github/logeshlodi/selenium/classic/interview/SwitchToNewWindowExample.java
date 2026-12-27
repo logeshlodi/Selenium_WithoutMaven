@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -11,8 +11,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question asked in a company interview: "Click a link that opens a new window,
@@ -24,7 +24,7 @@ import support.PracticePages;
  * heading, closes it and checks that only the first window is left. Local copy:
  * practice-pages/theinternet/windows.html.
  */
-public class UST_AutomationQuestion {
+public class SwitchToNewWindowExample {
 
 	public static void main(String[] args) {
 		// No System.setProperty needed: Selenium Manager (built into Selenium 4.6+) finds or downloads the right driver.
@@ -50,9 +50,9 @@ public class UST_AutomationQuestion {
 
 			// Pick the handle that is not the parent. Relying on list.get(1) works too,
 			// but the order of a Set is not guaranteed, so this is safer.
-			List<String> list = new ArrayList<>(allWindows);
-			list.remove(parentWindow);
-			driver.switchTo().window(list.get(0));
+			List<String> windowList = new ArrayList<>(allWindows);
+			windowList.remove(parentWindow);
+			driver.switchTo().window(windowList.get(0));
 			System.out.println("Current URL: " + driver.getCurrentUrl());
 
 			String heading = driver.findElement(By.tagName("h3")).getText();

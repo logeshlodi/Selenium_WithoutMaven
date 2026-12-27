@@ -19,16 +19,16 @@ git clone https://github.com/logeshlodi/Selenium_WithoutMaven.git
 cd Selenium_WithoutMaven
 ./scripts/fetch-libs.sh      # 1. download the jars into lib/ (checks every SHA-256)
 ./scripts/build.sh           # 2. compile src/ into bin/
-./scripts/run.sh seleniumWebElementExamples.alertExamples   # 3. run one example
+./scripts/run.sh io.github.logeshlodi.selenium.classic.webelements.AlertExample   # 3. run one example
 ./scripts/run-examples.sh    # 4. run every example that needs no internet
 ./scripts/run-examples.sh live   # 5. run the examples that use public practice sites
 ```
 
 Results of `run-examples.sh` are in `output/example-results.md`, with one log per example in `output/example-logs/`.
-Screenshots go to `ScreenShots/`; other files the examples write go to `output/`. Both are ignored by git.
+Screenshots go to `screenshots/`; other files the examples write go to `output/`. Both are ignored by git.
 
 Windows: use the `.ps1` scripts, for example
-`powershell -ExecutionPolicy Bypass -File scripts\run.ps1 seleniumWebElementExamples.alertExamples`.
+`powershell -ExecutionPolicy Bypass -File scripts\run.ps1 io.github.logeshlodi.selenium.classic.webelements.AlertExample`.
 
 ## IDE setup
 

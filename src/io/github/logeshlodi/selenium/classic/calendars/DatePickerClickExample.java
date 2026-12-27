@@ -1,4 +1,4 @@
-package calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -18,7 +18,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
  * and the date (October 2019) was in the past. This uses the official jQuery UI date picker demo,
  * which has the same kind of calendar, and always picks a date about 40 days from today.
  */
-public class handleCalendar_clickDatePicker {
+public class DatePickerClickExample {
 
 	static WebDriver driver;
 
@@ -54,9 +54,9 @@ public class handleCalendar_clickDatePicker {
 			String shown = driver.findElement(By.cssSelector("#ui-datepicker-div .ui-datepicker-title")).getText();
 			if (shown.equals(monthYear)) {
 				List<WebElement> days = driver.findElements(By.xpath("//div[@id='ui-datepicker-div']//td/a"));
-				for (WebElement d : days) {
-					if (d.getText().equals(day)) {
-						d.click();
+				for (WebElement dayCell : days) {
+					if (dayCell.getText().equals(day)) {
+						dayCell.click();
 						return;
 					}
 				}

@@ -1,4 +1,4 @@
-package takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.awt.AWTException;
 import java.awt.Dimension;
@@ -20,7 +20,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 
-public class takesScreenShotwithAlert_usingRobot {
+public class AlertScreenshotRobotExample {
 
 	public static void main(String[] args) throws IOException, AWTException {
 		// TODO Auto-generated method stub
@@ -42,7 +42,7 @@ public class takesScreenShotwithAlert_usingRobot {
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Rectangle rectangle= new Rectangle(screenSize);
 		BufferedImage source = robot.createScreenCapture(rectangle);
-		File destination = new File("ScreenShots/TakesFullScreenshotwithAlert_"+timestamp+extension);
+		File destination = new File("screenshots/TakesFullScreenshotwithAlert_"+timestamp+extension);
 
 		// capture screenshot and store the image		
 		ImageIO.write(source, "png" , destination);		

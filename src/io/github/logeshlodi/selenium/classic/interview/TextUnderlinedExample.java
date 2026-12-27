@@ -1,4 +1,4 @@
-package InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -12,8 +12,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Interview question: "Is this link underlined before and after you hover over it?"
@@ -25,7 +25,7 @@ import support.PracticePages;
  * banner may lie over the link in December; the program hides whatever covers the link, because a
  * banner is not what it tests. It now checks both answers. Local copy: practice-pages/wikipedia/.
  */
-public class TextUnderlinedOrNot {
+public class TextUnderlinedExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -66,7 +66,7 @@ public class TextUnderlinedOrNot {
 			try {
 				// The browser applies the :hover style a moment after the mouse arrives
 				textStyleAfterHovering = new WebDriverWait(driver, Duration.ofSeconds(5))
-						.until(d -> tamil.getCssValue("text-decoration").contains("underline") ? tamil.getCssValue("text-decoration") : null);
+						.until(webDriver -> tamil.getCssValue("text-decoration").contains("underline") ? tamil.getCssValue("text-decoration") : null);
 			} catch (TimeoutException notYet) {
 				textStyleAfterHovering = tamil.getCssValue("text-decoration");
 			}

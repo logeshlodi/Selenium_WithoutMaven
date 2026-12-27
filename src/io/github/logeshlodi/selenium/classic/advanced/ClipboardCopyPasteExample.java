@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
@@ -17,8 +17,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /*
  * Clicks a page's "copy" button, then reads the operating system clipboard with java.awt and opens
@@ -31,7 +31,7 @@ import support.PracticePages;
  * after the click, so the program waits for the clipboard to change instead of reading it at once,
  * and checks that the copied address opened. Local copy: practice-pages/clipboardjs/index.html.
  */
-public class clipBoardCopyPasteExamples {
+public class ClipboardCopyPasteExample {
 
 	public static void main(String[] args) throws UnsupportedFlavorException, IOException {
 		ChromeDriver driver = new ChromeDriver();
@@ -46,16 +46,16 @@ public class clipBoardCopyPasteExamples {
 				new FluentWait<>(clipboard)
 						.withTimeout(Duration.ofSeconds(10))
 						.pollingEvery(Duration.ofMillis(200))
-						.until(c -> {
-							String now = clipboardText(c);
-							return now != null && !now.isBlank() && !now.equals(before);
+						.until(board -> {
+							String clipboardNow = clipboardText(board);
+							return clipboardNow != null && !clipboardNow.isBlank() && !clipboardNow.equals(before);
 						});
 			} catch (TimeoutException e) {
 				System.out.println("The clipboard did not change within 10 seconds");
 			}
-			Object data = clipboard.getData(DataFlavor.stringFlavor);
-			System.out.println("Clipboard holds: " + data);
-			String copied = String.valueOf(data).strip();
+			Object clipboardData = clipboard.getData(DataFlavor.stringFlavor);
+			System.out.println("Clipboard holds: " + clipboardData);
+			String copied = String.valueOf(clipboardData).strip();
 			Check.check(copied.startsWith("http"), "the clipboard holds the address the button copied");
 
 			// Pass the text as an argument instead of building JavaScript from it

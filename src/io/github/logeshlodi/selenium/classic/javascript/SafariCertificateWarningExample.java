@@ -1,4 +1,4 @@
-package javascriptExecutorExamples;
+package io.github.logeshlodi.selenium.classic.javascript;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -11,10 +11,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
  * The first version called CertificateWarningController.visitInsecureWebsiteWithTemporaryBypass(),
  * a script that only existed on Internet Explorer's warning page. Modern browsers do not let page
  * JavaScript skip a certificate warning, so the supported way is the acceptInsecureCerts capability
- * (see advanceSeleniumExamples.handleUntrustedSSL_Chrome). Once the page loads, JavascriptExecutor
+ * (see advanced.UntrustedCertificateChromeExample). Once the page loads, JavascriptExecutor
  * can read it as usual. Live site: badssl.com, which serves broken certificates on purpose.
  */
-public class handleSSLExamples {
+public class SafariCertificateWarningExample {
 
 	public static void main(String[] args) {
 		ChromeOptions options = new ChromeOptions();

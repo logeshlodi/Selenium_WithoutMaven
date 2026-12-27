@@ -5,96 +5,96 @@
 #   live     opens a public practice site (needs internet). This is what you get when you run an example.
 #            The live-sites workflow runs every one of them on pull requests, every week and by hand.
 #   manual   needs something CI cannot give, so CI does not run it (the program's comment says why):
-#              AutomateWeatherApp      Chrome 137+ no longer loads extensions from ChromeDriver (needs Chrome for Testing)
-#              ChromeExtDictionary     the same, and the extension is Manifest V2, which Chrome no longer runs
-#              operaIncognitoExamples  needs Opera installed
+#              WeatherExtensionExample     Chrome 137+ no longer loads extensions from ChromeDriver (needs Chrome for Testing)
+#              DictionaryExtensionExample  the same, and the extension is Manifest V2, which Chrome no longer runs
+#              OperaPrivateExample         needs Opera installed
 #
 # Local copy (column 4): "local-copy" means practice-pages/ has a copy of the example's live page,
 # with the same ids and names. The fast pull-request check (build.yml, ./scripts/run-examples.sh offline local)
 # runs these examples on their local copies (-Dpages=local), so a site that is down does not block a change.
 #
-# class                                                   kind     browser  local copy
-advanceSeleniumExamples.zipFileExamples                   offline  -
-seleniumExceptionsExamples.UnreachableBrowserExample      offline  -
+# class                                                                            kind     browser  local copy
+io.github.logeshlodi.selenium.classic.advanced.ZipFileExample                      offline  -
+io.github.logeshlodi.selenium.classic.exceptions.UnreachableBrowserExample         offline  -
 
-InterviewQuestions.GetGoogleSuggestions                   live     chrome   local-copy
-InterviewQuestions.HighLight                              live     chrome   local-copy
-InterviewQuestions.ItemsPrice                             live     chrome   -
-InterviewQuestions.PrintTitle                             live     chrome   -
-InterviewQuestions.SearchResultLinks                      live     chrome   local-copy
-InterviewQuestions.TextUnderlinedOrNot                    live     chrome   local-copy
-InterviewQuestions.UST_AutomationQuestion                 live     chrome   local-copy
-InterviewQuestions.activeElementExamples                  live     chrome   local-copy
-InterviewQuestions.differentWays_GoogleSearch             live     chrome   local-copy
-InterviewQuestions.differentWays_Maximize                 live     chrome   -
-InterviewQuestions.differentWays_Refresh                  live     chrome   -
-InterviewQuestions.inputWithoutSendKeysExample            live     chrome   local-copy
-advanceSeleniumExamples.clipBoardCopyPasteExamples        live     chrome   local-copy
-advanceSeleniumExamples.fileDownloadExamples              live     chrome   local-copy
-advanceSeleniumExamples.fileUploadExamples                live     chrome   local-copy
-advanceSeleniumExamples.handleUntrustedSSL_Chrome         live     chrome   -
-advanceSeleniumExamples.handleUntrustedSSL_Edge           live     edge     -
-advanceSeleniumExamples.handleUntrustedSSL_Firefox        live     firefox  -
-advanceSeleniumExamples.httpWindowAuthenicationExamples   live     chrome   -
-calendarExamples.handleCalendar_clickDatePicker           live     chrome   -
-calendarExamples.handleCalendar_usingList                 live     firefox  -
-calendarExamples.handleCalendar_usingSendKeys             live     chrome   local-copy
-calendarExamples.handleCalendar_usingXpath                live     firefox  -
-cookiesExamples.ReadCookieDetails                         live     chrome   local-copy
-cookiesExamples.useStoredCookie                           live     chrome   local-copy
-desiredCapabilitiesExamples.chromeIncognitoExamples       live     chrome   -
-desiredCapabilitiesExamples.edgeIncognitoExamples         live     edge     -
-desiredCapabilitiesExamples.firefoxIncognitoExamples      live     firefox  -
-desiredCapabilitiesExamples.runInExistingBrowserExamples  live     chrome   local-copy
-dragAndDropExamples.Example_moveToElement                 live     chrome   local-copy
-dragAndDropExamples.RightClick                            live     chrome   -
-dragAndDropExamples.draggableExample_dragAndDropBy        live     chrome   -
-dragAndDropExamples.droppableExample_clickAndHold         live     chrome   -
-dragAndDropExamples.droppableExample_dragAndDrop          live     chrome   -
-dragAndDropExamples.selectableExample_keyDown             live     chrome   -
-dragAndDropExamples.sortableExample                       live     chrome   -
-dynamicTablesExamples.dynamicTable_TestLeaf               live     chrome   local-copy
-dynamicTablesExamples.dynamicTable_letCode                live     chrome   -
-framesHandlingExamples.handlingIFrames_LetCode            live     chrome   -
-framesHandlingExamples.handlingIFrames_TestLeaf           live     chrome   -
-javascriptExecutorExamples.handleSSLExamples              live     chrome   -
-javascriptExecutorExamples.scrollDownExamples             live     chrome   local-copy
-robotClassExamples.RobotMouseEvent                        live     firefox  local-copy
-robotClassExamples.scrollDownExamples_usingRobot          live     chrome   local-copy
-seleniumExceptionsExamples.ElementNotVisibleExample       live     chrome   local-copy
-seleniumExceptionsExamples.InvalidElementStateExample     live     chrome   local-copy
-seleniumExceptionsExamples.NoSuchElementExample           live     chrome   local-copy
-seleniumExceptionsExamples.NoSuchFrameExceptionExample    live     chrome   local-copy
-seleniumExceptionsExamples.NoSuchSessionExceptionExample  live     chrome   local-copy
-seleniumExceptionsExamples.StaleElementReferenceExample   live     chrome   local-copy
-seleniumExceptionsExamples.UnhandledAlertExample          live     chrome   local-copy
-seleniumWebElementExamples.alertExamples                  live     chrome   local-copy
-seleniumWebElementExamples.autoCompletionExamples         live     chrome   local-copy
-seleniumWebElementExamples.buttonExamples                 live     chrome   local-copy
-seleniumWebElementExamples.checkBoxExample                live     chrome   local-copy
-seleniumWebElementExamples.editFieldsExamples             live     chrome   local-copy
-seleniumWebElementExamples.handleDropDown_TestLeaf        live     chrome   local-copy
-seleniumWebElementExamples.handleDropDown_letCode         live     chrome   -
-seleniumWebElementExamples.hyperLinkExamples              live     chrome   local-copy
-seleniumWebElementExamples.radioButtonExampes             live     chrome   local-copy
-seleniumWebElementExamples.tooltipExample_usingActionClass live     chrome   local-copy
-seleniumWebElementExamples.tooltipExample_usingTitleAttribute live     chrome   local-copy
-takesScreenShotExamples.cropParticularElement             live     chrome   -
-takesScreenShotExamples.takesEntireScreen_usingAShot      live     chrome   -
-takesScreenShotExamples.takesFullScreenShot               live     chrome   -
-takesScreenShotExamples.takesScreenShotwithAlert_usingRobot live     chrome   -
-takesScreenShotExamples.takesparticularElementScreenShot  live     chrome   -
-waitConceptExamples.ExplicitWait_alertIsPresent           live     chrome   local-copy
-waitConceptExamples.ExplicitWait_invisibilityOf           live     chrome   local-copy
-waitConceptExamples.ExplicitWait_presenceOfElementLocated live     chrome   local-copy
-waitConceptExamples.ExplicitWait_textToBe                 live     chrome   local-copy
-waitConceptExamples.FluentWaitExample                     live     chrome   local-copy
-waitConceptExamples.Fluent_Wait_Function                  live     chrome   local-copy
-waitConceptExamples.Fluent_Wait_Predicate                 live     chrome   local-copy
-waitConceptExamples.ImplicitWait                          live     chrome   local-copy
-windowHandlingExamples.windowHandling_LearnAutomation     live     chrome   local-copy
-windowHandlingExamples.windowHandling_letCode             live     chrome   -
+io.github.logeshlodi.selenium.classic.interview.SearchSuggestionsExample           live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.HighlightElementExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.ItemsPriceTotalExample             live     chrome   -
+io.github.logeshlodi.selenium.classic.interview.PrintTitleExample                  live     chrome   -
+io.github.logeshlodi.selenium.classic.interview.SearchResultLinksExample           live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.TextUnderlinedExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.SwitchToNewWindowExample           live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.ActiveElementExample               live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.WaysToPressEnterExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.interview.WaysToMaximizeExample              live     chrome   -
+io.github.logeshlodi.selenium.classic.interview.WaysToRefreshExample               live     chrome   -
+io.github.logeshlodi.selenium.classic.interview.InputWithoutSendKeysExample        live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.ClipboardCopyPasteExample           live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.FileDownloadExample                 live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.FileUploadRobotExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.UntrustedCertificateChromeExample   live     chrome   -
+io.github.logeshlodi.selenium.classic.advanced.UntrustedCertificateEdgeExample     live     edge     -
+io.github.logeshlodi.selenium.classic.advanced.UntrustedCertificateFirefoxExample  live     firefox  -
+io.github.logeshlodi.selenium.classic.advanced.HttpBasicAuthenticationExample      live     chrome   -
+io.github.logeshlodi.selenium.classic.calendars.DatePickerClickExample             live     chrome   -
+io.github.logeshlodi.selenium.classic.calendars.DatePickerListExample              live     firefox  -
+io.github.logeshlodi.selenium.classic.calendars.DatePickerSendKeysExample          live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.calendars.DatePickerXpathExample             live     firefox  -
+io.github.logeshlodi.selenium.classic.cookies.SaveCookiesExample                   live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.cookies.UseStoredCookiesExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.capabilities.ChromeIncognitoExample          live     chrome   -
+io.github.logeshlodi.selenium.classic.capabilities.EdgeInPrivateExample            live     edge     -
+io.github.logeshlodi.selenium.classic.capabilities.FirefoxPrivateExample           live     firefox  -
+io.github.logeshlodi.selenium.classic.capabilities.AttachToRunningBrowserExample   live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.actions.MoveToElementExample                 live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.actions.RightClickExample                    live     chrome   -
+io.github.logeshlodi.selenium.classic.actions.DragAndDropByOffsetExample           live     chrome   -
+io.github.logeshlodi.selenium.classic.actions.ClickAndHoldDropExample              live     chrome   -
+io.github.logeshlodi.selenium.classic.actions.DragAndDropExample                   live     chrome   -
+io.github.logeshlodi.selenium.classic.actions.KeyDownMultiSelectExample            live     chrome   -
+io.github.logeshlodi.selenium.classic.actions.SortableListExample                  live     chrome   -
+io.github.logeshlodi.selenium.classic.tables.WebTableExample                       live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.tables.TableRowCheckboxExample               live     chrome   -
+io.github.logeshlodi.selenium.classic.frames.NestedFramesExample                   live     chrome   -
+io.github.logeshlodi.selenium.classic.frames.FramesByIndexExample                  live     chrome   -
+io.github.logeshlodi.selenium.classic.javascript.SafariCertificateWarningExample   live     chrome   -
+io.github.logeshlodi.selenium.classic.javascript.ScrollWithJavaScriptExample       live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.robot.RobotMouseClickExample                 live     firefox  local-copy
+io.github.logeshlodi.selenium.classic.robot.RobotScrollExample                     live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.ElementNotVisibleExample          live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.InvalidElementStateExample        live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.NoSuchElementExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.NoSuchFrameExample                live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.NoSuchSessionExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.StaleElementReferenceExample      live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.exceptions.UnhandledAlertExample             live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.AlertExample                     live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.AutoCompleteExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.ButtonExample                    live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.CheckBoxExample                  live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.TextFieldExample                 live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.SelectDropDownExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.CustomDropDownExample            live     chrome   -
+io.github.logeshlodi.selenium.classic.webelements.HyperlinkExample                 live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.RadioButtonExample               live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.TooltipHoverExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.TooltipTitleAttributeExample     live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.screenshots.CropElementScreenshotExample     live     chrome   -
+io.github.logeshlodi.selenium.classic.screenshots.FullPageAShotExample             live     chrome   -
+io.github.logeshlodi.selenium.classic.screenshots.WindowScreenshotExample          live     chrome   -
+io.github.logeshlodi.selenium.classic.screenshots.AlertScreenshotRobotExample      live     chrome   -
+io.github.logeshlodi.selenium.classic.screenshots.ElementScreenshotExample         live     chrome   -
+io.github.logeshlodi.selenium.classic.waits.ExplicitWaitAlertIsPresentExample      live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.ExplicitWaitInvisibilityOfExample      live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.ExplicitWaitPresenceOfElementExample   live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.ExplicitWaitTextToBeExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.FluentWaitExample                      live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.FluentWaitFunctionExample              live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.FluentWaitPredicateExample             live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample                    live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.windows.CloseChildWindowsExample             live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.windows.SwitchWindowsByIndexExample          live     chrome   -
 
-advanceSeleniumExamples.AutomateWeatherApp                manual   chrome
-advanceSeleniumExamples.ChromeExtDictionary               manual   chrome
-desiredCapabilitiesExamples.operaIncognitoExamples        manual   opera
+io.github.logeshlodi.selenium.classic.advanced.WeatherExtensionExample             manual   chrome
+io.github.logeshlodi.selenium.classic.advanced.DictionaryExtensionExample          manual   chrome
+io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample             manual   opera

@@ -1,4 +1,4 @@
-package seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -9,8 +9,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
-import support.Check;
-import support.PracticePages;
+import io.github.logeshlodi.selenium.support.Check;
+import io.github.logeshlodi.selenium.support.PracticePages;
 
 /**
  * Drop-downs with the Select class: choose by value, by visible text, by index and by typing,
@@ -22,7 +22,7 @@ import support.PracticePages;
  * drop-down and formPage.html for the multi-select. The program checks each step.
  * Local copies: practice-pages/seleniumdev/web-form.html and formPage.html.
  */
-public class handleDropDown_TestLeaf {
+public class SelectDropDownExample {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
@@ -53,9 +53,9 @@ public class handleDropDown_TestLeaf {
 			Check.checkEquals(4, allOptions.size(), "the drop-down has a prompt and three options");
 
 			// Choose by typing, as a user would with the keyboard
-			WebElement typed = driver.findElement(By.name("my-select"));
-			typed.sendKeys("Two");
-			Check.checkEquals("Two", new Select(typed).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
+			WebElement typedDropDown = driver.findElement(By.name("my-select"));
+			typedDropDown.sendKeys("Two");
+			Check.checkEquals("Two", new Select(typedDropDown).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
 
 			// Multi-select, on the second page
 			driver.get(PracticePages.page("seleniumdev/formPage.html", "https://www.selenium.dev/selenium/web/formPage.html"));

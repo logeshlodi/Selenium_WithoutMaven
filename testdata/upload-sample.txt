@@ -1,2 +1,2 @@
-This file is used by advanceSeleniumExamples.fileUploadExamples.
+This file is used by io.github.logeshlodi.selenium.classic.advanced.FileUploadRobotExample.
 Any small file works; this one is kept in the repo so the example runs on every machine.

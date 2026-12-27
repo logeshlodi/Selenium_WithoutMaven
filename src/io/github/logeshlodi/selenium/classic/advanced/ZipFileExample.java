@@ -1,4 +1,4 @@
-package advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -22,7 +22,7 @@ import org.openqa.selenium.io.Zip;
  * The example now works on a small sample folder that belongs to this project,
  * and writes its results to output/ (ignored by git).
  */
-public class zipFileExamples {
+public class ZipFileExample {
 
 	public static void main(String[] args) throws IOException {
 		File sourceFolder = new File("testdata/zip-sample");
