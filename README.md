@@ -126,8 +126,8 @@ docs/                               roadmap, interview prep, enterprise notes, s
 - **Everything offline:** `./scripts/run-examples.sh` (the `offline` examples, and the others on their local copies).
 - **One example on its local copy:** `JAVA_OPTS=-Dpages=local ./scripts/run.sh package.ClassName`.
 - **Extensions and Opera:** `AutomateWeatherApp` and `ChromeExtDictionary` load the small Manifest V3 extensions in
-  `Extension/` (written for this repository) with Selenium's `installWebExtension`, so they run offline on current
-  Chrome. `operaIncognitoExamples` needs Opera and its operadriver (the program's comment says where to get them;
+  `Extension/` (written for this repository) with Selenium's `installWebExtension`, so they run on current Chrome
+  with no site (the live-sites workflow runs them). `operaIncognitoExamples` needs Opera and its operadriver (the program's comment says where to get them;
   the live-sites workflow installs both). No example is `manual` any more.
 
 Output: screenshots in `ScreenShots/`, other files and the example report in `output/` (both ignored by git).

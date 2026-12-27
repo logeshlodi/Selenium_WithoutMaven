@@ -5,7 +5,7 @@
 - `AutomateWeatherApp` and `ChromeExtDictionary` no longer load third-party `.crx` files (Google Chrome 137+
   ignores `--load-extension`, and the dictionary one was Manifest V2). They install `Extension/weather-panel` and
   `Extension/word-lookup`, two small Manifest V3 extensions written for this repository, with
-  `driver.installWebExtension(path)` over WebDriver BiDi, and check what they show. `examples.txt` kind: `offline`.
+  `driver.installWebExtension(path)` over WebDriver BiDi, and check what they show. `examples.txt` kind: `live`, so `live-sites.yml` runs them.
 - `operaIncognitoExamples` finds Opera and operadriver (argument, `-Dopera.binary`/`-Dopera.driver`, `OPERA_BINARY`/
   `OPERA_DRIVER`, or the usual install folders), sends `w3c: true` so operadriver accepts the session, and checks
   the page opened. `live-sites.yml` installs Opera and the matching operadriver (`.github/scripts/install-opera.sh`).

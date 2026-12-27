@@ -2,11 +2,12 @@
 #
 # Kinds (column 2):
 #   offline  needs no internet: no browser at all, or a browser on files in this repository
-#            (AutomateWeatherApp and ChromeExtDictionary drive the practice extensions in Extension/)
 #   live     opens a public practice site (needs internet). This is what you get when you run an example.
 #            The live-sites workflow runs every one of them on pull requests, every week and by hand.
 #            operaIncognitoExamples needs Opera and operadriver: live-sites.yml installs both first
 #            (.github/scripts/install-opera.sh); on your machine, install Opera (see the program's comment).
+#            AutomateWeatherApp and ChromeExtDictionary install the practice extensions in Extension/ into the
+#            real Chrome a learner has, so they run with the live examples (live-sites.yml) too.
 #   manual   needs something CI cannot give, so CI does not run it. None left (December 2026): the two
 #            extension examples now use the repository's own Manifest V3 extensions, and CI installs Opera.
 #
@@ -16,8 +17,6 @@
 #
 # class                                                   kind     browser  local copy
 advanceSeleniumExamples.zipFileExamples                   offline  -
-advanceSeleniumExamples.AutomateWeatherApp                offline  chrome
-advanceSeleniumExamples.ChromeExtDictionary               offline  chrome
 seleniumExceptionsExamples.UnreachableBrowserExample      offline  -
 
 InterviewQuestions.GetGoogleSuggestions                   live     chrome   local-copy
@@ -32,6 +31,8 @@ InterviewQuestions.differentWays_GoogleSearch             live     chrome   loca
 InterviewQuestions.differentWays_Maximize                 live     chrome   -
 InterviewQuestions.differentWays_Refresh                  live     chrome   -
 InterviewQuestions.inputWithoutSendKeysExample            live     chrome   local-copy
+advanceSeleniumExamples.AutomateWeatherApp                live     chrome   -
+advanceSeleniumExamples.ChromeExtDictionary               live     chrome   -
 advanceSeleniumExamples.clipBoardCopyPasteExamples        live     chrome   local-copy
 advanceSeleniumExamples.fileDownloadExamples              live     chrome   local-copy
 advanceSeleniumExamples.fileUploadExamples                live     chrome   local-copy

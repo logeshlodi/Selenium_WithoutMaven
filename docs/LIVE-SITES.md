@@ -125,8 +125,8 @@ These three were `manual` (not run by CI). They run now:
 
 | Example | Was | Now | In CI |
 | --- | --- | --- | --- |
-| `advanceSeleniumExamples.AutomateWeatherApp` | a third-party `.crx` loaded with `addExtensions()`, which Google Chrome 137+ ignores (it relies on `--load-extension`) | `Extension/weather-panel`, our own Manifest V3 extension, installed with `driver.installWebExtension(path)` over WebDriver BiDi | `offline` in `build.yml` |
-| `advanceSeleniumExamples.ChromeExtDictionary` | the same, and the extension was Manifest V2, which Chrome no longer runs | `Extension/word-lookup` (popup and options page, same element ids), installed the same way | `offline` in `build.yml` |
+| `advanceSeleniumExamples.AutomateWeatherApp` | a third-party `.crx` loaded with `addExtensions()`, which Google Chrome 137+ ignores (it relies on `--load-extension`) | `Extension/weather-panel`, our own Manifest V3 extension, installed with `driver.installWebExtension(path)` over WebDriver BiDi | `live` in `live-sites.yml` (needs no site, but runs in the real Chrome with the live examples) |
+| `advanceSeleniumExamples.ChromeExtDictionary` | the same, and the extension was Manifest V2, which Chrome no longer runs | `Extension/word-lookup` (popup and options page, same element ids), installed the same way | `live` in `live-sites.yml`, the same way |
 | `desiredCapabilitiesExamples.operaIncognitoExamples` | needed Opera, which CI does not have | ChromeDriver with Opera's binary and Opera's operadriver; opens <https://the-internet.herokuapp.com/> | `live` in `live-sites.yml`, which installs Opera from Opera's apt repository and the matching operadriver (`.github/scripts/install-opera.sh`) |
 
-The four offline examples (`zipFileExamples`, `UnreachableBrowserExample` and the two extension examples) need no site.
+The two offline examples (`zipFileExamples`, `UnreachableBrowserExample`) and the two extension examples need no site.
