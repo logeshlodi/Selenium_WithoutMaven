@@ -46,7 +46,7 @@ Docs: [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager
 - *How do you find a parent?* XPath `/parent::select` or `/ancestor::div` (`handleDropDown_TestLeaf`). CSS cannot go up (`:has()` aside).
 
 **Advanced**
-- *Why can `//*[contains(text(),'Voila')]` match the wrong element?* `//*` includes `<script>`; if the text also appears in a script, the first match may be invisible. `practice-pages/waits.html` avoids this on purpose.
+- *Why can `//*[contains(text(),'Voila')]` match the wrong element?* `//*` includes `<script>`; if the text also appears in a script, the first match may be invisible. Prefer `//button[text()='Start']` or a CSS selector on the element itself.
 - *Relative locators?* `RelativeLocator.with(By.tagName("input")).below(label)` finds by layout, useful when the DOM has no good attributes.
 
 **Enterprise scenario:** 30% of failures are locator changes after each release. Agree on `data-testid` attributes with developers and keep locators in page objects.

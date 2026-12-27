@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wikipedia</title>
+</head>
+<body>
+  <!-- Local stand-in for www.wikipedia.org/search-redirect.php: where the portal's form goes when
+       it is sent without its submit event (WebElement.submit() in differentWays_GoogleSearch). -->
+  <script src="articles.js"></script>
+  <script>
+    location.replace(searchUrl(new URLSearchParams(location.search).get("search")));
+  </script>
+</body>
+</html>

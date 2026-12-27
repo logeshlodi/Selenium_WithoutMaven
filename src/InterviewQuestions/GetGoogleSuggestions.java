@@ -10,14 +10,17 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import support.Check;
 import support.PracticePages;
 
 /**
  * Interview question: "Type into a search box and click one of the auto-suggestions."
- *
- * Google shows bot checks to automated browsers, so this uses the local
- * practice-pages/search.html, which has the same name="q" box and a role="listbox" list.
  * An explicit wait replaces Thread.sleep(5000): it waits only as long as needed.
+ *
+ * Dec 2026: runs on the live Wikipedia portal (www.wikipedia.org) instead of only a local copy.
+ * Google, the site of the first version, shows a bot check to automated browsers, so Wikipedia's
+ * search box, which suggests articles while you type, stands in for it. The program now checks
+ * that the suggestion it clicked opened that article. Local copy: practice-pages/wikipedia/.
  */
 public class GetGoogleSuggestions {
 
@@ -26,24 +29,32 @@ public class GetGoogleSuggestions {
 		WebDriver driver = new ChromeDriver();
 		try {
 			driver.manage().window().maximize();
-			driver.get(PracticePages.url("search.html"));
+			driver.get(PracticePages.page("wikipedia/index.html", "https://www.wikipedia.org/"));
 
-			WebElement searchBox = driver.findElement(By.name("q"));
+			WebElement searchBox = driver.findElement(By.name("search"));
 			searchBox.sendKeys("Game of Thrones");
 
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-			List<WebElement> searchSuggestions = wait.until(
-					ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("ul[role='listbox'] li")));
+			List<WebElement> searchSuggestions = wait.until(ExpectedConditions
+					.visibilityOfAllElementsLocatedBy(By.cssSelector(".suggestions-dropdown .suggestion-title")));
+			Check.check(!searchSuggestions.isEmpty(), "the search box shows suggestions while typing");
 
+			String clicked = null;
 			for (WebElement suggestion : searchSuggestions) {
 				String text = suggestion.getText();
 				System.out.println(text);
-				if (text.contains("cast")) {
+				if (text.contains("season")) {
+					clicked = text;
 					suggestion.click();
 					break;
 				}
 			}
+			// Another way: click by position, for example the third suggestion: searchSuggestions.get(2).click();
+			Check.check(clicked != null, "a suggestion contains 'season'");
+
+			wait.until(ExpectedConditions.titleContains(clicked));
 			System.out.println("Page title after picking a suggestion: " + driver.getTitle());
+			Check.check(driver.getTitle().contains(clicked), "clicking the suggestion opened '" + clicked + "'");
 		} finally {
 			driver.quit();
 		}

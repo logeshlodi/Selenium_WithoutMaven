@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Swag Labs</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <!-- Local stand-in for www.saucedemo.com/inventory.html: shown only with the
+       "session-username" cookie, as on the live site. -->
+  <script>
+    if (!document.cookie.split("; ").some(c => c.startsWith("session-username="))) {
+      location.replace("index.html?error=" + encodeURIComponent("Epic sadface: You can only access '/inventory.html' when you are logged in."));
+    }
+  </script>
+  <div class="header_secondary_container"><span class="title" data-test="title">Products</span></div>
+  <div class="inventory_list">
+    <div class="inventory_item"><div class="inventory_item_name">Sauce Labs Backpack</div></div>
+    <div class="inventory_item"><div class="inventory_item_name">Sauce Labs Bike Light</div></div>
+  </div>
+</body>
+</html>

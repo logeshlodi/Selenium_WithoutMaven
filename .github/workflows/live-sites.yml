@@ -1,9 +1,10 @@
 name: Live sites
 
-# Runs the examples that use public practice sites (letcode.in, jqueryui.com, demoqa.com,
-# the-internet.herokuapp.com, badssl.com, leafground.com). These sites change without warning,
-# so this workflow is kept apart from the main build: a red run here usually means a site changed,
-# not that the code broke.
+# Runs every browser example on the public practice site it opens by default (the-internet.herokuapp.com,
+# selenium.dev's test pages, jqueryui.com, letcode.in, leafground.com, demoqa.com, wikipedia.org,
+# saucedemo.com, demo.guru99.com, badssl.com, echoecho.com, clipboardjs.com). These sites change
+# without warning, so this workflow is kept apart from the main build: a red run here usually means
+# a site changed, not that the code broke. Only the "manual" examples in examples.txt are left out.
 on:
   pull_request:
   schedule:
@@ -49,7 +50,7 @@ jobs:
           sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
           sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
 
-      - name: Run the live-site examples (Chrome, Firefox and Edge)
+      - name: Run every example on its live site (Chrome, Firefox and Edge)
         run: ./scripts/run-examples.sh live
 
       - name: Add the results to the run summary

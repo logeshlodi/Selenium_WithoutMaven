@@ -61,9 +61,9 @@ The other files these tools create (`.settings/org.eclipse.m2e.core.prefs`, `.se
 
 ## CI
 
-`.github/workflows/build.yml` compiles on Ubuntu and Windows with Java 21 and 25 and runs every offline and
-local-page example on Chrome and Firefox. `live-sites.yml` runs the public-site examples on pull requests and every
-Monday. `library-updates.yml` checks Maven Central weekly for a newer Selenium or AShot.
+`.github/workflows/build.yml` compiles on Ubuntu and Windows with Java 21 and 25 and runs the offline examples, and
+every other example on its local copy in `practice-pages/`, on Chrome and Firefox. `live-sites.yml` runs every example
+on its live practice site on pull requests, every Monday and by hand (Actions, Live sites, Run workflow). `library-updates.yml` checks Maven Central weekly for a newer Selenium or AShot.
 
 To run the browser examples on your own Linux server, give them a screen:
 

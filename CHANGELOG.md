@@ -1,5 +1,18 @@
 # Changelog
 
+## Every example on its live site (December 2026)
+
+- 46 examples that opened only the hand-made pages in `practice-pages/` (44 `local`, plus
+  `runInExistingBrowserExamples` and `clipBoardCopyPasteExamples`, which were `manual`) now open a live practice
+  site by default: the original site where it still works, otherwise the-internet, Selenium's test pages, jQuery UI
+  demos, LeafGround's new pages, Wikipedia (instead of Google, which shows a bot check) or Sauce Demo.
+  See [docs/LIVE-SITES.md](docs/LIVE-SITES.md).
+- `practice-pages/` now holds copies of those live pages with the same ids and names; `-Dpages=local` opens them.
+  The old generic pages (and `testdata/downloads/`) are gone.
+- `examples.txt`: 77 `live` examples (46 with a `local-copy`), 3 `manual`, 2 `offline`. `run-examples.sh local`
+  runs the local copies; the live-sites workflow runs all 77 on their sites.
+- Each changed example has a "Dec 2026" note and checks what it teaches with the new `support/Check`.
+
 ## Laptop files (December 2026)
 
 - Sorted the `laptop-files` branch (commit 358a4775). Nothing in it was new source. Every one of its 84 deleted

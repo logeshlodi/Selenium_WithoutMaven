@@ -13,7 +13,8 @@ GitHub's private vulnerability reporting for this repository if it is turned on.
 - Every jar is downloaded from Maven Central and checked against the SHA-256 in `libraries.txt`.
 - A weekly workflow lists newer Selenium and AShot releases; Dependabot keeps the GitHub Actions current.
 - The practice page server listens on the loopback address only and serves only `practice-pages/` and `testdata/`.
-- The only logins in the code are made-up practice logins for the local pages.
+- The only logins in the code are the public demo logins that the practice sites print on their own pages
+  (the-internet's tomsmith, Sauce Demo's standard_user, admin/admin for basic authentication).
 
 ## Notes for learners
 

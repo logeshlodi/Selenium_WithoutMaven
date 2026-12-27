@@ -4,8 +4,9 @@ Work through the examples in this order. Each step names the classes to read and
 and where the topic continues. Run any example with `./scripts/run.sh <package.Class>` from the
 `Selenium_WithoutMaven` folder (or right-click > Run As > Java Application in Eclipse).
 
-"Local" examples use the pages in `practice-pages/` and need no internet. "Live" examples use public
-practice sites, which can change; `examples.txt` lists every example with its kind.
+Browser examples open public practice sites, which can change; [LIVE-SITES.md](LIVE-SITES.md) lists the site
+of each one. Most also have a local copy in `practice-pages/` for when you are offline:
+`JAVA_OPTS=-Dpages=local ./scripts/run.sh <package.Class>`. `examples.txt` lists every example with its kind.
 
 | Step | Topic | Examples (package.Class) | What to notice |
 | --- | --- | --- | --- |

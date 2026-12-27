@@ -9,111 +9,85 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
+import support.Check;
 import support.PracticePages;
 
+/**
+ * Drop-downs with the Select class: choose by value, by visible text, by index and by typing,
+ * count the options, and a multi-select (select, deselect, read what is selected).
+ *
+ * Dec 2026: the old practice page is gone, and LeafGround's new drop-downs are drawn by its page
+ * framework (Select does not work on them), so this uses two live pages the Selenium project keeps
+ * for practice: the web form (www.selenium.dev/selenium/web/web-form.html) for the single
+ * drop-down and formPage.html for the multi-select. The program checks each step.
+ * Local copies: practice-pages/seleniumdev/web-form.html and formPage.html.
+ */
 public class handleDropDown_TestLeaf {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		WebDriver driver = new ChromeDriver();
+		try {
+			driver.manage().window().maximize();
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.get(PracticePages.page("seleniumdev/web-form.html", "https://www.selenium.dev/selenium/web/web-form.html"));
+			Select dropDown = new Select(driver.findElement(By.name("my-select")));
 
-		// Maximize browser
-		driver.manage().window().maximize();
+			// By value
+			dropDown.selectByValue("2");
+			Check.checkEquals("Two", dropDown.getFirstSelectedOption().getText(), "selectByValue(\"2\")");
 
-		// Load app
-		// Local practice page (the public practice page it was written for has changed).
-		driver.get(PracticePages.url("dropdown.html"));
+			// By visible text
+			dropDown.selectByVisibleText("Three");
+			Check.checkEquals("Three", dropDown.getFirstSelectedOption().getText(), "selectByVisibleText(\"Three\")");
 
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			// By index: indexes start at zero, so 1 is the second option
+			dropDown.selectByIndex(1);
+			Check.checkEquals("One", dropDown.getFirstSelectedOption().getText(), "selectByIndex(1)");
 
-		// SelectByIndex
-		Select dropDown1 = new Select(driver.findElement(By.id("dropdown1")));
-		dropDown1.selectByIndex(1);
-
-		// SelectByVisibleText
-		Select dropDown2 = new Select(driver.findElement(By.name("dropdown2")));
-		dropDown2.selectByVisibleText("Appium");
-
-		// SelectByValue
-		Select dropDown3 = new Select(driver.findElement(By.id("dropdown3")));
-		dropDown3.selectByValue("4");
-
-		// Get SIze and Print the available options in dropdown list
-		Select dropDown = new Select(driver.findElement(By.className("dropdown")));
-
-		List<WebElement> GetNoOfOptions = dropDown.getOptions();
-		int NoOfDropdownList = GetNoOfOptions.size();
-		System.out.println("No of Dropdown List : " + NoOfDropdownList);
-		{
-			for (WebElement options : GetNoOfOptions) {
-
-				System.out.println("Available Options are :  " + options.getText());
-
+			// Count and print the options
+			List<WebElement> allOptions = dropDown.getOptions();
+			System.out.println("No of Dropdown List : " + allOptions.size());
+			for (WebElement option : allOptions) {
+				System.out.println("Available Options are :  " + option.getText());
 			}
+			Check.checkEquals(4, allOptions.size(), "the drop-down has a prompt and three options");
 
-		}
+			// Choose by typing, as a user would with the keyboard
+			WebElement typed = driver.findElement(By.name("my-select"));
+			typed.sendKeys("Two");
+			Check.checkEquals("Two", new Select(typed).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
 
-		// Select Options using SendKeys
-		WebElement dropDown4 = driver.findElement(By.xpath("//*[contains(text(),'sendKeys')]/parent::select"));
-		dropDown4.sendKeys("UFT");
+			// Multi-select, on the second page
+			driver.get(PracticePages.page("seleniumdev/formPage.html", "https://www.selenium.dev/selenium/web/formPage.html"));
+			Select select = new Select(driver.findElement(By.id("multi")));
+			for (WebElement option : select.getOptions()) {
+				System.out.println("Multi-Select DropDownList Options are : " + option.getText());
+			}
+			// isMultiple(): only a multi-select allows the steps below
+			Check.check(select.isMultiple(), "#multi is a multi-select");
+			Check.checkEquals(List.of("Eggs", "Sausages"), texts(select), "selected when the page opens");
 
-		// Selecting the multi-select element by locating its xpath
-		Select select = new Select(
-				driver.findElement(By.xpath("//*[contains(text(),'Select your programs')]/parent::select")));
-
-		List<WebElement> options = select.getOptions();
-
-		for (WebElement option : options)
-			System.out.println("Multi-Select DropDownList Options are : "+option.getText());
-
-		// Using isMultiple() method to verify if the element is multi-select, if yes go onto next steps else eit
-		if (select.isMultiple()) {
-
-			// Selecting option as 'Selenium'-- ByIndex
-			select.selectByIndex(1);
-
-			// Selecting the option as 'Appium'-- ByValue
-			select.selectByValue("2");
-
-			// Selecting the option by text 'Loadrunner'
-			select.selectByVisibleText("Loadrunner");		
-			
-			//Wrapped Elements
-			WebElement wrappedOption = select.getWrappedElement();
-			System.out.println("Wrapped Option is : "+wrappedOption.getText());
-			
-			WebElement firstSelectedOption = select.getFirstSelectedOption();
-			System.out.println("First Selected Option is : "+firstSelectedOption.getText());
-
-			// Get the list of selected options
-			System.out.println("The selected values in the dropdown options are --------------------------------");			
-
-			List<WebElement> selectedOptions = select.getAllSelectedOptions();
-
-			for (WebElement selectedOption : selectedOptions)
-				System.out.println(selectedOption.getText());
-
-			// Deselect the value "Appium" by Index
-			select.deselectByIndex(2);
-
-			// Deselect the value "Selenium" by visible text
-			select.deselectByVisibleText("Selenium");
-
-			// Validate that both the values are deselected
-			System.out.println("The selected values after deselect in the dropdown options are --------------------------------");
-
-			List<WebElement> selectedOptionsAfterDeselect = select.getAllSelectedOptions();
-
-			for (WebElement selectedOptionAfterDeselect : selectedOptionsAfterDeselect)
-				System.out.println(selectedOptionAfterDeselect.getText());
-
-			// Step#8- Deselect all values
 			select.deselectAll();
+			select.selectByIndex(1); // Ham
+			select.selectByValue("sausages");
+			select.selectByVisibleText("Onion gravy");
+			System.out.println("First Selected Option is : " + select.getFirstSelectedOption().getText());
+			System.out.println("The selected values in the dropdown options are: " + texts(select));
+			Check.checkEquals(List.of("Ham", "Sausages", "Onion gravy"), texts(select), "three options selected");
 
+			select.deselectByIndex(2); // Sausages
+			select.deselectByVisibleText("Ham");
+			System.out.println("The selected values after deselect are: " + texts(select));
+			Check.checkEquals(List.of("Onion gravy"), texts(select), "after deselecting Sausages and Ham");
+
+			select.deselectAll();
+			Check.check(select.getAllSelectedOptions().isEmpty(), "deselectAll() left nothing selected");
+		} finally {
+			driver.quit();
 		}
-		
-		driver.quit();
+	}
 
+	private static List<String> texts(Select select) {
+		return select.getAllSelectedOptions().stream().map(WebElement::getText).toList();
 	}
 }

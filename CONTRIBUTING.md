@@ -14,13 +14,16 @@ Thank you for helping improve this learning repository. Its goal is that every e
   `run-examples.sh` and CI notice.
 - **No secrets.** Never commit real passwords, API keys or personal data. Public demo logins printed on
   practice sites are fine.
-- **Prefer the local practice pages** (`practice-pages/`) when a public site is unreliable.
+- **Open a live practice site by default**, with `PracticePages.page("site/page.html", "https://...")`, and add a
+  local copy of the page in `practice-pages/` with the same ids and names, so the pull-request build can run it offline.
+  When a site breaks or shows a bot check, move to a similar well-known practice site and say why in the class comment.
 
 ## Adding an example
 
 1. Put the class in the package for its topic (see `docs/LEARNING-ROADMAP.md`).
-2. Add a line for it in `examples.txt` with its kind (`offline`, `local`, `live` or `manual`) and browser.
-3. Run `./scripts/build.sh` (no warnings allowed) and `./scripts/run-examples.sh` (and `live` if it uses a public site).
+2. Add a line for it in `examples.txt` with its kind (`offline`, `live` or `manual`), its browser and, when it has
+   one, `local-copy`.
+3. Run `./scripts/build.sh` (no warnings allowed), `./scripts/run-examples.sh live` and `./scripts/run-examples.sh`.
 4. Open a pull request; CI compiles on Ubuntu and Windows and runs the examples.
 
 ## Updating libraries
