@@ -14,7 +14,7 @@ you will know what it is doing for you.
 
 ## Learning objectives
 
-- Drive Chrome, Edge and Firefox with Selenium 4, with no manual driver downloads (Selenium Manager).
+- Drive Chrome, Edge, Firefox and Opera with Selenium 4, with no manual driver downloads (Selenium Manager).
 - Locate and use every common kind of element, including drop-downs, tables, frames, windows and alerts.
 - Wait correctly (implicit, explicit, fluent) instead of sleeping.
 - Recognise the common Selenium exceptions and their fixes.
@@ -115,7 +115,7 @@ learn-selenium-java-no-maven/              repository root, the Eclipse project
     support/Check.java              check(...) and checkEquals(...): a failed check fails the example
   practice-pages/                   local copies of the live practice pages
   testdata/                         files the examples upload, download and zip
-  extensions/                       third-party Chrome extensions for the extension lessons
+  extensions/                       practice Chrome extensions (ours: weather-panel/, word-lookup/; old third-party .crx files)
 docs/                               roadmap, interview prep, enterprise notes, setup, validation report
 ```
 
@@ -127,8 +127,11 @@ docs/                               roadmap, interview prep, enterprise notes, s
 - **Every example on its live site:** `./scripts/run-examples.sh live`.
 - **Everything offline:** `./scripts/run-examples.sh` (the `offline` examples, and the others on their local copies).
 - **One example on its local copy:** `JAVA_OPTS=-Dpages=local ./scripts/run.sh <full class name>`.
-- **By hand:** the 3 examples marked `manual` in `examples.txt` need something CI cannot give (a browser that still
-  loads extensions from ChromeDriver, Opera). Their comments say how to run them.
+- **Extensions and Opera:** `WeatherExtensionExample` and `DictionaryExtensionExample` load the small Manifest V3
+  extensions in `extensions/` (written for this repository) with Selenium's `installWebExtension`, so they run on
+  current Chrome with no site (the live-sites workflow runs them). `OperaPrivateExample` needs Opera and its
+  operadriver (the program's comment says where to get them; the live-sites workflow installs both). No example is
+  `manual` any more.
 
 Output: screenshots in `screenshots/`, other files and the example report in `output/` (both ignored by git).
 

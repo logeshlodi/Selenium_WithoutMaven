@@ -119,12 +119,14 @@ These had no local copy and were already checked by the live run; they are uncha
 | `screenshots.ElementScreenshotExample` | chrome | <https://demoqa.com> |
 | `windows.SwitchWindowsByIndexExample` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
 
-## Not run by CI (3)
+## Extensions and Opera (December 2026)
 
-| Example | Why | How to run it |
-| --- | --- | --- |
-| `advanced.WeatherExtensionExample` | Google Chrome 137 and newer ignore `--load-extension`, which ChromeDriver uses for `addExtensions()` | point `ChromeOptions.setBinary(...)` at Chrome for Testing or Chromium |
-| `advanced.DictionaryExtensionExample` | the same, and the extension is Manifest V2, which Chrome no longer runs | an older Chromium, or a Manifest V3 extension of your own |
-| `io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample` | needs Opera, which CI does not have | `./scripts/run.sh io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample "<path to opera>"` |
+These three were `manual` (not run by CI). They run now:
 
-The two offline examples (`ZipFileExample`, `UnreachableBrowserExample`) need no site.
+| Example | Was | Now | In CI |
+| --- | --- | --- | --- |
+| `advanced.WeatherExtensionExample` | a third-party `.crx` loaded with `addExtensions()`, which Google Chrome 137+ ignores (it relies on `--load-extension`) | `extensions/weather-panel`, our own Manifest V3 extension, installed with `driver.installWebExtension(path)` over WebDriver BiDi | `live` in `live-sites.yml` (needs no site, but runs in the real Chrome with the live examples) |
+| `advanced.DictionaryExtensionExample` | the same, and the extension was Manifest V2, which Chrome no longer runs | `extensions/word-lookup` (popup and options page, same element ids), installed the same way | `live` in `live-sites.yml`, the same way |
+| `capabilities.OperaPrivateExample` | needed Opera, which CI does not have | ChromeDriver with Opera's binary and Opera's operadriver; opens <https://the-internet.herokuapp.com/> | `live` in `live-sites.yml`, which installs Opera from Opera's apt repository and the matching operadriver (`.github/scripts/install-opera.sh`) |
+
+The two offline examples (`ZipFileExample`, `UnreachableBrowserExample`) and the two extension examples need no site.

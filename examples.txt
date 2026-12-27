@@ -1,13 +1,15 @@
 # Every example and how it is checked. scripts/run-examples.sh reads this file.
 #
 # Kinds (column 2):
-#   offline  needs no browser at all
+#   offline  needs no internet: no browser at all, or a browser on files in this repository
 #   live     opens a public practice site (needs internet). This is what you get when you run an example.
 #            The live-sites workflow runs every one of them on pull requests, every week and by hand.
-#   manual   needs something CI cannot give, so CI does not run it (the program's comment says why):
-#              WeatherExtensionExample     Chrome 137+ no longer loads extensions from ChromeDriver (needs Chrome for Testing)
-#              DictionaryExtensionExample  the same, and the extension is Manifest V2, which Chrome no longer runs
-#              OperaPrivateExample         needs Opera installed
+#            OperaPrivateExample needs Opera and operadriver: live-sites.yml installs both first
+#            (.github/scripts/install-opera.sh); on your machine, install Opera (see the program's comment).
+#            WeatherExtensionExample and DictionaryExtensionExample install the practice extensions in extensions/ into the
+#            real Chrome a learner has, so they run with the live examples (live-sites.yml) too.
+#   manual   needs something CI cannot give, so CI does not run it. None left (December 2026): the two
+#            extension examples now use the repository's own Manifest V3 extensions, and CI installs Opera.
 #
 # Local copy (column 4): "local-copy" means practice-pages/ has a copy of the example's live page,
 # with the same ids and names. The fast pull-request check (build.yml, ./scripts/run-examples.sh offline local)
@@ -29,6 +31,8 @@ io.github.logeshlodi.selenium.classic.interview.WaysToPressEnterExample         
 io.github.logeshlodi.selenium.classic.interview.WaysToMaximizeExample              live     chrome   -
 io.github.logeshlodi.selenium.classic.interview.WaysToRefreshExample               live     chrome   -
 io.github.logeshlodi.selenium.classic.interview.InputWithoutSendKeysExample        live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.WeatherExtensionExample             live     chrome   -
+io.github.logeshlodi.selenium.classic.advanced.DictionaryExtensionExample          live     chrome   -
 io.github.logeshlodi.selenium.classic.advanced.ClipboardCopyPasteExample           live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.advanced.FileDownloadExample                 live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.advanced.FileUploadRobotExample              live     chrome   local-copy
@@ -45,6 +49,7 @@ io.github.logeshlodi.selenium.classic.cookies.UseStoredCookiesExample           
 io.github.logeshlodi.selenium.classic.capabilities.ChromeIncognitoExample          live     chrome   -
 io.github.logeshlodi.selenium.classic.capabilities.EdgeInPrivateExample            live     edge     -
 io.github.logeshlodi.selenium.classic.capabilities.FirefoxPrivateExample           live     firefox  -
+io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample             live     opera    -
 io.github.logeshlodi.selenium.classic.capabilities.AttachToRunningBrowserExample   live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.actions.MoveToElementExample                 live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.actions.RightClickExample                    live     chrome   -
@@ -94,7 +99,3 @@ io.github.logeshlodi.selenium.classic.waits.FluentWaitPredicateExample          
 io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample                    live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.windows.CloseChildWindowsExample             live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.windows.SwitchWindowsByIndexExample          live     chrome   -
-
-io.github.logeshlodi.selenium.classic.advanced.WeatherExtensionExample             manual   chrome
-io.github.logeshlodi.selenium.classic.advanced.DictionaryExtensionExample          manual   chrome
-io.github.logeshlodi.selenium.classic.capabilities.OperaPrivateExample             manual   opera
