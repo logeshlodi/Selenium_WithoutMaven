@@ -1,5 +1,17 @@
 # Changelog
 
+## Extensions and Opera run too (December 2026)
+
+- `AutomateWeatherApp` and `ChromeExtDictionary` no longer load third-party `.crx` files (Google Chrome 137+
+  ignores `--load-extension`, and the dictionary one was Manifest V2). They install `Extension/weather-panel` and
+  `Extension/word-lookup`, two small Manifest V3 extensions written for this repository, with
+  `driver.installWebExtension(path)` over WebDriver BiDi, and check what they show. `examples.txt` kind: `offline`.
+- `operaIncognitoExamples` finds Opera and operadriver (argument, `-Dopera.binary`/`-Dopera.driver`, `OPERA_BINARY`/
+  `OPERA_DRIVER`, or the usual install folders), sends `w3c: true` so operadriver accepts the session, and checks
+  the page opened. `live-sites.yml` installs Opera and the matching operadriver (`.github/scripts/install-opera.sh`).
+- No example is `manual` any more. The old `.crx` files in `Extension/` are no longer used by any example
+  (`httpWindowAuthenication.crx` only by way 3 of `httpWindowAuthenicationExamples`).
+
 ## Every example on its live site (December 2026)
 
 - 46 examples that opened only the hand-made pages in `practice-pages/` (44 `local`, plus

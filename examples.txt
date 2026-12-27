@@ -1,13 +1,14 @@
 # Every example and how it is checked. scripts/run-examples.sh reads this file.
 #
 # Kinds (column 2):
-#   offline  needs no browser at all
+#   offline  needs no internet: no browser at all, or a browser on files in this repository
+#            (AutomateWeatherApp and ChromeExtDictionary drive the practice extensions in Extension/)
 #   live     opens a public practice site (needs internet). This is what you get when you run an example.
 #            The live-sites workflow runs every one of them on pull requests, every week and by hand.
-#   manual   needs something CI cannot give, so CI does not run it (the program's comment says why):
-#              AutomateWeatherApp      Chrome 137+ no longer loads extensions from ChromeDriver (needs Chrome for Testing)
-#              ChromeExtDictionary     the same, and the extension is Manifest V2, which Chrome no longer runs
-#              operaIncognitoExamples  needs Opera installed
+#            operaIncognitoExamples needs Opera and operadriver: live-sites.yml installs both first
+#            (.github/scripts/install-opera.sh); on your machine, install Opera (see the program's comment).
+#   manual   needs something CI cannot give, so CI does not run it. None left (December 2026): the two
+#            extension examples now use the repository's own Manifest V3 extensions, and CI installs Opera.
 #
 # Local copy (column 4): "local-copy" means practice-pages/ has a copy of the example's live page,
 # with the same ids and names. The fast pull-request check (build.yml, ./scripts/run-examples.sh offline local)
@@ -15,6 +16,8 @@
 #
 # class                                                   kind     browser  local copy
 advanceSeleniumExamples.zipFileExamples                   offline  -
+advanceSeleniumExamples.AutomateWeatherApp                offline  chrome
+advanceSeleniumExamples.ChromeExtDictionary               offline  chrome
 seleniumExceptionsExamples.UnreachableBrowserExample      offline  -
 
 InterviewQuestions.GetGoogleSuggestions                   live     chrome   local-copy
@@ -45,6 +48,7 @@ cookiesExamples.useStoredCookie                           live     chrome   loca
 desiredCapabilitiesExamples.chromeIncognitoExamples       live     chrome   -
 desiredCapabilitiesExamples.edgeIncognitoExamples         live     edge     -
 desiredCapabilitiesExamples.firefoxIncognitoExamples      live     firefox  -
+desiredCapabilitiesExamples.operaIncognitoExamples        live     opera    -
 desiredCapabilitiesExamples.runInExistingBrowserExamples  live     chrome   local-copy
 dragAndDropExamples.Example_moveToElement                 live     chrome   local-copy
 dragAndDropExamples.RightClick                            live     chrome   -
@@ -94,7 +98,3 @@ waitConceptExamples.Fluent_Wait_Predicate                 live     chrome   loca
 waitConceptExamples.ImplicitWait                          live     chrome   local-copy
 windowHandlingExamples.windowHandling_LearnAutomation     live     chrome   local-copy
 windowHandlingExamples.windowHandling_letCode             live     chrome   -
-
-advanceSeleniumExamples.AutomateWeatherApp                manual   chrome
-advanceSeleniumExamples.ChromeExtDictionary               manual   chrome
-desiredCapabilitiesExamples.operaIncognitoExamples        manual   opera

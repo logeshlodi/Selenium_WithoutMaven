@@ -4,7 +4,7 @@ name: Live sites
 # selenium.dev's test pages, jqueryui.com, letcode.in, leafground.com, demoqa.com, wikipedia.org,
 # saucedemo.com, demo.guru99.com, badssl.com, echoecho.com, clipboardjs.com). These sites change
 # without warning, so this workflow is kept apart from the main build: a red run here usually means
-# a site changed, not that the code broke. Only the "manual" examples in examples.txt are left out.
+# a site changed, not that the code broke. Every "live" example in examples.txt runs (no "manual" ones are left).
 on:
   pull_request:
   schedule:
@@ -50,7 +50,15 @@ jobs:
           sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
           sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
 
-      - name: Run every example on its live site (Chrome, Firefox and Edge)
+      # operaIncognitoExamples drives Opera, which the runner does not have: install Opera from Opera's
+      # apt repository and the operadriver made for that version. The script sets OPERA_BINARY and
+      # OPERA_DRIVER, which the example reads.
+      - name: Install Opera and its operadriver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/install-opera.sh
+
+      - name: Run every example on its live site (Chrome, Firefox, Edge and Opera)
         run: ./scripts/run-examples.sh live
 
       - name: Add the results to the run summary

@@ -119,12 +119,14 @@ These had no local copy and were already checked by the live run; they are uncha
 | `takesScreenShotExamples.takesparticularElementScreenShot` | chrome | <https://demoqa.com> |
 | `windowHandlingExamples.windowHandling_letCode` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
 
-## Not run by CI (3)
+## Extensions and Opera (December 2026)
 
-| Example | Why | How to run it |
-| --- | --- | --- |
-| `advanceSeleniumExamples.AutomateWeatherApp` | Google Chrome 137 and newer ignore `--load-extension`, which ChromeDriver uses for `addExtensions()` | point `ChromeOptions.setBinary(...)` at Chrome for Testing or Chromium |
-| `advanceSeleniumExamples.ChromeExtDictionary` | the same, and the extension is Manifest V2, which Chrome no longer runs | an older Chromium, or a Manifest V3 extension of your own |
-| `desiredCapabilitiesExamples.operaIncognitoExamples` | needs Opera, which CI does not have | `./scripts/run.sh desiredCapabilitiesExamples.operaIncognitoExamples "<path to opera>"` |
+These three were `manual` (not run by CI). They run now:
 
-The two offline examples (`zipFileExamples`, `UnreachableBrowserExample`) need no site.
+| Example | Was | Now | In CI |
+| --- | --- | --- | --- |
+| `advanceSeleniumExamples.AutomateWeatherApp` | a third-party `.crx` loaded with `addExtensions()`, which Google Chrome 137+ ignores (it relies on `--load-extension`) | `Extension/weather-panel`, our own Manifest V3 extension, installed with `driver.installWebExtension(path)` over WebDriver BiDi | `offline` in `build.yml` |
+| `advanceSeleniumExamples.ChromeExtDictionary` | the same, and the extension was Manifest V2, which Chrome no longer runs | `Extension/word-lookup` (popup and options page, same element ids), installed the same way | `offline` in `build.yml` |
+| `desiredCapabilitiesExamples.operaIncognitoExamples` | needed Opera, which CI does not have | ChromeDriver with Opera's binary and Opera's operadriver; opens <https://the-internet.herokuapp.com/> | `live` in `live-sites.yml`, which installs Opera from Opera's apt repository and the matching operadriver (`.github/scripts/install-opera.sh`) |
+
+The four offline examples (`zipFileExamples`, `UnreachableBrowserExample` and the two extension examples) need no site.
