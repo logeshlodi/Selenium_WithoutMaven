@@ -44,7 +44,7 @@ run_one() {
     result="FAIL (exit $code)"; failed=$((failed + 1))
   fi
   echo "| \`$class\` | $kind | $browser | $result | $seconds |" >>"$results"
-  printf '%-60s %-8s %s (%ss)\n' "$class" "$kind" "$result" "$seconds"
+  printf '%-80s %-8s %s (%ss)\n' "$class" "$kind" "$result" "$seconds"
   if [[ $code -ne 0 ]]; then
     echo "----- last lines of $log -----"
     # Skip stack-trace lines so the message itself shows.

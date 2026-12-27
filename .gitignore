@@ -4,8 +4,8 @@
 /bin/
 # Files the examples create when they run.
 /output/
-/ScreenShots/*
-!/ScreenShots/.gitkeep
+/screenshots/*
+!/screenshots/.gitkeep
 /Cookies.data
 *.part
 

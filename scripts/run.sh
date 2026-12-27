@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs one example by its full class name, for example:
-#   ./scripts/run.sh waitConceptExamples.ExplicitWait_alertIsPresent
+#   ./scripts/run.sh io.github.logeshlodi.selenium.classic.waits.ExplicitWaitAlertIsPresentExample
 # Extra JVM options go in JAVA_OPTS, for example JAVA_OPTS="-Dheadless=true".
 set -euo pipefail
 cd "$(dirname "$0")/.."

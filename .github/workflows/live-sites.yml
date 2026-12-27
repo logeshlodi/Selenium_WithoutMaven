@@ -64,5 +64,5 @@ jobs:
           name: example-logs-live
           path: |
             output/
-            ScreenShots/
+            screenshots/
           if-no-files-found: ignore

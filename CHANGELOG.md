@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repositories (nothing an example does has
+  changed; CI runs the same examples):
+  - every example is under the base package `io.github.logeshlodi.selenium`, in
+    `src/io/github/logeshlodi/selenium/classic/<topic>/`, with the same package and class names as the
+    classic programs in `Selenium_Maven`; `support/` is `io.github.logeshlodi.selenium.support`;
+  - packages are short lowercase topics (`waitConceptExamples` is `waits`, `seleniumWebElementExamples` is
+    `webelements`, ...), and classes are PascalCase names ending in `Example` (`ExplicitWait_alertIsPresent`
+    is `ExplicitWaitAlertIsPresentExample`; `UST_AutomationQuestion`, named after a company, is
+    `SwitchToNewWindowExample`);
+  - unclear variable names (`ele`, `ck`, `list`, `s`, lambda `d`...) say what they hold;
+  - `Extension/` is `extensions/` (with kebab-case `.crx` names), `ScreenShots/` is `screenshots/`, and the
+    docs are lowercase kebab-case;
+  - `examples.txt`, the scripts' examples and the workflows use the full class names.
+  Every old and new name: `docs/migration-notes.md`.
+
 ## Every example on its live site (December 2026)
 
 - 46 examples that opened only the hand-made pages in `practice-pages/` (44 `local`, plus
