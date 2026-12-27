@@ -19,6 +19,6 @@ GitHub's private vulnerability reporting for this repository if it is turned on.
 ## Notes for learners
 
 - `acceptInsecureCerts(true)` (see `handleUntrustedSSL_*`) is for test environments only.
-- Only load browser extensions you trust; the `.crx` files in `Extension/` are third-party and kept for the
+- Only load browser extensions you trust; the `.crx` files in `extensions/` are third-party and kept for the
   extension lessons only.
 - Never put real passwords or tokens in test code; read them from environment variables or a secret store.

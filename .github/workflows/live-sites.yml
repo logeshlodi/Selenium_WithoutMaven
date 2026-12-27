@@ -50,7 +50,7 @@ jobs:
           sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
           sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
 
-      # operaIncognitoExamples drives Opera, which the runner does not have: install Opera from Opera's
+      # OperaPrivateExample drives Opera, which the runner does not have: install Opera from Opera's
       # apt repository and the operadriver made for that version. The script sets OPERA_BINARY and
       # OPERA_DRIVER, which the example reads.
       - name: Install Opera and its operadriver
@@ -72,5 +72,5 @@ jobs:
           name: example-logs-live
           path: |
             output/
-            ScreenShots/
+            screenshots/
           if-no-files-found: ignore

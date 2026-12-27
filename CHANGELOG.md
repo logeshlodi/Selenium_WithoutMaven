@@ -1,16 +1,35 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repositories (nothing an example does has
+  changed; CI runs the same examples):
+  - every example is under the base package `io.github.logeshlodi.selenium`, in
+    `src/io/github/logeshlodi/selenium/classic/<topic>/`, with the same package and class names as the
+    classic programs in `Selenium_Maven`; `support/` is `io.github.logeshlodi.selenium.support`;
+  - packages are short lowercase topics (`waitConceptExamples` is `waits`, `seleniumWebElementExamples` is
+    `webelements`, ...), and classes are PascalCase names ending in `Example` (`ExplicitWait_alertIsPresent`
+    is `ExplicitWaitAlertIsPresentExample`; `UST_AutomationQuestion`, named after a company, is
+    `SwitchToNewWindowExample`);
+  - unclear variable names (`ele`, `ck`, `list`, `s`, lambda `d`...) say what they hold;
+  - `Extension/` is `extensions/` (with kebab-case `.crx` names), `ScreenShots/` is `screenshots/`, and the
+    docs are lowercase kebab-case;
+  - `examples.txt`, the scripts' examples and the workflows use the full class names.
+  Every old and new name: `docs/migration-notes.md`.
+
 ## Extensions and Opera run too (December 2026)
 
-- `AutomateWeatherApp` and `ChromeExtDictionary` no longer load third-party `.crx` files (Google Chrome 137+
-  ignores `--load-extension`, and the dictionary one was Manifest V2). They install `Extension/weather-panel` and
-  `Extension/word-lookup`, two small Manifest V3 extensions written for this repository, with
+- `WeatherExtensionExample` and `DictionaryExtensionExample` (were `AutomateWeatherApp` and `ChromeExtDictionary`) no longer load third-party `.crx` files (Google Chrome 137+
+  ignores `--load-extension`, and the dictionary one was Manifest V2). They install `extensions/weather-panel` and
+  `extensions/word-lookup`, two small Manifest V3 extensions written for this repository, with
   `driver.installWebExtension(path)` over WebDriver BiDi, and check what they show. `examples.txt` kind: `live`, so `live-sites.yml` runs them.
-- `operaIncognitoExamples` finds Opera and operadriver (argument, `-Dopera.binary`/`-Dopera.driver`, `OPERA_BINARY`/
+- `OperaPrivateExample` finds Opera and operadriver (argument, `-Dopera.binary`/`-Dopera.driver`, `OPERA_BINARY`/
   `OPERA_DRIVER`, or the usual install folders), sends `w3c: true` so operadriver accepts the session, and checks
   the page opened. `live-sites.yml` installs Opera and the matching operadriver (`.github/scripts/install-opera.sh`).
-- No example is `manual` any more. The old `.crx` files in `Extension/` are no longer used by any example
-  (`httpWindowAuthenication.crx` only by way 3 of `httpWindowAuthenicationExamples`).
+- No example is `manual` any more. The old `.crx` files in `extensions/` are no longer used by any example
+  (`http-window-authentication.crx` only by way 3 of `HttpBasicAuthenticationExample`).
+- `SearchSuggestionsExample` waits for Wikipedia's page to load, waits 20 seconds for the suggestions and types
+  again once if none show; `UntrustedCertificateEdgeExample` sets a 30-second page-load timeout and tries once more.
 
 ## Every example on its live site (December 2026)
 
