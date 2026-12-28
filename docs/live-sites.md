@@ -110,7 +110,7 @@ These had no local copy and were already checked by the live run; they are uncha
 | `tables.TableRowCheckboxExample` | chrome | <https://letcode.in/table> |
 | `frames.NestedFramesExample` | chrome | <https://letcode.in/frame> |
 | `frames.FramesByIndexExample` | chrome | <https://www.leafground.com/frame.xhtml> |
-| `javascript.SafariCertificateWarningExample` | chrome | <https://self-signed.badssl.com/> |
+| `javascript.SafariCertificateWarningExample` | chrome (and Safari on macOS) | <https://self-signed.badssl.com/> (Safari: <https://revoked.badssl.com>) |
 | `webelements.CustomDropDownExample` | chrome | <https://letcode.in/dropdowns>, <https://semantic-ui.com/modules/dropdown.html> |
 | `screenshots.CropElementScreenshotExample` | chrome | <https://demoqa.com> |
 | `screenshots.FullPageAShotExample` | chrome | <https://demoqa.com/alerts> |
@@ -118,6 +118,13 @@ These had no local copy and were already checked by the live run; they are uncha
 | `screenshots.AlertScreenshotRobotExample` | chrome | <https://demoqa.com/alerts> |
 | `screenshots.ElementScreenshotExample` | chrome | <https://demoqa.com> |
 | `windows.SwitchWindowsByIndexExample` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
+
+## Restored from the old version (December 2026)
+
+| Example | Browser | Live page |
+| --- | --- | --- |
+| `screenshots.TimestampedScreenshotExample` | chrome | <https://www.lambdatest.com/selenium-playground/> (local copy: `practice-pages/lambdatest/`) |
+| `calendars.FlightSearchDatePickerExample` | chrome | none: SpiceJet's old form is gone, so it is "offline" and always opens `practice-pages/spicejet/flight-search.html` |
 
 ## Extensions and Opera (December 2026)
 

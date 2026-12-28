@@ -20,6 +20,24 @@ example does has changed: the same steps, pages, locators and checks, and CI run
 - **Eclipse / IntelliJ / VS Code:** the source folder is still `src`; refresh the project (Eclipse: F5) so the IDE
   sees the new package folders.
 
+## Restored from the old version (December 2026)
+
+Every first-version example (`Selenium_WithoutMaven/src` before the modernization, and the
+`laptop-files` branch) was compared, step by step, with what is on `main` and with the same program in
+learn-selenium-java. These had been lost and are back:
+
+| Old item | What was missing | Now |
+| --- | --- | --- |
+| `calendarExamples.handleCalendar_clickDatePicker` | the flight search around the date picker: type From and To, press "Find Flights" with JavaScript, check that `availabilityTable0` shows | `calendars.FlightSearchDatePickerExample`, on `practice-pages/spicejet/flight-search.html` (the laptop's ids); `offline` in `examples.txt`, so every pull request runs it |
+| `javascriptExecutorExamples.handleSSLExamples` | the script call `CertificateWarningController.visitInsecureWebsiteWithTemporaryBypass()` | way 1 of `javascript.SafariCertificateWarningExample`, on Safari (macOS only; skipped elsewhere); way 2, acceptInsecureCerts on Chrome, is unchanged |
+| `desiredCapabilitiesExamples.runInExistingBrowserExamples` | after attaching: read the typed text, clear a field, ask whether a field is enabled | the same steps at the end of `capabilities.AttachToRunningBrowserExample` |
+| `seleniumWebElementExamples.handleDropDown_TestLeaf` | `select.getWrappedElement()` | printed and checked in `webelements.SelectDropDownExample` |
+| `practiceSelenium.SeleniumScreenShot` (Selenium_Maven laptop copy; learn-selenium-java has it) | a time-stamped screenshot with `FileHandler.copy`, missing from this mirror | `screenshots.TimestampedScreenshotExample` (live LambdaTest playground, local copy in `practice-pages/lambdatest/`) |
+
+Not restored, on purpose: the book PDF and `Books.zip` (a third-party book), `Cookies.data` and the 2021
+screenshots (run output), `bin/*.class` (compiled output), and the Eclipse files that only changed the JDK
+version. The `.crx` files were already kept in `extensions/`.
+
 ## Old and new names
 
 | Old package and class | Package and class now (`io.github.logeshlodi.selenium.classic`) |
@@ -41,7 +59,7 @@ example does has changed: the same steps, pages, locators and checks, and CI run
 | `advanceSeleniumExamples.handleUntrustedSSL_Firefox` | `advanced.UntrustedCertificateFirefoxExample` |
 | `advanceSeleniumExamples.AutomateWeatherApp` | `advanced.WeatherExtensionExample` |
 | `advanceSeleniumExamples.zipFileExamples` | `advanced.ZipFileExample` |
-| `calendarExamples.handleCalendar_clickDatePicker` | `calendars.DatePickerClickExample` |
+| `calendarExamples.handleCalendar_clickDatePicker` | `calendars.DatePickerClickExample` (the picker) and `calendars.FlightSearchDatePickerExample` (the whole flight-search flow, restored) |
 | `calendarExamples.handleCalendar_usingList` | `calendars.DatePickerListExample` |
 | `calendarExamples.handleCalendar_usingSendKeys` | `calendars.DatePickerSendKeysExample` |
 | `calendarExamples.handleCalendar_usingXpath` | `calendars.DatePickerXpathExample` |

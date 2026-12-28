@@ -71,6 +71,10 @@ public class SelectDropDownExample {
 			select.selectByIndex(1); // Ham
 			select.selectByValue("sausages");
 			select.selectByVisibleText("Onion gravy");
+			// getWrappedElement() gives back the <select> element itself (from the first version)
+			WebElement wrappedElement = select.getWrappedElement();
+			System.out.println("Wrapped element : <" + wrappedElement.getTagName() + "> with " + wrappedElement.findElements(By.tagName("option")).size() + " options");
+			Check.checkEquals("select", wrappedElement.getTagName(), "getWrappedElement() is the <select> element");
 			System.out.println("First Selected Option is : " + select.getFirstSelectedOption().getText());
 			System.out.println("The selected values in the dropdown options are: " + texts(select));
 			Check.checkEquals(List.of("Ham", "Sausages", "Onion gravy"), texts(select), "three options selected");

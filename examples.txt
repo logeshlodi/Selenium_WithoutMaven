@@ -18,6 +18,7 @@
 # class                                                                            kind     browser  local copy
 io.github.logeshlodi.selenium.classic.advanced.ZipFileExample                      offline  -
 io.github.logeshlodi.selenium.classic.exceptions.UnreachableBrowserExample         offline  -
+io.github.logeshlodi.selenium.classic.calendars.FlightSearchDatePickerExample      offline  chrome   -
 
 io.github.logeshlodi.selenium.classic.interview.SearchSuggestionsExample           live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.interview.HighlightElementExample            live     chrome   local-copy
@@ -85,6 +86,7 @@ io.github.logeshlodi.selenium.classic.webelements.RadioButtonExample            
 io.github.logeshlodi.selenium.classic.webelements.TooltipHoverExample              live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.webelements.TooltipTitleAttributeExample     live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.screenshots.CropElementScreenshotExample     live     chrome   -
+io.github.logeshlodi.selenium.classic.screenshots.TimestampedScreenshotExample     live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.screenshots.FullPageAShotExample             live     chrome   -
 io.github.logeshlodi.selenium.classic.screenshots.WindowScreenshotExample          live     chrome   -
 io.github.logeshlodi.selenium.classic.screenshots.AlertScreenshotRobotExample      live     chrome   -

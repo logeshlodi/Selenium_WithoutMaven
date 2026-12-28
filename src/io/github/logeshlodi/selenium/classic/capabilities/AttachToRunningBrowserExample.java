@@ -77,6 +77,17 @@ public class AttachToRunningBrowserExample {
 			appendText.sendKeys(" India" + Keys.TAB);
 			Check.check(String.valueOf(appendText.getDomProperty("value")).endsWith(" India"), "the attached driver typed into the page");
 
+			// The rest of the first version's steps, on the same page (restored from the old version, December 2026)
+			WebElement retrieveTextField = driver.findElement(fieldAfter("Retrieve the typed text"));
+			System.out.println("Get the Text in Textbox : " + retrieveTextField.getDomProperty("value"));
+
+			WebElement clearTextField = driver.findElement(fieldAfter("Clear the typed text"));
+			clearTextField.clear();
+			Check.checkEquals("", clearTextField.getDomProperty("value"), "the attached driver cleared the field");
+
+			WebElement disabledTextField = driver.findElement(fieldAfter("Verify if text box is disabled"));
+			System.out.println("Text Disable is : " + disabledTextField.isEnabled());
+
 			if (running != null) {
 				String seenByFirst = running.findElement(fieldAfter("Type email and Tab")).getDomProperty("value");
 				Check.checkEquals("learner@example.com", seenByFirst,
