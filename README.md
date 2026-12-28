@@ -5,7 +5,7 @@
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-007396)
 
-A learning repository of **82 small, runnable Selenium WebDriver examples** in plain Java, from the first
+A learning repository of **84 small, runnable Selenium WebDriver examples** in plain Java, from the first
 browser launch to cookies, frames, waits, screenshots and interview questions.
 
 It deliberately uses **no Maven and no Gradle**. You see what a build tool normally hides: which jars Selenium

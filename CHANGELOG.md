@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Restored from the old version (December 2026 audit of the first-version examples and the `laptop-files`
+  branch against `main`; details in `docs/migration-notes.md`):
+  - `calendars.FlightSearchDatePickerExample`: the whole flight-search flow of `handleCalendar_clickDatePicker`
+    (From, To, date, "Find Flights" with JavaScript, the flights table), on `practice-pages/spicejet/flight-search.html`;
+  - `javascript.SafariCertificateWarningExample`: way 1 again, Safari's own
+    `CertificateWarningController.visitInsecureWebsiteWithTemporaryBypass()` (macOS only); the Chrome way stays;
+  - `capabilities.AttachToRunningBrowserExample`: the read, clear and enabled steps after attaching;
+  - `webelements.SelectDropDownExample`: `getWrappedElement()`;
+  - `screenshots.TimestampedScreenshotExample`, which learn-selenium-java had and this mirror did not.
+  84 examples now (`examples.txt`).
 - Renamed to the naming convention shared by all the learning repositories (nothing an example does has
   changed; CI runs the same examples):
   - every example is under the base package `io.github.logeshlodi.selenium`, in
