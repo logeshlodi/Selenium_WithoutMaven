@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Every common control now has an example (December 2026 coverage audit, aligned with learn-selenium-java's
+  classic programs): `webelements.TextAreaExample`, `SliderExample`, `ReactSelectExample`,
+  `shadowdom.ShadowRootExample`, `tables.PaginatedTableExample` (DataTables' demo), `SortableTableExample`,
+  `actions.DoubleClickExample`, `KeyPressesExample`, `javascript.InfiniteScrollExample`,
+  `waits.DisappearingElementsExample`, `advanced.WebStorageExample`, `BrokenLinksImagesExample`,
+  `GeolocationExample` and `NotificationsExample`, each on a live practice site with a local copy in
+  `practice-pages/`. `PracticePages` answers `theinternet/status_codes/<code>`. 98 examples now (`examples.txt`).
 - Restored from the old version (December 2026 audit of the first-version examples and the `laptop-files`
   branch against `main`; details in `docs/migration-notes.md`):
   - `calendars.FlightSearchDatePickerExample`: the whole flight-search flow of `handleCalendar_clickDatePicker`

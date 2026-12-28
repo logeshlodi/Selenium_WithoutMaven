@@ -119,6 +119,34 @@ These had no local copy and were already checked by the live run; they are uncha
 | `screenshots.ElementScreenshotExample` | chrome | <https://demoqa.com> |
 | `windows.SwitchWindowsByIndexExample` | chrome | <https://the-internet.herokuapp.com/windows>, <https://the-internet.herokuapp.com/> |
 
+## Added for every common control (December 2026, 14)
+
+A check of the 84 examples against the controls a tester meets found 14 with no example. Each now has
+one, the same program as in learn-selenium-java's classic package (where the tested version is topic 26),
+opening a live practice site by default, with a local copy for the pull-request build:
+
+| Example | Browser | Live page | Local copy (`practice-pages/`) | What it shows |
+| --- | --- | --- | --- | --- |
+| `webelements.TextAreaExample` | chrome | <https://www.selenium.dev/selenium/web/web-form.html> | `seleniumdev/web-form.html` (got the text area) | several lines, `value` versus `getText()`, empty it two ways |
+| `webelements.SliderExample` | chrome | <https://the-internet.herokuapp.com/horizontal_slider> | `theinternet/horizontal_slider.html` | arrow keys, a drag, JavaScript plus the `change` event |
+| `webelements.ReactSelectExample` | chrome | <https://demoqa.com/select-menu> | `demoqa/select-menu.html` | a react-select drop-down, single and multiple; remove a chip |
+| `shadowdom.ShadowRootExample` | chrome | <https://www.selenium.dev/selenium/web/shadowRootPage.html>, <https://the-internet.herokuapp.com/shadowdom> | `seleniumdev/shadowRootPage.html`, `theinternet/shadowdom.html` | `getShadowRoot()`, a page-level search that finds nothing, a slot's text |
+| `tables.PaginatedTableExample` | chrome | <https://datatables.net/examples/core/basic_init/zero_configuration.html> | `datatables/zero_configuration.html` | every page with Next, the total, sort, search, page size |
+| `tables.SortableTableExample` | chrome | <https://the-internet.herokuapp.com/tables> | `theinternet/tables.html` (got sorting) | sort A to Z and back; money as numbers |
+| `actions.DoubleClickExample` | chrome | <https://www.selenium.dev/selenium/web/mouse_interaction.html> | `seleniumdev/mouse_interaction.html` | double-click, right-click, hover, drag and drop |
+| `actions.KeyPressesExample` | chrome | <https://the-internet.herokuapp.com/key_presses> | `theinternet/key_presses.html` | special keys, `Keys.chord`, Shift held |
+| `javascript.InfiniteScrollExample` | chrome | <https://the-internet.herokuapp.com/infinite_scroll> | `theinternet/infinite_scroll.html` | scroll to the end and wait for more, JavaScript and the wheel |
+| `waits.DisappearingElementsExample` | chrome | <https://the-internet.herokuapp.com/disappearing_elements> | `theinternet/disappearing_elements.html` | `findElements(...).isEmpty()` for an item that comes and goes |
+| `advanced.WebStorageExample` | chrome | <https://the-internet.herokuapp.com/login> | `theinternet/login.html` | local and session storage, a reload, a new tab |
+| `advanced.BrokenLinksImagesExample` | chrome | <https://the-internet.herokuapp.com/broken_images>, <https://the-internet.herokuapp.com/status_codes> | `theinternet/broken_images.html`, `status_codes.html` | `naturalWidth` 0, link status codes with `HttpClient` |
+| `advanced.GeolocationExample` | chrome | <https://the-internet.herokuapp.com/geolocation> | `theinternet/geolocation.html` | a made-up location through `executeCdpCommand` |
+| `advanced.NotificationsExample` | chrome | <https://the-internet.herokuapp.com/login> | `theinternet/login.html` | notifications allowed or blocked with a Chrome preference |
+
+The local page server (`support/PracticePages`) now answers `theinternet/status_codes/<code>` with that
+status code, like the live page. Already covered before, so no new example: alerts, confirm and prompt,
+frames with a form, windows and tabs, drag and drop, hover, right-click, tooltips, a modal window, date
+pickers, upload and download, HTTP Basic login, cookies, screenshots and dynamic loading.
+
 ## Restored from the old version (December 2026)
 
 | Example | Browser | Live page |

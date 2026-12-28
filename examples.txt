@@ -101,3 +101,19 @@ io.github.logeshlodi.selenium.classic.waits.FluentWaitPredicateExample          
 io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample                    live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.windows.CloseChildWindowsExample             live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.windows.SwitchWindowsByIndexExample          live     chrome   -
+
+# Added in December 2026 for the common controls no example covered (see docs/live-sites.md)
+io.github.logeshlodi.selenium.classic.webelements.TextAreaExample                  live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.SliderExample                    live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.webelements.ReactSelectExample               live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.shadowdom.ShadowRootExample                  live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.tables.PaginatedTableExample                 live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.tables.SortableTableExample                  live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.actions.DoubleClickExample                   live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.actions.KeyPressesExample                    live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.javascript.InfiniteScrollExample             live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.waits.DisappearingElementsExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.WebStorageExample                   live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.BrokenLinksImagesExample            live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.GeolocationExample                  live     chrome   local-copy
+io.github.logeshlodi.selenium.classic.advanced.NotificationsExample                live     chrome   local-copy
