@@ -5,7 +5,7 @@
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-007396)
 
-A learning repository of **84 small, runnable Selenium WebDriver examples** in plain Java, from the first
+A learning repository of **98 small, runnable Selenium WebDriver examples** in plain Java, from the first
 browser launch to cookies, frames, waits, screenshots and interview questions.
 
 It deliberately uses **no Maven and no Gradle**. You see what a build tool normally hides: which jars Selenium
@@ -80,10 +80,11 @@ Selenium's own [test pages](https://www.selenium.dev/selenium/web/web-form.html)
 [LetCode](https://letcode.in), [Leafground](https://www.leafground.com), [DEMOQA](https://demoqa.com),
 [Wikipedia](https://www.wikipedia.org) (instead of Google, which shows automated browsers a bot check),
 [Sauce Demo](https://www.saucedemo.com), [Guru99](https://demo.guru99.com/test/), [badssl.com](https://badssl.com),
-[echoecho](http://www.echoecho.com/htmlforms11.htm) and [clipboard.js](https://clipboardjs.com).
+[echoecho](http://www.echoecho.com/htmlforms11.htm), [clipboard.js](https://clipboardjs.com) and the
+[DataTables demo](https://datatables.net/examples/core/basic_init/zero_configuration.html) (a table in pages).
 [docs/live-sites.md](docs/live-sites.md) lists the site of every example.
 
-46 of them also have a **local copy** of their page in `practice-pages/`, with the same ids and names, served by a
+61 of them also have a **local copy** of their page in `practice-pages/`, with the same ids and names, served by a
 tiny web server built into the JDK. `JAVA_OPTS=-Dpages=local` opens the copy instead (`PracticePages.page(copy, liveUrl)`
 decides). The pull-request build runs those on their copies, so a practice site that is down does not block a change;
 the live-sites workflow runs every example on its real site on pull requests, every week and by hand.
@@ -97,16 +98,18 @@ learn-selenium-java-no-maven/              repository root, the Eclipse project
   src/io/github/logeshlodi/selenium/ base package (the folders follow the package name)
     classic/                        the examples, one package per topic, every class ends in Example
       interview/                    "how would you..." questions with working answers
-      webelements/                  text boxes, buttons, links, check boxes, radios, drop-downs, alerts, tooltips
+      webelements/                  text boxes, text areas, buttons, links, check boxes, radios, drop-downs (also React), sliders, alerts, tooltips
       exceptions/                   the exceptions you will meet, and why
       waits/                        implicit, explicit and fluent waits
       actions/                      Actions: hover, right-click, drag and drop, multi-select
       frames/                       iframes and nested iframes
       windows/                      windows and tabs
-      javascript/                   scrolling and reading the page with JavaScript
+      javascript/                   scrolling (also infinite scroll) and reading the page with JavaScript
+      shadowdom/                    Shadow DOM: shadow roots and slots
       tables/                       web tables
       calendars/                    date pickers
-      advanced/                     uploads, downloads, zip, certificates, HTTP login, extensions, clipboard
+      advanced/                     uploads, downloads, zip, certificates, HTTP login, extensions, clipboard, web storage,
+                                    broken links and images, location, notifications
       screenshots/                  page, element, cropped, full-page and alert screenshots
       cookies/                      save and reuse a login
       capabilities/                 browser options: private mode, attach to a running browser
@@ -173,7 +176,7 @@ There is deliberately little to configure:
 
 ## Future enhancements
 
-- Relative locators and Shadow DOM examples (Selenium 4 features not yet covered).
+- Relative locators (a Selenium 4 feature not yet covered; Shadow DOM is in `shadowdom.ShadowRootExample`).
 - WebDriver BiDi examples: console logs, network interception.
 - A Selenium Grid example with Docker.
 - Retire AShot once a maintained full-page screenshot option works in every browser.

@@ -103,7 +103,25 @@ public final class PracticePages {
 
 	private static void handle(HttpExchange exchange) throws IOException {
 		try (exchange) {
-			Path file = ROOT.resolve(exchange.getRequestURI().getPath().substring(1)).normalize();
+			String path = exchange.getRequestURI().getPath();
+			// practice-pages/theinternet/status_codes/<code> answers with that status code, like the-internet's
+			// page of the same name (for BrokenLinksImagesExample); 301 redirects back to the list.
+			java.util.regex.Matcher status = java.util.regex.Pattern.compile("/practice-pages/theinternet/status_codes/(\\d{3})").matcher(path);
+			if (status.matches()) {
+				int code = Integer.parseInt(status.group(1));
+				if (code >= 300 && code < 400) {
+					exchange.getResponseHeaders().set("Location", "/practice-pages/theinternet/status_codes.html");
+				}
+				byte[] page = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Status Codes</title></head>"
+						+ "<body><p>This page returned a " + code + " status code.</p></body></html>").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+				exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+				exchange.sendResponseHeaders(code, page.length);
+				try (OutputStream out = exchange.getResponseBody()) {
+					out.write(page);
+				}
+				return;
+			}
+			Path file = ROOT.resolve(path.substring(1)).normalize();
 			// Serve only practice-pages/ and testdata/, never other files on the computer.
 			boolean allowed = file.startsWith(ROOT.resolve("practice-pages")) || file.startsWith(ROOT.resolve("testdata"));
 			if (!allowed || !Files.isRegularFile(file)) {
