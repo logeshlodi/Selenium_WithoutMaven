@@ -9,6 +9,65 @@ Official references used throughout: [Selenium documentation](https://www.seleni
 
 ---
 
+## How to explain this repo in an interview
+
+### Two-minute answer
+
+"This is my Selenium practice repository in plain Java, with no Maven and no Gradle on purpose. I modernized it in
+December 2026. Before that it only ran on my laptop: Eclipse pointed at jars on a `D:\` drive. Now it has 98 small
+examples on Selenium 4.55.0 and Java 21 or newer, compiled with `--release 21`. `libraries.txt` lists every jar with
+its SHA-256, `scripts/fetch-libs.sh` downloads and checks them, `scripts/build.sh` runs `javac`, and
+`scripts/run.sh` runs one example. The examples sit in one package per topic under `classic/`. By default each one opens a public practice
+site, and 61 also have a local copy in `practice-pages/`. On every pull request GitHub Actions compiles on Ubuntu
+and Windows with Java 21 and 25 and warnings as errors, then runs the examples on their local copies in Chrome and
+Firefox. A second workflow runs every example on its live site on pull requests, weekly and by hand. It shows that I
+understand what a build tool hides: the classpath, the jars, and what `javac` and `java` really do."
+
+### Design choices and why
+
+- **No build tool.** The scripts make the classpath visible. Trade-off: Dependabot cannot update `libraries.txt`,
+  so the weekly `library-updates` workflow and `scripts/check-updates.sh` do that job.
+- **Checksums in `libraries.txt`.** Every jar is verified before it is used. Trade-off: an upgrade needs
+  `scripts/resolve-libraries.sh` to regenerate the list.
+- **`support/Check` instead of a test framework.** `check(...)` throws `AssertionError`, so a failed example exits
+  non-zero and `scripts/run-examples.sh` marks it FAIL. Trade-off: no reports or data providers; that is what
+  `TestNG_Maven` is for.
+- **`support/PracticePages`: live site by default, local copy with `-Dpages=local`.** The pull-request build does
+  not depend on a public site being up. Trade-off: each local copy must keep the live page's ids and names.
+- **`examples.txt` as the catalogue.** It records each example's kind, browser and local copy, and the run script
+  reads it. Trade-off: one more file to keep in step.
+- **`driver.quit()` in a `finally` block.** No browser is left running, even when a check fails.
+
+### One problem I solved
+
+- **Situation:** the examples only ran on one laptop. Eclipse used absolute `D:\` jar paths, and
+  `waits/ImplicitWaitExample` did not compile because `setScriptTimeout` was removed in Selenium 4.
+- **Task:** make it build anywhere, still without Maven.
+- **Action:** I added `libraries.txt` with checksums, the fetch and build scripts, an Eclipse `.classpath`
+  generated from the list (CI checks it), and moved the example to `scriptTimeout`.
+- **Result:** compile passes 4 of 4 (Ubuntu and Windows, Java 21 and 25), and 42 of 42 jars were downloaded and
+  verified from an empty `lib/` (`docs/modernization-report.md`).
+
+### Follow-up questions to expect
+
+- **How do drivers get installed?** Selenium Manager finds the browser and downloads the matching driver. There
+  are no driver paths in the code.
+- **Why not just use Maven?** In a real project I would. Here the goal is to see what Maven does for you; the
+  same topics with Maven are in `learn-selenium-java`.
+- **How do you stop a flaky public site from blocking a pull request?** The build runs the local copies; the
+  `live-sites` workflow runs the real sites separately.
+- **Why not `Thread.sleep`?** It always waits the full time and still fails on a slow page. The `waits/`
+  examples use implicit, explicit and fluent waits.
+- **How is a secret kept out?** There are no secrets in the code; the only logins are made-up practice logins.
+
+### If they ask what you would improve
+
+- Relative locators, a Selenium 4 feature not covered yet.
+- WebDriver BiDi examples for console logs and network interception.
+- A Selenium Grid example with Docker.
+
+---
+
 ## 1. Selenium architecture and setup
 
 **Beginner**
