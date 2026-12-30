@@ -164,6 +164,8 @@ There is deliberately little to configure:
 - [docs/learning-roadmap.md](docs/learning-roadmap.md): the order to work through the examples, in 24 steps.
 - [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions per topic, enterprise scenarios,
   common mistakes and trade-offs, each linked to an example.
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute
+  answer, design choices, one problem solved, follow-up questions and what to improve.
 - [docs/enterprise-notes.md](docs/enterprise-notes.md): why companies use build tools, frameworks, page objects and
   Grid, and when not to.
 - [docs/modernization-report.md](docs/modernization-report.md): what changed in the 2026 modernization and the validation results.

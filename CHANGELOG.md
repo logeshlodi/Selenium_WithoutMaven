@@ -34,6 +34,10 @@
   - `examples.txt`, the scripts' examples and the workflows use the full class names.
   Every old and new name: `docs/migration-notes.md`.
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute answer, design choices and their trade-offs, one problem solved (making the build run anywhere without Maven), follow-up questions and what to improve next. The README links it.
+
 ## Extensions and Opera run too (December 2026)
 
 - `WeatherExtensionExample` and `DictionaryExtensionExample` (were `AutomateWeatherApp` and `ChromeExtDictionary`) no longer load third-party `.crx` files (Google Chrome 137+
