@@ -19,6 +19,8 @@
 io.github.logeshlodi.selenium.classic.advanced.ZipFileExample                      offline  -
 io.github.logeshlodi.selenium.classic.exceptions.UnreachableBrowserExample         offline  -
 io.github.logeshlodi.selenium.classic.calendars.FlightSearchDatePickerExample      offline  chrome   -
+io.github.logeshlodi.selenium.classic.cricket.StrikeRateExample                    offline  -
+io.github.logeshlodi.selenium.classic.cricket.CricketScoreboardExample             offline  chrome   -
 
 io.github.logeshlodi.selenium.classic.interview.SearchSuggestionsExample           live     chrome   local-copy
 io.github.logeshlodi.selenium.classic.interview.HighlightElementExample            live     chrome   local-copy

@@ -14,7 +14,7 @@ Official references used throughout: [Selenium documentation](https://www.seleni
 ### Two-minute answer
 
 "This is my Selenium practice repository in plain Java, with no Maven and no Gradle on purpose. I modernized it in
-December 2026. Before that it only ran on my laptop: Eclipse pointed at jars on a `D:\` drive. Now it has 98 small
+December 2026. Before that it only ran on my laptop: Eclipse pointed at jars on a `D:\` drive. Now it has 100 small
 examples on Selenium 4.55.0 and Java 21 or newer, compiled with `--release 21`. `libraries.txt` lists every jar with
 its SHA-256, `scripts/fetch-libs.sh` downloads and checks them, `scripts/build.sh` runs `javac`, and
 `scripts/run.sh` runs one example. The examples sit in one package per topic under `classic/`. By default each one opens a public practice
@@ -65,6 +65,23 @@ understand what a build tool hides: the classpath, the jars, and what `javac` an
 - Relative locators, a Selenium 4 feature not covered yet.
 - WebDriver BiDi examples for console logs and network interception.
 - A Selenium Grid example with Docker.
+
+---
+
+## 0. The worked example: a live cricket scoreboard
+
+- **B: Walk me through one check you wrote.** "On a live cricket scoreboard page, I click 'Bowl next ball',
+  wait until the overs change instead of sleeping, then check the score, the commentary and the batter's
+  runs on the batting card. The locators live in a page object, `ScoreboardPage`, so the example reads in
+  cricket terms." (`cricket.CricketScoreboardExample`)
+- **B: Why is the strike rate checked without a browser?** It is a calculation, not something only a
+  browser can show. Plain Java checks it in milliseconds, with the same CSV file as the browser
+  example. (`cricket.StrikeRateExample`)
+- **I: How do you read one cell from a table whose columns may change?** Find the row by the batter's
+  name and the column by its heading text, then take that index. (`ScoreboardPage.battingCell`)
+- **I: With no test framework, how does a wrong value fail the build?** `Check.checkEquals` throws an
+  `AssertionError`, the program exits with a non-zero code, and `run-examples.sh` and CI mark it FAIL.
+  It is what `assertEquals` does in JUnit. (`support/Check.java`)
 
 ---
 

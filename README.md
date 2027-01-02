@@ -5,12 +5,28 @@
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![Java 21+](https://img.shields.io/badge/Java-21%2B-007396)
 
-A learning repository of **98 small, runnable Selenium WebDriver examples** in plain Java, from the first
+A learning repository of **100 small, runnable Selenium WebDriver examples** in plain Java, from the first
 browser launch to cookies, frames, waits, screenshots and interview questions.
 
 It deliberately uses **no Maven and no Gradle**. You see what a build tool normally hides: which jars Selenium
 needs, how the classpath works, and what `javac` and `java` really run. When you move on to a build tool,
 you will know what it is doing for you.
+
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first real example, explained slowly | [Worked example: a live cricket scoreboard](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 5](docs/learning/05-beyond-the-browser.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
 
 ## Learning objectives
 
@@ -30,7 +46,7 @@ you will know what it is doing for you.
 | AShot | 1.5.4 | full-page screenshots (unmaintained, kept for one lesson) |
 | Browsers | Chrome, Edge, Firefox | drivers come from Selenium Manager |
 | Build | `javac` and shell / PowerShell scripts | no Maven, no Gradle |
-| CI | GitHub Actions | Ubuntu and Windows, Java 21 and 25, examples on Chrome, Firefox and Edge |
+| CI | GitHub Actions | Ubuntu and Windows, Java 21 and 25, examples on Chrome, Firefox and Edge; a docs check (`docs.yml`) and a security scan (`security.yml`) |
 
 ## Quick start
 
@@ -53,6 +69,8 @@ Eclipse, IntelliJ IDEA and VS Code setup, CI and a troubleshooting table are in
 [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ## How it works without a build tool
+
+Diagrams of the parts, of one example run and of CI are in [docs/architecture.md](docs/architecture.md).
 
 ```
 libraries.txt ──fetch-libs──> lib/*.jar ──┐
@@ -97,6 +115,7 @@ learn-selenium-java-no-maven/              repository root, the Eclipse project
   scripts/                          fetch, build, run, run-examples, maintenance
   src/io/github/logeshlodi/selenium/ base package (the folders follow the package name)
     classic/                        the examples, one package per topic, every class ends in Example
+      cricket/                      the worked example: a live cricket scoreboard, its page object, a strike-rate check
       interview/                    "how would you..." questions with working answers
       webelements/                  text boxes, text areas, buttons, links, check boxes, radios, drop-downs (also React), sliders, alerts, tooltips
       exceptions/                   the exceptions you will meet, and why
@@ -161,6 +180,8 @@ There is deliberately little to configure:
 
 ## Learning roadmap and interview preparation
 
+- [docs/learning/](docs/learning/README.md): the beginner kit, with the [cricket scoreboard worked example](docs/learning/worked-example-cricket.md)
+  (`cricket.StrikeRateExample` and `cricket.CricketScoreboardExample`) before step 1.
 - [docs/learning-roadmap.md](docs/learning-roadmap.md): the order to work through the examples, in 24 steps.
 - [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions per topic, enterprise scenarios,
   common mistakes and trade-offs, each linked to an example.

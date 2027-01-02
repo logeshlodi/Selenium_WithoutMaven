@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Beginner kit, the same layout as in the other learning repositories (January 2027):
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 5 in plain English with a cricket comparison for
+    every idea, a [chapter template](docs/learning/chapter-template.md) and a [glossary](docs/learning/glossary.md);
+  - a worked example on a live cricket scoreboard: the practice page `practice-pages/cricket/scoreboard.html`,
+    the test data `testdata/cricket-batters.csv`, and the package `classic/cricket` (`StrikeRate` and
+    `StrikeRateExample`, a check without a browser; `ScoreboardPage`, a page object; `CricketScoreboardExample`,
+    locators, waits, a table, test data and a drop-down). Both examples are `offline` in `examples.txt`, so the
+    pull-request build runs them. 100 examples now. Teams and players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, and an
+    [enhancement plan](docs/enhancement-plan.md).
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml` (CodeQL for
+  Java and the workflows, gitleaks on each change's commits, dependency review). The build already adds the example
+  results to every run's page.
+
 - Every common control now has an example (December 2026 coverage audit, aligned with learn-selenium-java's
   classic programs): `webelements.TextAreaExample`, `SliderExample`, `ReactSelectExample`,
   `shadowdom.ShadowRootExample`, `tables.PaginatedTableExample` (DataTables' demo), `SortableTableExample`,
@@ -58,7 +73,7 @@
   `runInExistingBrowserExamples` and `clipBoardCopyPasteExamples`, which were `manual`) now open a live practice
   site by default: the original site where it still works, otherwise the-internet, Selenium's test pages, jQuery UI
   demos, LeafGround's new pages, Wikipedia (instead of Google, which shows a bot check) or Sauce Demo.
-  See [docs/LIVE-SITES.md](docs/LIVE-SITES.md).
+  See [docs/live-sites.md](docs/live-sites.md).
 - `practice-pages/` now holds copies of those live pages with the same ids and names; `-Dpages=local` opens them.
   The old generic pages (and `testdata/downloads/`) are gone.
 - `examples.txt`: 77 `live` examples (46 with a `local-copy`), 3 `manual`, 2 `offline`. `run-examples.sh local`

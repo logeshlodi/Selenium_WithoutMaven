@@ -8,6 +8,10 @@ Browser examples open public practice sites, which can change; [live-sites.md](l
 of each one. Most also have a local copy in `practice-pages/` for when you are offline:
 `JAVA_OPTS=-Dpages=local ./scripts/run.sh <package.Class>`. `examples.txt` lists every example with its kind.
 
+Brand new to testing? Do the [beginner kit](learning/start-here.md) first: [chapter 0](learning/00-start-from-zero.md)
+and the [cricket scoreboard worked example](learning/worked-example-cricket.md) (`cricket.StrikeRateExample`,
+`cricket.CricketScoreboardExample`). Each group of steps below has a plain-English chapter in [docs/learning](learning/README.md).
+
 | Step | Topic | Examples (package.Class) | What to notice |
 | --- | --- | --- | --- |
 | 1 | Installation | — | Install a JDK (21 or newer) and Chrome. No driver download: Selenium Manager does it. See the README. |

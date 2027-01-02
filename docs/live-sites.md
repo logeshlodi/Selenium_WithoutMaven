@@ -154,6 +154,13 @@ pickers, upload and download, HTTP Basic login, cookies, screenshots and dynamic
 | `screenshots.TimestampedScreenshotExample` | chrome | <https://www.lambdatest.com/selenium-playground/> (local copy: `practice-pages/lambdatest/`) |
 | `calendars.FlightSearchDatePickerExample` | chrome | none: SpiceJet's old form is gone, so it is "offline" and always opens `practice-pages/spicejet/flight-search.html` |
 
+## The worked example (January 2027)
+
+| Example | Browser | Live page |
+| --- | --- | --- |
+| `cricket.StrikeRateExample` | none | none: it checks a calculation and reads `testdata/cricket-batters.csv` |
+| `cricket.CricketScoreboardExample` | chrome | none: the scoreboard was made for this repository, so it is "offline" and always opens `practice-pages/cricket/scoreboard.html` |
+
 ## Extensions and Opera (December 2026)
 
 These three were `manual` (not run by CI). They run now:
